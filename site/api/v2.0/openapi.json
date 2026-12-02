@@ -3,7 +3,7 @@
   "info": {
     "title": "PixlStash API",
     "description": "<a href=\"https://pixlstash.dev\" target=\"_blank\" rel=\"noopener\">\n  <img\n    src=\"scalar-assets/logo.png\"\n    alt=\"PixlStash\"\n    width=\"120\"\n    style=\"float: right; margin: 0 0 16px 24px\"\n  />\n</a>\n\n# Simplify your image workflow\n\n**PixlStash is a self-hosted, open-source image library for creators.** It imports your\npictures and videos, auto-tags and captions them with local AI models, recognises\ncharacters and faces, scores image quality, runs natural-language semantic search and\ndrives ComfyUI workflows - all on your own hardware, with no cloud and no lock-in.\n\n**Integrate with scripts, pipelines and external tools** - fetch images, metadata, tags and\nmore. This REST API exposes everything the app can do - **pictures, tags, stacks, sets,\ncharacters and projects** - so you can script imports, build integrations and automate your pipeline.\n\n### \u2192 Learn more and download at **[pixlstash.dev](https://pixlstash.dev)**\n\n<div style=\"clear: both\"></div>\n\n---\n\n## What can you do with this?\n\nDrive any tool or pipeline you can script. For a worked example, see the\n[**PixlStash LM Studio plugin**](https://github.com/pikselkroken/pixlstash-lmstudio) -\nit uses this API to let a locally-running LLM illustrate its chat replies with\nmatching pictures from your PixlStash library.\n\n## Quick start\n\nCreate an API token (steps below), then fetch your first 50 pictures - replace\n`your-pixlstash-host` with your server's address:\n\n```bash\ncurl \"https://your-pixlstash-host/api/v1/pictures?limit=50\" \\\n  -H \"Authorization: Bearer YOUR_TOKEN\"\n```\n\n## Authentication\n\nEvery request authenticates with a personal **API token**, sent as a Bearer header:\n\n```http\nAuthorization: Bearer YOUR_TOKEN\n```\n\nTokens have one of two access types:\n\n| Access type | Can do | Notes |\n| --- | --- | --- |\n| **Full access** | Read **and** write - everything your account can do | Never put a full-access token in a URL |\n| **Read-only** | `GET` requests only | May also be passed as a `?token=\u2026` query parameter (handy for share links) |\n\n## Creating a token\n\n**1. Open Settings** - click the gear icon at the right end of the title bar.\n\n![Open Settings from the top toolbar](scalar-assets/WhereIsUserSettings.jpg)\n\n**2. Open the *Account & tokens* pane.**\n\n![The Account & tokens pane](scalar-assets/ScreenshotsUserSettings.jpg)\n\n**3. Create the token** - in the **API Tokens** section, click **New token**, type a\ndescription, choose an access type (*Full access* or *Read-only*), optionally set an expiry\ndate and, for a read-only token, tick *Apply watermark*, then click **Create token**.\n\n![The New API token dialog over Account & tokens](scalar-assets/ScreenshotTokens.jpg)\n\n**4. Copy it now** - the token is shown **only once**. Copy it and store it somewhere safe;\nyou won't be able to see it again.\n\n![Copy the newly created token](scalar-assets/ScreenshotToken.jpg)\n\n## Using the token\n\nThe API is served under `/api/v1`. Send your token in the `Authorization` header on every\nrequest, replacing `your-pixlstash-host` with the address of your PixlStash server. To\nconfirm a token is valid:\n\n```bash\ncurl https://your-pixlstash-host/api/v1/check-session \\\n  -H \"Authorization: Bearer YOUR_TOKEN\"\n```\n\nA **read-only** token may instead be passed in the query string for quick read requests\n(never do this with a full-access token):\n\n```bash\ncurl \"https://your-pixlstash-host/api/v1/pictures?limit=50&token=YOUR_READ_TOKEN\"\n```\n\nBrowse the endpoints below for full request and response details.\n",
-    "version": "2.0.3"
+    "version": "2.0.4"
   },
   "paths": {
     "/api/v1/pictures": {
@@ -98,6 +98,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 0,
               "description": "Number of rows to skip (pagination).",
               "title": "Offset"
             },
@@ -109,6 +111,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 0,
               "description": "Maximum rows to return.",
               "examples": [
                 200
@@ -2551,7 +2555,7 @@
           "picture_sets"
         ],
         "summary": "Batch set membership lookup",
-        "description": "Given a list of picture IDs, returns a map of set_id \u2192 [picture_ids] for every set that contains at least one of the requested pictures. Also expands stack siblings so all stack members are considered. Used by the AddToSet menu to load membership in a single request.",
+        "description": "Given a list of picture IDs, returns a map of set_id \u2192 [picture_ids] for every set the caller can see that contains at least one of the requested pictures. Also expands stack siblings so all stack members are considered. Used by the AddToSet menu to load membership in a single request.",
         "operationId": "get_batch_membership_api_v1_picture_sets_membership_post",
         "requestBody": {
           "content": {
@@ -10261,6 +10265,17 @@
               "title": "Keep Generation Data"
             },
             "description": "Leave the ComfyUI workflow, prompt and A1111 parameters in the exported images. Stripped by default."
+          },
+          {
+            "name": "include_stack_members",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Export every member of each stack. By default a stack exports its cover alone.",
+              "title": "Include Stack Members"
+            },
+            "description": "Export every member of each stack. By default a stack exports its cover alone."
           }
         ],
         "responses": {
@@ -10413,6 +10428,17 @@
               "title": "Keep Generation Data"
             },
             "description": "Leave the ComfyUI workflow, prompt and A1111 parameters in the exported images. Stripped by default."
+          },
+          {
+            "name": "include_stack_members",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Export every member of each stack. By default a stack exports its cover alone.",
+              "title": "Include Stack Members"
+            },
+            "description": "Export every member of each stack. By default a stack exports its cover alone."
           }
         ],
         "responses": {
@@ -10643,6 +10669,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 0,
               "title": "Offset"
             }
           },
@@ -10652,6 +10680,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 9223372036854775807,
+              "minimum": 0,
               "title": "Limit"
             }
           },
@@ -13221,6 +13251,7 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 9223372036854775807,
               "minimum": 0,
               "description": "Row offset for this batch (use next_offset).",
               "title": "Offset"
@@ -13242,6 +13273,26 @@
               "title": "Batch Limit"
             },
             "description": "Rows per batch (1-5000)."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Unused; the batch size is batch_limit.",
+              "title": "Limit"
+            },
+            "description": "Unused; the batch size is batch_limit."
           },
           {
             "name": "fields",
@@ -13997,6 +14048,46 @@
               "type": "string",
               "description": "Unused for counting; accepted for parity.",
               "title": "Fields"
+            },
+            "description": "Unused for counting; accepted for parity."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Unused for counting; accepted for parity.",
+              "title": "Offset"
+            },
+            "description": "Unused for counting; accepted for parity."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Unused for counting; accepted for parity.",
+              "title": "Limit"
             },
             "description": "Unused for counting; accepted for parity."
           },
@@ -21405,7 +21496,7 @@
           "snapshots"
         ],
         "summary": "Restore Resource",
-        "description": "Restore a single resource from a snapshot snapshot.\n\n``resource_type`` must be one of ``picture``, ``picture_set``,\n``project``, or ``character``.\n\nIf the snapshot rows reference parents (Character / PictureSet /\nProject) that have since been deleted from live, the response\nis HTTP 409 with body ``{\"code\": \"missing_dependencies\",\n\"missing\": {...}}`` and nothing is written. Retry with\n``confirm_restore_dependencies: true`` to also restore the missing\nparents from the snapshot first.\n\nAuthentication is required.",
+        "description": "Restore a single resource from a snapshot snapshot.\n\n``resource_type`` must be one of ``picture``, ``picture_set``,\n``project``, or ``character``.\n\nIf the snapshot rows reference parents (Character / PictureSet /\nProject) that have since been deleted from live, the response\nis HTTP 409 with body ``{\"code\": \"missing_dependencies\",\n\"missing\": {...}}`` and nothing is written. Retry with\n``confirm_restore_dependencies: true`` to also restore the missing\nparents from the snapshot first.\n\nIf one of the snapshot's ids now belongs to a different live object\n(SQLite reuses a deleted row's id), the response is HTTP 409 with\n``{\"code\": \"id_reused\", \"reused\": {...}}`` and nothing is written.\n\nAuthentication is required.",
         "operationId": "restore_resource_api_v1_snapshots__snapshot_id__restore__resource_type___resource_id__post",
         "parameters": [
           {
