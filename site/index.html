@@ -688,8 +688,40 @@
         object-fit: cover;
       }
 
-      .needs-you-card[hidden] {
-        display: none;
+      /* The cards share one grid cell, so the box is as big as the biggest. */
+      .needs-you-carousel {
+        display: grid;
+      }
+
+      .needs-you-carousel > .needs-you-card {
+        grid-area: 1 / 1;
+        justify-self: stretch;
+      }
+
+      .needs-you-carousel > .needs-you-card.is-off {
+        visibility: hidden;
+      }
+
+      .needs-you-dots {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .needs-you-dots button {
+        width: 22px;
+        height: 22px;
+        padding: 6px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--border);
+        background-clip: content-box;
+        cursor: pointer;
+      }
+
+      .needs-you-dots button[aria-current="true"] {
+        background-color: var(--accent);
       }
 
       .needs-you-stack {
@@ -732,6 +764,12 @@
 
         .needs-you-card {
           justify-self: center;
+          max-width: 320px;
+        }
+
+        .needs-you-carousel {
+          align-self: center;
+          width: 100%;
           max-width: 320px;
         }
       }
@@ -824,7 +862,7 @@
               <span class="needs-you-text">Freckles measured on real faces</span>
               <span class="needs-you-link">See how &rarr;</span>
             </a>
-            <a class="needs-you-card" href="minimax-h3-image.html" hidden>
+            <a class="needs-you-card is-off" href="minimax-h3-image.html">
               <img
                 src="assets/minimax-h3-image/fig1_official_vs_fixed.jpg"
                 width="256"
@@ -835,6 +873,7 @@
               <span class="needs-you-link">See how &rarr;</span>
             </a>
           </div>
+          <div class="needs-you-dots" role="group" aria-label="Articles"></div>
         </div>
       </div>
 
@@ -1089,20 +1128,41 @@
       <video class="lightbox-video" controls playsinline></video>
     </div>
     <script>
-      // The article cards take turns every 5 seconds; hovering or focusing one holds it.
+      // The article cards take turns every 5 seconds. Hovering or focusing
+      // them holds the current one; a dot jumps to its card.
       (() => {
         const box = document.querySelector(".needs-you-carousel");
+        const dotsBox = document.querySelector(".needs-you-dots");
         const cards = [...box.children];
         let i = 0;
         let held = false;
-        for (const ev of ["mouseenter", "focusin"]) box.addEventListener(ev, () => (held = true));
-        for (const ev of ["mouseleave", "focusout"]) box.addEventListener(ev, () => (held = false));
-        setInterval(() => {
-          if (held) return;
-          cards[i].hidden = true;
-          i = (i + 1) % cards.length;
-          cards[i].hidden = false;
-        }, 5000);
+        let timer;
+        const dots = cards.map((card, n) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.setAttribute("aria-label", card.querySelector(".needs-you-text").textContent);
+          dot.addEventListener("click", () => {
+            show(n);
+            start();
+          });
+          dotsBox.append(dot);
+          return dot;
+        });
+        function show(n) {
+          i = n;
+          cards.forEach((card, k) => card.classList.toggle("is-off", k !== i));
+          dots.forEach((dot, k) => dot.setAttribute("aria-current", k === i));
+        }
+        function start() {
+          clearInterval(timer);
+          timer = setInterval(() => held || show((i + 1) % cards.length), 5000);
+        }
+        for (const el of [box, dotsBox]) {
+          for (const ev of ["mouseenter", "focusin"]) el.addEventListener(ev, () => (held = true));
+          for (const ev of ["mouseleave", "focusout"]) el.addEventListener(ev, () => (held = false));
+        }
+        show(0);
+        start();
       })();
 
       const lightbox = document.getElementById("lightbox");
