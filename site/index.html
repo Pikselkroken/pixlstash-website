@@ -688,6 +688,10 @@
         object-fit: cover;
       }
 
+      .needs-you-card[hidden] {
+        display: none;
+      }
+
       .needs-you-stack {
         display: flex;
         flex-direction: column;
@@ -809,16 +813,28 @@
             <strong>PixlStash needs you!</strong>
             <a class="needs-you-link" href="report.html">Found a bug? Report it &rarr;</a>
           </p>
-          <a class="needs-you-card" href="minimax-h3-image.html">
-            <img
-              src="assets/minimax-h3-image/fig1_official_vs_fixed.jpg"
-              width="256"
-              height="256"
-              alt="Improving MiniMax H3 Image"
-            />
-            <span class="needs-you-text">Improving MiniMax H3 Image</span>
-            <span class="needs-you-link">See how &rarr;</span>
-          </a>
+          <div class="needs-you-carousel">
+            <a class="needs-you-card" href="freckle-distributions.html">
+              <img
+                src="assets/freckle-distributions/william3.jpg"
+                width="256"
+                height="256"
+                alt="Freckles measured on real faces"
+              />
+              <span class="needs-you-text">Freckles measured on real faces</span>
+              <span class="needs-you-link">See how &rarr;</span>
+            </a>
+            <a class="needs-you-card" href="minimax-h3-image.html" hidden>
+              <img
+                src="assets/minimax-h3-image/fig1_official_vs_fixed.jpg"
+                width="256"
+                height="256"
+                alt="Improving MiniMax H3 Image"
+              />
+              <span class="needs-you-text">Improving MiniMax H3 Image</span>
+              <span class="needs-you-link">See how &rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1073,6 +1089,22 @@
       <video class="lightbox-video" controls playsinline></video>
     </div>
     <script>
+      // The article cards take turns every 5 seconds; hovering or focusing one holds it.
+      (() => {
+        const box = document.querySelector(".needs-you-carousel");
+        const cards = [...box.children];
+        let i = 0;
+        let held = false;
+        for (const ev of ["mouseenter", "focusin"]) box.addEventListener(ev, () => (held = true));
+        for (const ev of ["mouseleave", "focusout"]) box.addEventListener(ev, () => (held = false));
+        setInterval(() => {
+          if (held) return;
+          cards[i].hidden = true;
+          i = (i + 1) % cards.length;
+          cards[i].hidden = false;
+        }, 5000);
+      })();
+
       const lightbox = document.getElementById("lightbox");
       const lightboxImage = lightbox.querySelector(".lightbox-image");
       const lightboxVideo = lightbox.querySelector(".lightbox-video");
