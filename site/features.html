@@ -7,7 +7,7 @@
     <title>Features | PixlStash</title>
     <meta
       name="description"
-      content="Explore PixlStash features: AI tagging, semantic search and face recognition, ComfyUI workflows and recipes, inpainting, the folders you already have, several libraries, LoRA training, a Models workspace, undo, duplicate review and more."
+      content="Explore PixlStash features: AI tagging, semantic search and face recognition, the Studio for scenes with your own people, skin detail, ComfyUI workflows and recipes, inpainting, the folders you already have, several libraries, LoRA training, a Models workspace, undo, duplicate review and more."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -710,13 +710,90 @@
 
       <section class="section">
         <div class="section-header">
-          <h2 class="section-title">Inpaint, crop and compare</h2>
+          <h2 class="section-title">The Studio</h2>
+          <p class="section-subtitle">
+            A workspace for making scenes with your own people. Put the cast in
+            a location, dress them from their wardrobe, add props, and shoot
+            the scene as stills. Outfits, locations and props are drawn as
+            sheets from every side, in a photo, 3D, anime, cartoon or clay
+            style.
+          </p>
+        </div>
+        <div class="shot-grid">
+          <div class="shot">
+            <div class="shot-label"><h4>Scenes</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Scene1.jpg"
+                data-full="assets/Scene1.jpg"
+                alt="The scene At the diner in the Studio: three people and a rubber duck placed on a picture of a diner, with the takes in the sidebar and Shoot on the right"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Drag people and props onto the location, say what each is doing
+              and what is happening, and press Shoot. With the Qwen-Image 2.1
+              3D Figures workflow, everyone stands at the right size and place.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Wardrobe</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Wardrobe.jpg"
+                data-full="assets/Wardrobe.jpg"
+                alt="The Studio wardrobe: five outfits, each drawn front, three-quarter, side and back"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Describe an outfit and PixlStash draws it from the front, three
+              quarters, the side and the back, drawn together so they agree.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Locations</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Locations.jpg"
+                data-full="assets/Locations.jpg"
+                alt="Six Studio locations, from a bedroom to a clay farm, each seen from the front, the reverse, the left and the right"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Create a location from a description, or draw more angles of a
+              place you already have from one of its pictures.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Props</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Props.jpg"
+                data-full="assets/Props.jpg"
+                alt="Six Studio props, from a ball of yarn to a rubber duck in a beret, each from four angles"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Lunchboxes, tractors, ducks: props are drawn as sheets too, and
+              four ComfyUI loader nodes bring any Studio card into a graph.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Inpaint, extend, skin detail and compare</h2>
           <p class="section-subtitle">
             Mark part of a picture in the Edit tab, say what goes there, and an
             inpaint workflow redraws only that part. Three come with PixlStash,
             Qwen Image 2.1, Qwen Image Edit 2511 and FLUX.2 Klein 9B, and your
-            own inpaint workflows show up in the same list. Cropping needs no
-            ComfyUI at all.
+            own inpaint workflows show up in the same list. The Extend tool
+            outpaints past the picture's edges, and Detail face redraws a face
+            sharper with the person's LoRA. Cropping needs no ComfyUI at all.
           </p>
         </div>
         <div class="shot-grid">
@@ -752,6 +829,23 @@
               An axe head for one gnome, blue lipstick for another. Each edit
               is a new picture in the original's stack, so the next one can
               start while the last is still running.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Skin detail</h4></div>
+            <video
+              src="assets/SkinDetail.mp4"
+              aria-label="Skin detail in the lightbox's Edit tab: freckles, moles and blemishes layers previewed on a face and applied"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <p>
+              Freckles, moles and blemishes that stay in the same place on
+              every picture of a person, whatever way the head turns. Layers
+              with a strength each, previewed before anything is saved.
             </p>
           </div>
           <div class="shot">
@@ -1363,6 +1457,27 @@
           </p>
         </div>
         <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Smart sets</h3>
+            <p>
+              Save the filters you have on as a set that fills itself, and
+              keeps up as you import, tag and score.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>Search by colour</h3>
+            <p>
+              Pick a swatch or sample a colour with the eyedropper, and find
+              the pictures that hold it.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>A Guide in the app</h3>
+            <p>
+              Press F1 for every feature as an illustrated card. Show me rings
+              the control to click on the real screen.
+            </p>
+          </div>
           <div class="feature-card">
             <h3>Smart score</h3>
             <p>

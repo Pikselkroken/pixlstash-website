@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What's New in PixlStash 2.0</title>
+    <title>What's New in PixlStash 2.1</title>
     <meta
       name="description"
-      content="What's new in PixlStash 2.0: train a LoRA from a person or a set and use it right away, face likeness clusters, character sheets for training, a Models workspace that sorts and moves model files, tags that copy, paste and suggest themselves in search, and pictures copied out as their original files."
+      content="What's new in PixlStash 2.1: the Studio, where you put your people in a location with outfits and props and shoot the scene; outfit, location and prop sheets; skin detail that keeps freckles and moles in place on every picture of a person; smart sets, colour search, a Guide, and 333 fixes."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1084,6 +1084,552 @@
       <div id="nav-placeholder"></div>
       <script src="nav.js"></script>
 
+      <!-- PixlStash 2.1 -->
+      <section class="release-hero">
+        <div class="map-hero-head">
+          <div>
+            <span class="release-kicker">PixlStash 2.1</span>
+            <h1>The Studio, Skin detail and 333 fixes</h1>
+          </div>
+          <p>
+            PixlStash 2.1 adds the Studio, a fourth workspace where you put
+            your people in a place, in their own outfits and with props, and
+            shoot the scene. Skin detail gives a person freckles, moles and
+            blemishes that stay where they are on every picture. And 333 fixes.
+          </p>
+        </div>
+        <div class="map-hero-body">
+          <div class="app-map">
+            <img
+              class="zoomable-image"
+              src="assets/Diner.jpg"
+              alt="The Studio in PixlStash 2.1: the scene At the diner, with Beth, Clementine and William placed on a picture of a diner and a rubber duck on the counter, the cast and props below, and the Qwen-Image 2.1 3D Figures Scene workflow chosen under Shoot"
+            />
+            <span class="app-ring" style="left: 19.7%; top: 9.2%; width: 61.1%; height: 44.2%"></span>
+            <span class="app-pin" style="left: 19.7%; top: 9.2%" aria-hidden="true">1</span>
+            <span class="app-ring" style="left: 0.5%; top: 10.1%; width: 18.2%; height: 8.1%"></span>
+            <span class="app-pin" style="left: 15.5%; top: 14.1%" aria-hidden="true">2</span>
+            <span class="app-ring" style="left: 82.2%; top: 30.4%; width: 17.3%; height: 11.1%"></span>
+            <span class="app-pin" style="left: 82.2%; top: 30.4%" aria-hidden="true">3</span>
+          </div>
+          <ol class="map-legend">
+            <li>
+              <span class="app-pin" aria-hidden="true">1</span>
+              <div>
+                <h2><a href="#v21-studio">Set up a scene and shoot it</a></h2>
+                <p>
+                  Pick a location, bring in the cast and the props, and drag
+                  each one to where they stand. Say what is happening and press
+                  Shoot. The takes collect on the scene.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="app-pin" aria-hidden="true">2</span>
+              <div>
+                <h2><a href="#v21-sheets">Cast, wardrobe, locations and props</a></h2>
+                <p>
+                  Outfits, locations and props are drawn as sheets, the way
+                  characters are: several angles of one thing that agree with
+                  each other, in a photo, 3D, anime, cartoon or clay style.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="app-pin" aria-hidden="true">3</span>
+              <div>
+                <h2><a href="#v21-shoot">Shoot with 3D figures</a></h2>
+                <p>
+                  The Qwen-Image 2.1 3D Figures workflow stands a simple 3D
+                  figure of each person in the room's own camera, so people
+                  come out at the right size and place, with their feet on the
+                  floor.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-studio">
+        <div>
+          <h2>The Studio: set up a scene and shoot it</h2>
+          <article class="update-card">
+            <img
+              class="zoomable-image"
+              src="assets/Scene1.jpg"
+              alt="The scene At the diner in the Studio: Beth, Clementine and William placed on the diner with what each is doing written under them, a rubber duck prop on the counter, four takes in the sidebar, and Weather, Time, Happening and Shoot on the right"
+              loading="lazy"
+            />
+            <div class="update-card-cols">
+              <div class="update-card-body">
+                <p>
+                  The Studio sits after Media in the title bar. A scene is a
+                  location with a cast in it. Each person wears an outfit from
+                  their wardrobe and is doing something, and props stand where
+                  you put them.
+                </p>
+                <p>
+                  Drag people and props onto the location's picture, and give
+                  each one a word or two about what they are doing. Weather,
+                  time of day, what is happening and the light on the cast go
+                  into the prompt for you.
+                </p>
+              </div>
+              <div class="update-card-body">
+                <p>
+                  Choose the workflow under <strong>Stills with</strong>, how
+                  many takes, and press <strong>Shoot</strong>. Every take
+                  collects on the scene, in the sidebar, and lands in your
+                  library like any other picture.
+                </p>
+                <p>
+                  The project you pick at the top carries between Media and the
+                  Studio, so a project's cast, wardrobe, locations and props
+                  stay together.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/DinerScene.mp4"
+              aria-label="Making the scene At the diner: choosing the diner as the location, placing Beth, Clementine and William and a rubber duck, describing the scene, shooting it and opening a take"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                A scene from start to finish: the diner, three people, a rubber
+                duck on the counter, and a take to look at.
+              </p>
+              <p>
+                <strong>Saturation Match</strong> is there as a Finish on the
+                takes. It tones down a person who is more colourful than the
+                room around them, and files the result beside the take. It is
+                in Filters for any picture too.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-sheets">
+        <div>
+          <h2>Cast, wardrobe, locations and props</h2>
+          <article class="update-card">
+            <div class="update-card-media-pair">
+              <img
+                class="zoomable-image"
+                src="assets/Cast.jpg"
+                alt="All people in the Studio: Barry the garden gnome, Bernhard, Beth, Clementine, Nina and Olga, a clay figure, each with their reference pictures and how many outfits and scenes they have"
+                loading="lazy"
+              />
+              <img
+                class="zoomable-image"
+                src="assets/Wardrobe.jpg"
+                alt="The Studio's wardrobe: a fireman's uniform, lederhosen, a mustard raincoat, a red cocktail dress and a sailor outfit, each drawn front, three-quarter, side and back"
+                loading="lazy"
+              />
+            </div>
+            <div class="update-card-cols">
+              <div class="update-card-body">
+                <p>
+                  The cast is your people, with their reference pictures. A
+                  person's screen has <strong>New character sheet…</strong>,
+                  and <strong>Generate new person</strong> at the end of All
+                  people starts from a name and a description.
+                </p>
+              </div>
+              <div class="update-card-body">
+                <p>
+                  Outfits are drawn as sheets: front, three-quarter, side and
+                  back, drawn together so they agree. The best sheet is kept
+                  and cut into pictures in a set of their own. Right-click a
+                  person for <strong>Draw outfit sheets…</strong>, or use the
+                  button on Wardrobe.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/CocktailDress.mp4"
+              aria-label="Drawing outfit sheets of a red cocktail dress: the description, two sheets of four angles each, and the kept sheet arriving in the wardrobe"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                Describe the outfit, draw a few sheets and keep the one that
+                looks right. MiniMax H3 Image is the workflow sheets start on.
+              </p>
+            </div>
+          </article>
+          <article class="update-card" style="margin-top: 20px">
+            <div class="update-card-media-pair">
+              <img
+                class="zoomable-image"
+                src="assets/Locations.jpg"
+                alt="All locations in the Studio: a bedroom, a kitchen, a pub called The Winchester, a diner, a clay farm and an anime living room, each seen from the front, the reverse, the left and the right"
+                loading="lazy"
+              />
+              <img
+                class="zoomable-image"
+                src="assets/Props.jpg"
+                alt="All props in the Studio: a ball of green yarn, a blue lunchbox, a rusty oil barrel, a red tractor, a cartoon wedge of cheese and a rubber duck in a beret, each from four angles"
+                loading="lazy"
+              />
+            </div>
+            <div class="update-card-cols">
+              <div class="update-card-body">
+                <p>
+                  <strong>Create location…</strong> draws a place from the
+                  front, the reverse and both sides. Describe the layout once,
+                  and say what each view shows.
+                  <strong>More angles…</strong> on a location draws new views
+                  of exactly that place from one of its pictures: Qwen-Image
+                  2.1 turns the camera 30° where it stands, and a MiniMax H3
+                  video goes further.
+                </p>
+              </div>
+              <div class="update-card-body">
+                <p>
+                  <strong>Draw prop sheets…</strong> does the same for things:
+                  a lunchbox, a tractor, a duck.
+                </p>
+                <p>
+                  Every sheet has a <strong>Style</strong>: Photo, 3D render,
+                  Anime, Cartoon, Claymation, or Custom, where you describe the
+                  style in a few words. The farm above is clay; the cheese is a
+                  cartoon.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/TheWinchester.mp4"
+              aria-label="Creating The Winchester, a pub: the location description, the wide pictures drawn from it, and the four views kept as a new location"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                Creating a location, The Winchester. Long waits are sped up.
+              </p>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/Cheese.mp4"
+              aria-label="Drawing prop sheets of a cartoon wedge of stinky Swiss cheese: the description, a sheet of four angles, and the prop arriving among the others"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>A prop sheet in the Cartoon style.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-shoot">
+        <div>
+          <h2>Shoot with 3D figures</h2>
+          <article class="update-card update-card--video">
+            <video
+              class="zoomable-video"
+              src="assets/FarmFun.mp4"
+              aria-label="The scene Farm fun on the clay farm: placing Olga, a red tractor, a rubber duck and a lunchbox, then shooting two takes"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                Pick <strong>Qwen-Image 2.1 3D Figures Scene</strong> under
+                Stills with. PixlStash builds a simple 3D figure of each person
+                in the room's own camera, so they stand at the right size and
+                place, with whole feet. Each person stays where you put them,
+                moved a little sideways only to keep them out of the furniture.
+              </p>
+              <p>
+                Qwen-Image 2.1 then gives each person their own face, and
+                PixlStash adds the room's own grain. The first time, the Studio
+                installs about 500 MB of extra packages.
+              </p>
+            </div>
+          </article>
+          <article class="update-card" style="margin-top: 20px">
+            <div class="update-card-body">
+              <p>
+                <strong>Studio cards in ComfyUI.</strong> Four new loader
+                nodes, Location, Wardrobe, Prop and Cast, list your Studio
+                cards and load one of a card's angles straight into a graph.
+                Wire a Project Loader to see only one project's cards. See
+                <a href="comfyui.html">the ComfyUI nodes</a>.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-skin">
+        <div>
+          <h2>Skin detail</h2>
+          <article class="update-card update-card--video">
+            <video
+              class="zoomable-video"
+              src="assets/SkinDetail.mp4"
+              aria-label="Skin detail in the lightbox's Edit tab: freckles, moles and blemishes layers on Clementine, previewed on her face with a strength slider each, then applied"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                Give a person freckles, moles and blemishes that stay in the
+                same place on every picture of them, whatever way the head
+                turns. Save them as layers, and group layers into a set with a
+                strength for each.
+              </p>
+              <p>
+                Skin detail in the lightbox's Edit tab previews the set on the
+                faces in the picture before anything is saved. Freckles gather
+                on the nose and cheeks and run up to the hairline, never onto
+                hair, and blemishes follow the light in the picture.
+              </p>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/SkinDetail2.mp4"
+              aria-label="Comparing Clementine before and after skin detail with the compare slider"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                A picture remembers which layers are drawn on it, and so do
+                copies made from it, so applying the set again never doubles
+                the marks. Applying again starts from the original and replaces
+                the earlier result.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <article class="update-card" style="margin-top: 44px">
+        <div class="update-card-body">
+          <h2>Also in 2.1</h2>
+          <ul class="release-bullets">
+            <li>
+              A <strong>Guide</strong> in the title bar, or F1: every feature
+              as an illustrated card, with its tasks, and Show me rings the
+              control to click on the real screen
+            </li>
+            <li>
+              <strong>Smart sets</strong>: Save as smart set… with filters on
+              makes a set that fills itself and keeps up as you import, tag and
+              score
+            </li>
+            <li>
+              Search by colour, with twelve swatches or an eyedropper, and
+              Filters › Date for a range of days
+            </li>
+            <li>
+              The <strong>Extend</strong> tool (X) in the Edit tab outpaints
+              past the picture's edges, up to three times its size on each side
+            </li>
+            <li>
+              <strong>Detail face</strong> redraws a face sharper with the
+              person's Z-Image or Krea 2 LoRA, keeping its expression
+            </li>
+            <li>
+              Workflows › Operations chooses which workflows the sheet, image
+              to image, inpaint, outpaint and face detailer menus list, and in
+              what order
+            </li>
+            <li>
+              Videos the browser cannot play, such as ProRes, MOV and MKV, play
+              in the lightbox, with eleven frames to judge a clip by and a
+              waveform for its sound. Right-click a video to keep the frame you
+              are on as a picture
+            </li>
+            <li>
+              Detach Lightbox moves the picture viewer to a window of its own,
+              for a second display
+            </li>
+            <li>
+              Set tabs on grid cards show which sets a picture is in; drag a
+              set onto a picture to add it
+            </li>
+            <li>
+              A new stack leads with its best picture, and hearting a picture
+              makes it the cover
+            </li>
+            <li>
+              Faces are found in anime and cartoon pictures too
+            </li>
+            <li>
+              Right-click a picture for Show in folder, or a folder in the
+              Folders tree to make a set or a person from it
+            </li>
+            <li>
+              Camera Filter adds film grain, lens fringing and a faint flare
+            </li>
+            <li>
+              Train dialog recipes for Ideogram 4.6 and MiniMax H3 Image, and
+              a Lightning toggle for workflows with a speed LoRA switch
+            </li>
+            <li>
+              New share links leave out the picture's location, camera details
+              and generation data, unless you untick it
+            </li>
+            <li>Settings › Appearance › Font size: Small, Medium or Large</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="update-card" style="margin-top: 20px">
+        <div class="update-card-body">
+          <h2>333 fixes</h2>
+          <p>
+            Most of this release is fixes. The ones you are most likely to
+            notice:
+          </p>
+          <ul class="release-bullets">
+            <li>
+              <strong>Share links</strong> see only what they cover: not other
+              sets or people, hidden tags, stack names, or likeness to people
+              outside the link. The server refuses request bodies over 128 MiB
+            </li>
+            <li>
+              <strong>Unplugged drives and network shares</strong> no longer
+              cost you pictures, faces, descriptions or scores. Pictures wait
+              until their drive is back
+            </li>
+            <li>
+              <strong>Backups, restores and snapshots</strong> carry checksums,
+              and a damaged or cut-short archive is refused instead of half
+              restored. Locked sets keep their pictures through restores,
+              scans and moves
+            </li>
+            <li>
+              <strong>Imports and exports</strong> survive a dropped
+              connection, exports take what the search shows, and project
+              exports stream instead of filling memory
+            </li>
+            <li>
+              <strong>The grid and the lightbox</strong> keep your place on
+              tag edits, stacking, resizing and long scrolls, and large views
+              load without stutter
+            </li>
+            <li>
+              Photos taken with the camera on its side are tagged, cropped,
+              shared and exported the right way up
+            </li>
+            <li>
+              Typing Japanese, Chinese or Korean with an input method no longer
+              moves lists, closes menus or submits fields
+            </li>
+            <li>
+              Training: Prodigy runs learn properly, Stop no longer sticks, and
+              the loss curve no longer disappears
+            </li>
+            <li>
+              The desktop app stops its server when it crashes, and its logs
+              no longer grow without limit
+            </li>
+          </ul>
+          <p>
+            Every change is in the
+            <a
+              href="https://github.com/Pikselkroken/pixlstash/blob/main/CHANGELOG.md"
+              target="_blank"
+              rel="noopener"
+              >changelog</a
+            >.
+          </p>
+        </div>
+      </article>
+
+      <article class="update-card" style="margin-top: 20px">
+        <div class="update-card-body">
+          <h2>Upgrading to 2.1</h2>
+          <p>
+            Opening a library with 2.1 updates its database. If you need to go
+            back, Settings › Libraries can take the library back to 2.0.4. What
+            you made with 2.1's new features is removed from it, and a copy of
+            the library from before is kept beside it. Snapshots taken before
+            the update list every picture as changed until they are retired.
+          </p>
+          <p>
+            NVIDIA GPUs now run on CUDA 13.2. The desktop app needs NVIDIA
+            driver 580 or newer for its GPU download, and the Docker GPU image
+            needs driver 595 or newer. An existing CUDA 12.8 download keeps
+            working until you install the CUDA 13 one from Settings › Compute.
+            With Docker Compose, add <code>docker-compose.gpu.yml</code> for
+            the GPU image.
+          </p>
+          <p>
+            The sheet, image to image, inpaint and outpaint menus now list
+            PixlStash's own workflows and the ones you tick in Workflows ›
+            Operations. Tick your own there to see them again. See the
+            <a href="upgrade.html">upgrade guide</a> for the steps for your
+            install type.
+          </p>
+        </div>
+      </article>
+
+      <section class="release-cta">
+        <div>
+          <h3>Get PixlStash 2.1</h3>
+          <p>
+            Download the desktop app for Windows, macOS or Linux. Or keep using
+            pip, Docker or the source build, and read the upgrade guide first.
+          </p>
+        </div>
+        <div class="release-cta-actions">
+          <a class="release-btn release-btn-primary" href="install.html"
+            >Download</a
+          >
+          <a class="release-btn release-btn-secondary" href="upgrade.html"
+            >Upgrade guide</a
+          >
+        </div>
+      </section>
+
+      <!-- ── PixlStash 2.0 (previous release) ───────────────────────── -->
+      <div class="prev-release">
+        <span class="prev-release-label">Previous release: PixlStash 2.0</span>
+
       <!-- PixlStash 2.0 -->
       <section class="release-hero">
         <div class="map-hero-head">
@@ -1558,6 +2104,9 @@
           >
         </div>
       </section>
+
+      </div>
+      <!-- end prev-release 2.0 -->
 
       <!-- ── PixlStash 1.13 (previous release) ───────────────────────── -->
       <div class="prev-release">
