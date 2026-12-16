@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measured Freckle Distributions on Real Faces</title>
-<meta name="claude:search" content="A two-page research paper on freckle distributions measured on photographs of real people: where on the face they sit, their sizes, darkness, colour and shape. It compares three real faces with a freckle-drawing tool's Mild, Medium and Full-on presets on two example characters, and lists the slider settings that match each.">
+<meta name="claude:search" content="A two-page research paper on freckle distributions measured on photographs of real people: where on the face they sit, their sizes, darkness, colour and shape. It compares four real faces with a freckle-drawing tool's Subtle, Mild, Medium and Full-on presets on two example characters, and lists the slider settings that match each.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ figcaption b{color:var(--ink)}
 .grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px;display:block}
 .small{font:12.5px/1.4 Inter,system-ui,sans-serif;color:var(--mute)}
 .pb{break-before:page}
-@media print{.page{max-width:none;padding:10mm 13mm}body{font-size:9pt;line-height:1.33}.abstract{font-size:10pt}h1{font-size:19pt}h2{font-size:9.5pt;margin:10px 0 4px}p{margin-bottom:6px}table{font-size:7.3pt}td,th{padding:2px 5px 2px 0}figure{margin:6px 0}figure{break-inside:avoid}figure img{width:28%;margin:0 auto}.grid img{aspect-ratio:7/2}figcaption{margin-top:3px}figcaption,.small{font-size:7.5pt}.grid{grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:4px}.grid .r,.grid .h{font-size:8pt}.pb{break-before:page}}
+@media print{.page{max-width:none;padding:10mm 13mm}body{font-size:9pt;line-height:1.33}.abstract{font-size:10pt}h1{font-size:19pt}h2{font-size:9.5pt;margin:10px 0 4px}p{margin-bottom:6px}table{font-size:7.3pt}td,th{padding:2px 5px 2px 0}figure{margin:6px 0}figure{break-inside:avoid}figure img{width:24%;margin:0 auto}.grid img{aspect-ratio:9/2}figcaption{margin-top:3px}figcaption,.small{font-size:7.5pt}.grid{grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:4px}.grid .r,.grid .h{font-size:8pt}.pb{break-before:page}}
 @page{size:A4;margin:0}
 </style>
 </head>
@@ -46,7 +46,7 @@ figcaption b{color:var(--ink)}
 <main class="page">
   <h1>Measured Freckle Distributions on Real Faces and Their Reproduction in a Procedural Skin Layer</h1>
   <div class="by">Gaute Lindkvist, PixlStash. December 2026</div>
-  <p class="abstract">Freckles are a common feature of fair skin, and adding them convincingly to generated portraits requires more than scattering dark spots across the face. Their position, size, darkness, colour and shape all follow distributions which, to the best of our knowledge, have not previously been measured from photographs in a form that can be used directly for synthesis. In this work we measure 18,371 freckles on 34 openly licensed photographs of 24 people, mapping each freckle onto a common face map through a fitted three dimensional face mesh. We find that freckles are predominantly small, with a median diameter of 0.6 mm, evenly pigmented and typically 8% darker than the skin around them once the skin's own texture is allowed for, and that they gather on the upper cheeks beside the nose while being comparatively sparse on the nose tip, the nose wings and the chin. Contrary to our initial assumption, larger freckles tend to be darker rather than paler, and a freckle's colour levels off as it darkens. We use these measurements to set the defaults of a procedural freckle layer, and fit three presets against real faces ranging from sparsely to densely freckled.</p>
+  <p class="abstract">Freckles are a common feature of fair skin, and adding them convincingly to generated portraits requires more than scattering dark spots across the face. Their position, size, darkness, colour and shape all follow distributions which, to the best of our knowledge, have not previously been measured from photographs in a form that can be used directly for synthesis. In this work we measure 18,371 freckles on 34 openly licensed photographs of 24 people, mapping each freckle onto a common face map through a fitted three dimensional face mesh. We find that freckles are predominantly small, with a median diameter of 0.6 mm, evenly pigmented and typically 8% darker than the skin around them once the skin's own texture is allowed for, and that they gather on the upper cheeks beside the nose while being comparatively sparse on the nose tip, the nose wings and the chin. Contrary to our initial assumption, larger freckles tend to be darker rather than paler, and a freckle's colour levels off as it darkens. We use these measurements to set the defaults of a procedural freckle layer, and fit four presets against real faces ranging from faintly to densely freckled.</p>
 
   <div class="cols">
     <h2>1 Data and Method</h2>
@@ -81,12 +81,13 @@ figcaption b{color:var(--ink)}
 
   <section>
     <h2>3 Reproducing Real Faces</h2>
-    <p>In order to reproduce real faces, we selected three photographs ranging from sparse to dense freckling and fitted Amount together with the Size, Darkness and Colour ranges such that our layer, drawn on Clementine, measures like the photograph, with darkness compared as described in Section 1. The fitted values form the Mild, Medium and Full-on presets, with Medium used as the default for new layers. Nose, Unevenness and Edges remain at 0.3, 0.5 and 0.5, and Large ones paler at 0, since larger freckles were found to be darker.</p>
+    <p>In order to reproduce real faces, we selected four sharp photographs ranging from faint to dense freckling, the faintest from outside the measured set, and fitted Amount together with the Size, Darkness and Colour ranges such that our layer, drawn on Clementine, measures like the photograph, with darkness compared as described in Section 1. The fitted values form the Subtle, Mild, Medium and Full-on presets, with Medium used as the default for new layers. Nose, Unevenness and Edges remain at 0.3, 0.5 and 0.5, and Large ones paler at 0, since larger freckles were found to be darker.</p>
     <div class="grid" role="table" aria-label="Real faces against Clementine and William at the matching preset">
       <span></span><span class="h">Real face</span><span class="h">Clementine</span><span class="h">William</span>
-      <span class="r">Mild</span><img src="../site/assets/freckle-distributions/real0.jpg" alt="Real face with sparse freckles"><img src="../site/assets/freckle-distributions/clementine0.jpg" alt="Clementine with the Mild preset"><img src="../site/assets/freckle-distributions/william0.jpg" alt="William with the Mild preset">
-      <span class="r">Medium</span><img src="../site/assets/freckle-distributions/real1.jpg" alt="Real face with moderate freckles"><img src="../site/assets/freckle-distributions/clementine1.jpg" alt="Clementine with the Medium preset"><img src="../site/assets/freckle-distributions/william1.jpg" alt="William with the Medium preset">
-      <span class="r">Full-on</span><img src="../site/assets/freckle-distributions/real2.jpg" alt="Real face with dense freckles"><img src="../site/assets/freckle-distributions/clementine2.jpg" alt="Clementine with the Full-on preset"><img src="../site/assets/freckle-distributions/william2.jpg" alt="William with the Full-on preset">
+      <span class="r">Subtle</span><img src="../site/assets/freckle-distributions/real0.jpg" alt="Real face with a few faint freckles"><img src="../site/assets/freckle-distributions/clementine0.jpg" alt="Clementine with the Subtle preset"><img src="../site/assets/freckle-distributions/william0.jpg" alt="William with the Subtle preset">
+      <span class="r">Mild</span><img src="../site/assets/freckle-distributions/real1.jpg" alt="Real face with many small faint freckles"><img src="../site/assets/freckle-distributions/clementine1.jpg" alt="Clementine with the Mild preset"><img src="../site/assets/freckle-distributions/william1.jpg" alt="William with the Mild preset">
+      <span class="r">Medium</span><img src="../site/assets/freckle-distributions/real2.jpg" alt="Real face with moderate freckles"><img src="../site/assets/freckle-distributions/clementine2.jpg" alt="Clementine with the Medium preset"><img src="../site/assets/freckle-distributions/william2.jpg" alt="William with the Medium preset">
+      <span class="r">Full-on</span><img src="../site/assets/freckle-distributions/real3.jpg" alt="Real face with dense freckles"><img src="../site/assets/freckle-distributions/clementine3.jpg" alt="Clementine with the Full-on preset"><img src="../site/assets/freckle-distributions/william3.jpg" alt="William with the Full-on preset">
     </div>
     <p class="small" style="margin-top:6px">Figure 2: The real face in each row, then Clementine and William with the preset fitted to it. Reduced for the page, so the smallest freckles show only at full size.</p>
 
@@ -100,20 +101,22 @@ figcaption b{color:var(--ink)}
       <div><h2>4 Changes to the Freckle Layer</h2>
       <p>Program freckles are now placed by the measured density, drawn at random for each layer, and their sizes are skewed towards the small end so that around a third exceed 1 mm. The Amount range has been extended to 40, which is required for a densely freckled face, the Colour range extends to 2.5 with a redder warm end, and Large ones paler defaults to 0. A freckle's colour now levels off as it darkens, as measured; our darkest freckles had otherwise been the most saturated and appeared red. The minimum gap between freckles, which spaced them more evenly than random and halved the share of the densest parts, has been replaced by a clumping field averaged to one over a few millimetres, so that they bunch without leaving the measured density. Heavily freckled faces also receive a faint darkening haze and a little skin texture, both growing with Amount.</p></div>
       <div><h2>5 Limitations and Future Work</h2>
-      <p>The study is limited to 24 people, mostly fair-skinned and red-haired, in compressed web photographs. Faint freckles are missed, although evenly across the face. The upper forehead lies above the fitted mesh and its density is therefore extrapolated, while some detections below the eye are likely to be creases of the lower eyelid. At the resolution of the Full-on photograph, fewer of our freckles clear the common threshold (7.3 against 10.3 per cm²), as the smallest blur together and bunched ones merge, and the colour spread of Mild and Medium is lower than in their photographs, whose skin varies in redness on its own. A larger and more varied set of photographs would strengthen these results, and the added skin texture is a first step towards finer detail such as micropores.</p></div>
+      <p>The study is limited to 24 people, mostly fair-skinned and red-haired, in compressed web photographs. Faint freckles are missed, although evenly across the face. The upper forehead lies above the fitted mesh and its density is therefore extrapolated, while some detections below the eye are likely to be creases of the lower eyelid. At the resolution of the Full-on photograph, fewer of our freckles clear the common threshold (7.3 against 10.3 per cm²), as the smallest blur together and bunched ones merge, and the colour spread of Mild and Medium is lower than in their photographs, whose skin varies in redness on its own. Mild was fitted by eye, as its noisy photograph hides its smallest freckles from the detector, and counts more (3.9 against 2.5 per cm²). A larger and more varied set of photographs would strengthen these results, and the added skin texture is a first step towards finer detail such as micropores.</p></div>
     </div>
-    <p class="small"><b>Photograph credits.</b> Mild: “Brooke Camarda in Sitges”, ZMcCune (WMF), CC BY-SA 4.0. Medium: “Erin Kellyman-8437”, Harald Krichel, CC BY-SA 4.0. Full-on: “Bonanni portrait”, Jorge Jaramillo, CC BY-SA 4.0. All via Wikimedia Commons; cropped by the author under the same licences. Clementine and William are PixlStash demonstration characters.</p>
+    <p class="small"><b>Photograph credits.</b> Subtle: “Elle Fanning-9811”, Harald Krichel, CC BY-SA 4.0. Mild: “Brooke Camarda in Sitges”, ZMcCune (WMF), CC BY-SA 4.0. Medium: “Erin Kellyman-8437”, Harald Krichel, CC BY-SA 4.0. Full-on: “Bonanni portrait”, Jorge Jaramillo, CC BY-SA 4.0. All via Wikimedia Commons; cropped by the author under the same licences. Clementine and William are PixlStash demonstration characters.</p>
   </section>
 </main>
 <script>
 {
 const ROWS = [
-  {name: "Mild", per: [2.5, 2.6], d50: [0.73, 0.59], d95: [2.38, 1.76], dark: ["13.5, 24.3", "13.2, 22.9"], col: [1.56, 1.32]},
+  {name: "Subtle", per: [3.9, 3.9], d50: [0.47, 0.61], d95: [1.76, 1.29], dark: ["8.0, 13.7", "7.4, 16.5"], col: [1.12, 1.22]},
+  {name: "Mild", per: [2.5, 3.9], d50: [0.73, 0.49], d95: [2.38, 1.25], dark: ["13.5, 24.3", "12.2, 21.4"], col: [1.56, 1.27]},
   {name: "Medium", per: [5.0, 6.2], d50: [0.62, 0.57], d95: [2.01, 2.20], dark: ["9.5, 19.6", "10.4, 19.0"], col: [1.68, 1.30]},
   {name: "Full-on", per: [10.3, 7.3], d50: [0.49, 0.48], d95: [1.47, 1.01], dark: ["11.6, 21.4", "12.1, 22.7"], col: [1.21, 1.23]},
 ];
 const SLIDERS = {
-  Mild: "Amount 11 · Size 0.3–3.5 mm · Darkness 0.028–0.14 · Colour 0.3–1.1",
+  Subtle: "Amount 2 · Size 0.25–1.5 mm · Darkness 0.008–0.07 · Colour 0.3–1.1",
+  Mild: "Amount 22 · Size 0.25–1.8 mm · Darkness 0.012–0.12 · Colour 0.3–1.1",
   Medium: "Amount 20 · Size 0.3–3.5 mm · Darkness 0.018–0.10 · Colour 0.3–1.0",
   "Full-on": "Amount 40 · Size 0.2–1.5 mm · Darkness 0.04–0.13 · Colour 0–0.4",
 };
