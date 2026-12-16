@@ -815,7 +815,7 @@
       <div class="page-hero hero-split">
         <div class="hero-main">
         <a class="launch-pill" href="whatsnew.html"
-          ><span>New</span> PixlStash 2.1: the Studio, skin detail and 333 fixes →</a
+          ><span>New</span> PixlStash 2.1: the Studio and 333 fixes →</a
         >
         <h1>A desktop image manager for creators</h1>
         <p>
@@ -852,17 +852,7 @@
             <a class="needs-you-link" href="report.html">Found a bug? Report it &rarr;</a>
           </p>
           <div class="needs-you-carousel">
-            <a class="needs-you-card" href="freckle-distributions.html">
-              <img
-                src="assets/freckle-distributions/william3.jpg"
-                width="256"
-                height="256"
-                alt="Freckles measured on real faces"
-              />
-              <span class="needs-you-text">Freckles measured on real faces</span>
-              <span class="needs-you-link">See how &rarr;</span>
-            </a>
-            <a class="needs-you-card is-off" href="minimax-h3-image.html">
+            <a class="needs-you-card" href="minimax-h3-image.html">
               <img
                 src="assets/minimax-h3-image/fig1_official_vs_fixed.jpg"
                 width="256"
@@ -893,27 +883,6 @@
               src="assets/Locations.jpg"
               alt="The Studio in PixlStash 2.1: six locations, from a bedroom to a clay farm, each from the front, the reverse, the left and the right"
             />
-          </div>
-        </div>
-        <div class="launch-head">
-          <div>
-            <span class="launch-kicker">New in 2.1</span>
-            <h2>Skin detail that stays put</h2>
-            <p class="launch-lead">
-              Give a person freckles, moles and blemishes that stay in the
-              same place on every picture, whichever way they turn. Try them
-              on before you apply them.
-            </p>
-          </div>
-          <div class="launch-video">
-            <video
-              src="assets/SkinDetail.mp4"
-              aria-label="Skin detail in the lightbox's Edit tab: freckles, moles and blemishes layers on Clementine, previewed on her face with a strength slider each, then applied"
-              autoplay
-              loop
-              muted
-              playsinline
-            ></video>
           </div>
         </div>
         <div class="launch-head">
@@ -1134,6 +1103,7 @@
         const box = document.querySelector(".needs-you-carousel");
         const dotsBox = document.querySelector(".needs-you-dots");
         const cards = [...box.children];
+        if (cards.length < 2) return;
         let i = 0;
         let held = false;
         let timer;
