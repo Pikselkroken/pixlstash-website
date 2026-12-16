@@ -1326,6 +1326,36 @@
         </div>
       </section>
 
+      <section class="map-detail" id="v21-face">
+        <div>
+          <h2>Detail face</h2>
+          <article class="update-card update-card--video">
+            <video
+              class="zoomable-video"
+              src="assets/FaceDetailing.mp4"
+              aria-label="Detail face on a picture of Clementine and William, where one LoRA has made both faces alike: a face pass on Clementine with her LoRA, then on William with his, and the before and after compared"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                With two people in a picture, one person's LoRA often makes
+                both faces look alike. <strong>Detail face</strong> fixes it
+                one face at a time: pick the face and the person, and it
+                redraws that face with their own LoRA, keeping the expression.
+              </p>
+              <p>
+                It works with Z-Image and Krea 2 LoRAs. Find it in the Edit
+                tab, and compare before and after when it is done.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="map-detail" id="v21-scenes">
         <div>
           <h2>Scenes <span class="release-kicker">Preview</span></h2>
@@ -1437,10 +1467,6 @@
             <li>
               The <strong>Extend</strong> tool (X) in the Edit tab outpaints
               past the picture's edges, up to three times its size on each side
-            </li>
-            <li>
-              <strong>Detail face</strong> redraws a face sharper with the
-              person's Z-Image or Krea 2 LoRA, keeping its expression
             </li>
             <li>
               Workflows › Operations chooses which workflows the sheet, image
