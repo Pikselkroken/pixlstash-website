@@ -1304,23 +1304,11 @@
               alt="The Guide in PixlStash 2.1: Start here, New in 2.x and every concept as an illustrated card, browsable by goal or workspace, with a search box"
               loading="lazy"
             />
-            <div class="update-card-cols">
-              <div class="update-card-body">
-                <p>
-                  Open the <strong>Guide</strong> from the title bar, or press
-                  F1, to see everything PixlStash can do. Every feature is a
-                  card with a picture. Search, or browse by what you want to
-                  do or by workspace.
-                </p>
-              </div>
-              <div class="update-card-body">
-                <p>
-                  Open a card for its tasks and a page with screenshots.
-                  <strong>Show me</strong> points at the button to press on
-                  the real screen. Cards your library is not ready for yet say
-                  what to do first.
-                </p>
-              </div>
+            <div class="update-card-body">
+              <p>
+                Press F1 for a guide to all major PixlStash features. Search it, or browse by what you want to do.
+                <strong>Show me</strong> points at the button to press.
+              </p>
             </div>
           </article>
         </div>
@@ -1342,14 +1330,13 @@
             ></video>
             <div class="update-card-body">
               <p>
-                With two people in a picture, one person's LoRA often makes
-                both faces look alike. <strong>Detail face</strong> fixes it
-                one face at a time: pick the face and the person, and it
-                redraws that face with their own LoRA, keeping the expression.
+                Two people in one picture often end up with the same face.
+                <strong>Detail face</strong> redraws each face with that
+                person's own LoRA and keeps the expression.
               </p>
               <p>
-                It works with Z-Image and Krea 2 LoRAs. Find it in the Edit
-                tab, and compare before and after when it is done.
+                It is in the Edit tab, and works with Z-Image and Krea 2
+                LoRAs.
               </p>
             </div>
           </article>
@@ -1456,60 +1443,48 @@
           <h2>Also in 2.1</h2>
           <ul class="release-bullets">
             <li>
-              <strong>Smart sets</strong>: Save as smart set… with filters on
-              makes a set that fills itself and keeps up as you import, tag and
-              score
+              <strong>Smart sets</strong> that fill themselves
+              from your filters
             </li>
             <li>
-              Search by colour, with twelve swatches or an eyedropper, and
-              Filters › Date for a range of days
+              Search by colour, and filter by date
             </li>
             <li>
-              The <strong>Extend</strong> tool (X) in the Edit tab outpaints
-              past the picture's edges, up to three times its size on each side
+              <strong>Extend</strong> makes a picture bigger by
+              drawing past its edges
             </li>
             <li>
-              Workflows › Operations chooses which workflows the sheet, image
-              to image, inpaint, outpaint and face detailer menus list, and in
-              what order
+              More video formats play, such as ProRes, MOV and
+              MKV. See the sound, and save a frame as a picture
             </li>
             <li>
-              Videos the browser cannot play, such as ProRes, MOV and MKV, play
-              in the lightbox, with eleven frames to judge a clip by and a
-              waveform for its sound. Right-click a video to keep the frame you
-              are on as a picture
+              Move the picture viewer to a second screen
             </li>
             <li>
-              Detach Lightbox moves the picture viewer to a window of its own,
-              for a second display
+              See which sets a picture is in, and drag a set onto
+              a picture to add it
             </li>
             <li>
-              Set tabs on grid cards show which sets a picture is in; drag a
-              set onto a picture to add it
+              A new stack shows its best picture first. Heart a
+              picture to make it the cover
             </li>
             <li>
-              A new stack leads with its best picture, and hearting a picture
-              makes it the cover
+              Faces are found in anime and cartoon pictures
             </li>
             <li>
-              Faces are found in anime and cartoon pictures too
+              Open a picture's folder, or turn a folder into a set
+              or a person
             </li>
             <li>
-              Right-click a picture for Show in folder, or a folder in the
-              Folders tree to make a set or a person from it
+              Camera Filter adds film grain and a faint lens flare
             </li>
             <li>
-              Camera Filter adds film grain, lens fringing and a faint flare
+              Share links leave out location, camera and
+              generation data
             </li>
             <li>
-              Train dialog recipes for Ideogram 4.6 and MiniMax H3 Image, and
-              a Lightning toggle for workflows with a speed LoRA switch
+              Pick a smaller or larger font in Settings
             </li>
-            <li>
-              New share links leave out the picture's location, camera details
-              and generation data, unless you untick it
-            </li>
-            <li>Settings › Appearance › Font size: Small, Medium or Large</li>
           </ul>
         </div>
       </article>
@@ -1568,26 +1543,24 @@
         <div class="update-card-body">
           <h2>Upgrading to 2.1</h2>
           <p>
-            Opening a library with 2.1 updates its database. If you need to go
-            back, Settings › Libraries can take the library back to 2.0.4. What
-            you made with 2.1's new features is removed from it, and a copy of
-            the library from before is kept beside it. Snapshots taken before
-            the update list every picture as changed until they are retired.
+            2.1 updates a library's database when you open it. To go back,
+            Settings › Libraries can return it to 2.0.4. Anything made with
+            2.1's new features is removed, and a copy of the library is kept.
+            Older snapshots show every picture as changed.
           </p>
           <p>
-            NVIDIA GPUs now run on CUDA 13.2. The desktop app needs NVIDIA
-            driver 580 or newer for its GPU download, and the Docker GPU image
-            needs driver 595 or newer. An existing CUDA 12.8 download keeps
-            working until you install the CUDA 13 one from Settings › Compute.
-            With Docker Compose, add <code>docker-compose.gpu.yml</code> for
-            the GPU image.
+            NVIDIA GPUs now use CUDA 13.2. The desktop app needs driver 580 or
+            newer, and the Docker GPU image needs 595 or newer. Your CUDA 12.8
+            download keeps working until you install the new one from
+            Settings › Compute. With Docker Compose, add
+            <code>docker-compose.gpu.yml</code> for the GPU.
           </p>
           <p>
-            The sheet, image to image, inpaint and outpaint menus now list
+            The sheet, image to image, inpaint and outpaint menus now show
             PixlStash's own workflows and the ones you tick in Workflows ›
-            Operations. Tick your own there to see them again. See the
-            <a href="upgrade.html">upgrade guide</a> for the steps for your
-            install type.
+            Operations. Tick your own there to bring them back. The
+            <a href="upgrade.html">upgrade guide</a> has the steps for your
+            install.
           </p>
         </div>
       </article>
