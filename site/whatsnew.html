@@ -7,7 +7,7 @@
     <title>What's New in PixlStash 2.1</title>
     <meta
       name="description"
-      content="What's new in PixlStash 2.1: the Studio, where you put your people in a location with outfits and props and shoot the scene; outfit, location and prop sheets; skin detail that keeps freckles and moles in place on every picture of a person; smart sets, colour search, a Guide, and 333 fixes."
+      content="What's new in PixlStash 2.1: the Studio, where you generate people, locations, props and wardrobe, with scenes as a preview; skin detail that keeps freckles and moles in place on every picture of a person; smart sets, colour search, a Guide, and 333 fixes."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -858,6 +858,18 @@
         max-height: none;
       }
 
+      .map-detail h2 .release-kicker {
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+
+      .update-card-note {
+        margin: 0 0 16px;
+        color: var(--muted);
+        line-height: 1.58;
+        max-width: 70ch;
+      }
+
       /* A side-by-side card shows the part of the screen the section is
          about, cropped from a corner; the lightbox still opens all of it. */
       .map-detail .update-card--solo > img {
@@ -1089,61 +1101,57 @@
         <div class="map-hero-head">
           <div>
             <span class="release-kicker">PixlStash 2.1</span>
-            <h1>The Studio, Skin detail and 333 fixes</h1>
+            <h1>The Studio, skin detail and 333 fixes</h1>
           </div>
           <p>
-            PixlStash 2.1 adds the Studio, a fourth workspace where you put
-            your people in a place, in their own outfits and with props, and
-            shoot the scene. Skin detail gives a person freckles, moles and
-            blemishes that stay where they are on every picture. And 333 fixes.
+            The Studio is new in 2.1: generate people, locations, props and
+            wardrobe. Skin detail adds freckles, moles and blemishes that stay
+            in place on every picture of a person. Scenes, where you put it
+            all together, are a preview. Plus 333 fixes.
           </p>
         </div>
         <div class="map-hero-body">
           <div class="app-map">
             <img
               class="zoomable-image"
-              src="assets/Diner.jpg"
-              alt="The Studio in PixlStash 2.1: the scene At the diner, with Beth, Clementine and William placed on a picture of a diner and a rubber duck on the counter, the cast and props below, and the Qwen-Image 2.1 3D Figures Scene workflow chosen under Shoot"
+              src="assets/Locations.jpg"
+              alt="All locations in the Studio: a bedroom, a kitchen, a pub called The Winchester, a diner, a clay farm and an anime living room, each from the front, the reverse, the left and the right, with numbered pins on the Cast, Wardrobe, Locations and Props rows, the diner's four views, and the Scene button"
             />
-            <span class="app-ring" style="left: 19.7%; top: 9.2%; width: 61.1%; height: 44.2%"></span>
-            <span class="app-pin" style="left: 19.7%; top: 9.2%" aria-hidden="true">1</span>
-            <span class="app-ring" style="left: 0.5%; top: 10.1%; width: 18.2%; height: 8.1%"></span>
-            <span class="app-pin" style="left: 15.5%; top: 14.1%" aria-hidden="true">2</span>
-            <span class="app-ring" style="left: 82.2%; top: 30.4%; width: 17.3%; height: 11.1%"></span>
-            <span class="app-pin" style="left: 82.2%; top: 30.4%" aria-hidden="true">3</span>
+            <span class="app-ring" style="left: 0.1%; top: 14.5%; width: 24.6%; height: 12.8%"></span>
+            <span class="app-pin" style="left: 24.7%; top: 14.5%" aria-hidden="true">1</span>
+            <span class="app-ring" style="left: 61.8%; top: 39.2%; width: 34%; height: 29.6%"></span>
+            <span class="app-pin" style="left: 95.8%; top: 39.2%" aria-hidden="true">2</span>
+            <span class="app-ring" style="left: 0.7%; top: 96%; width: 6.6%; height: 3.4%"></span>
+            <span class="app-pin" style="left: 7.3%; top: 93%" aria-hidden="true">3</span>
           </div>
           <ol class="map-legend">
             <li>
               <span class="app-pin" aria-hidden="true">1</span>
               <div>
-                <h2><a href="#v21-studio">Set up a scene and shoot it</a></h2>
+                <h2><a href="#v21-sheets">People, wardrobe, locations and props</a></h2>
                 <p>
-                  Pick a location, bring in the cast and the props, and drag
-                  each one to where they stand. Say what is happening and press
-                  Shoot. The takes collect on the scene.
+                  Each has its own list in the Studio. Describe what you want
+                  and PixlStash generates it from several angles that match.
                 </p>
               </div>
             </li>
             <li>
               <span class="app-pin" aria-hidden="true">2</span>
               <div>
-                <h2><a href="#v21-sheets">Cast, wardrobe, locations and props</a></h2>
+                <h2><a href="#v21-locations">Locations from four sides</a></h2>
                 <p>
-                  Outfits, locations and props are drawn as sheets, the way
-                  characters are: several angles of one thing that agree with
-                  each other, in a photo, 3D, anime, cartoon or clay style.
+                  Front, back, left and right. Pick a style: photo, 3D, anime,
+                  cartoon or clay.
                 </p>
               </div>
             </li>
             <li>
               <span class="app-pin" aria-hidden="true">3</span>
               <div>
-                <h2><a href="#v21-shoot">Shoot with 3D figures</a></h2>
+                <h2><a href="#v21-scenes">Scenes (preview)</a></h2>
                 <p>
-                  The Qwen-Image 2.1 3D Figures workflow stands a simple 3D
-                  figure of each person in the room's own camera, so people
-                  come out at the right size and place, with their feet on the
-                  floor.
+                  Put people and props in a location and generate pictures of
+                  it. Still being finished.
                 </p>
               </div>
             </li>
@@ -1151,76 +1159,9 @@
         </div>
       </section>
 
-      <section class="map-detail" id="v21-studio">
-        <div>
-          <h2>The Studio: set up a scene and shoot it</h2>
-          <article class="update-card">
-            <img
-              class="zoomable-image"
-              src="assets/Scene1.jpg"
-              alt="The scene At the diner in the Studio: Beth, Clementine and William placed on the diner with what each is doing written under them, a rubber duck prop on the counter, four takes in the sidebar, and Weather, Time, Happening and Shoot on the right"
-              loading="lazy"
-            />
-            <div class="update-card-cols">
-              <div class="update-card-body">
-                <p>
-                  The Studio sits after Media in the title bar. A scene is a
-                  location with a cast in it. Each person wears an outfit from
-                  their wardrobe and is doing something, and props stand where
-                  you put them.
-                </p>
-                <p>
-                  Drag people and props onto the location's picture, and give
-                  each one a word or two about what they are doing. Weather,
-                  time of day, what is happening and the light on the cast go
-                  into the prompt for you.
-                </p>
-              </div>
-              <div class="update-card-body">
-                <p>
-                  Choose the workflow under <strong>Stills with</strong>, how
-                  many takes, and press <strong>Shoot</strong>. Every take
-                  collects on the scene, in the sidebar, and lands in your
-                  library like any other picture.
-                </p>
-                <p>
-                  The project you pick at the top carries between Media and the
-                  Studio, so a project's cast, wardrobe, locations and props
-                  stay together.
-                </p>
-              </div>
-            </div>
-          </article>
-          <article class="update-card update-card--video" style="margin-top: 20px">
-            <video
-              class="zoomable-video"
-              src="assets/DinerScene.mp4"
-              aria-label="Making the scene At the diner: choosing the diner as the location, placing Beth, Clementine and William and a rubber duck, describing the scene, shooting it and opening a take"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="metadata"
-            ></video>
-            <div class="update-card-body">
-              <p>
-                A scene from start to finish: the diner, three people, a rubber
-                duck on the counter, and a take to look at.
-              </p>
-              <p>
-                <strong>Saturation Match</strong> is there as a Finish on the
-                takes. It tones down a person who is more colourful than the
-                room around them, and files the result beside the take. It is
-                in Filters for any picture too.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section class="map-detail" id="v21-sheets">
         <div>
-          <h2>Cast, wardrobe, locations and props</h2>
+          <h2>The Studio: generate people, locations, props and wardrobe</h2>
           <article class="update-card">
             <div class="update-card-media-pair">
               <img
@@ -1239,19 +1180,18 @@
             <div class="update-card-cols">
               <div class="update-card-body">
                 <p>
-                  The cast is your people, with their reference pictures. A
-                  person's screen has <strong>New character sheet…</strong>,
-                  and <strong>Generate new person</strong> at the end of All
-                  people starts from a name and a description.
+                  The Studio is next to Media in the title bar.
+                  <strong>People</strong> are your cast. Generate a new person
+                  from a name and a description, or make a new character sheet
+                  for someone you already have.
                 </p>
               </div>
               <div class="update-card-body">
                 <p>
-                  Outfits are drawn as sheets: front, three-quarter, side and
-                  back, drawn together so they agree. The best sheet is kept
-                  and cut into pictures in a set of their own. Right-click a
-                  person for <strong>Draw outfit sheets…</strong>, or use the
-                  button on Wardrobe.
+                  <strong>Wardrobe</strong>: describe an outfit and get it
+                  from the front, three-quarter, side and back. Keep the one
+                  you like. Start from the Wardrobe button, or right-click a
+                  person.
                 </p>
               </div>
             </div>
@@ -1269,12 +1209,12 @@
             ></video>
             <div class="update-card-body">
               <p>
-                Describe the outfit, draw a few sheets and keep the one that
-                looks right. MiniMax H3 Image is the workflow sheets start on.
+                Describe the outfit, generate a few and keep the best. MiniMax
+                H3 Image is the default.
               </p>
             </div>
           </article>
-          <article class="update-card" style="margin-top: 20px">
+          <article class="update-card" id="v21-locations" style="margin-top: 20px">
             <div class="update-card-media-pair">
               <img
                 class="zoomable-image"
@@ -1292,25 +1232,20 @@
             <div class="update-card-cols">
               <div class="update-card-body">
                 <p>
-                  <strong>Create location…</strong> draws a place from the
-                  front, the reverse and both sides. Describe the layout once,
-                  and say what each view shows.
-                  <strong>More angles…</strong> on a location draws new views
-                  of exactly that place from one of its pictures: Qwen-Image
-                  2.1 turns the camera 30° where it stands, and a MiniMax H3
-                  video goes further.
+                  <strong>Locations</strong>: describe a place and get it from
+                  the front, back, left and right. <strong>More angles…</strong>
+                  adds new views of a place you already have.
                 </p>
               </div>
               <div class="update-card-body">
                 <p>
-                  <strong>Draw prop sheets…</strong> does the same for things:
-                  a lunchbox, a tractor, a duck.
+                  <strong>Props</strong> work the same way: a lunchbox, a
+                  tractor, a duck.
                 </p>
                 <p>
-                  Every sheet has a <strong>Style</strong>: Photo, 3D render,
-                  Anime, Cartoon, Claymation, or Custom, where you describe the
-                  style in a few words. The farm above is clay; the cheese is a
-                  cartoon.
+                  Pick a <strong>Style</strong> for each: photo, 3D, anime,
+                  cartoon, clay, or describe your own. The farm is clay; the
+                  cheese is a cartoon.
                 </p>
               </div>
             </div>
@@ -1328,7 +1263,7 @@
             ></video>
             <div class="update-card-body">
               <p>
-                Creating a location, The Winchester. Long waits are sped up.
+                Generating a location: The Winchester. Long waits are sped up.
               </p>
             </div>
           </article>
@@ -1344,49 +1279,16 @@
               preload="metadata"
             ></video>
             <div class="update-card-body">
-              <p>A prop sheet in the Cartoon style.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="map-detail" id="v21-shoot">
-        <div>
-          <h2>Shoot with 3D figures</h2>
-          <article class="update-card update-card--video">
-            <video
-              class="zoomable-video"
-              src="assets/FarmFun.mp4"
-              aria-label="The scene Farm fun on the clay farm: placing Olga, a red tractor, a rubber duck and a lunchbox, then shooting two takes"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="metadata"
-            ></video>
-            <div class="update-card-body">
-              <p>
-                Pick <strong>Qwen-Image 2.1 3D Figures Scene</strong> under
-                Stills with. PixlStash builds a simple 3D figure of each person
-                in the room's own camera, so they stand at the right size and
-                place, with whole feet. Each person stays where you put them,
-                moved a little sideways only to keep them out of the furniture.
-              </p>
-              <p>
-                Qwen-Image 2.1 then gives each person their own face, and
-                PixlStash adds the room's own grain. The first time, the Studio
-                installs about 500 MB of extra packages.
-              </p>
+              <p>A prop in the cartoon style.</p>
             </div>
           </article>
           <article class="update-card" style="margin-top: 20px">
             <div class="update-card-body">
               <p>
-                <strong>Studio cards in ComfyUI.</strong> Four new loader
-                nodes, Location, Wardrobe, Prop and Cast, list your Studio
-                cards and load one of a card's angles straight into a graph.
-                Wire a Project Loader to see only one project's cards. See
-                <a href="comfyui.html">the ComfyUI nodes</a>.
+                <strong>In ComfyUI too.</strong> Four new nodes, Location,
+                Wardrobe, Prop and Cast Loader, load anything from the Studio
+                into your workflow. See <a href="comfyui.html">the ComfyUI
+                nodes</a>.
               </p>
             </div>
           </article>
@@ -1410,15 +1312,13 @@
             <div class="update-card-body">
               <p>
                 Give a person freckles, moles and blemishes that stay in the
-                same place on every picture of them, whatever way the head
-                turns. Save them as layers, and group layers into a set with a
-                strength for each.
+                same place on every picture, whichever way they turn. Save them
+                as layers and set how strong each one is.
               </p>
               <p>
-                Skin detail in the lightbox's Edit tab previews the set on the
-                faces in the picture before anything is saved. Freckles gather
-                on the nose and cheeks and run up to the hairline, never onto
-                hair, and blemishes follow the light in the picture.
+                Try them on a picture in the Edit tab before you apply them.
+                Freckles stay on the skin, not the hair, and blemishes match
+                the light.
               </p>
             </div>
           </article>
@@ -1435,10 +1335,103 @@
             ></video>
             <div class="update-card-body">
               <p>
-                A picture remembers which layers are drawn on it, and so do
-                copies made from it, so applying the set again never doubles
-                the marks. Applying again starts from the original and replaces
-                the earlier result.
+                Applying again replaces the earlier result, so the marks never
+                double up.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-scenes">
+        <div>
+          <h2>Scenes <span class="release-kicker">Preview</span></h2>
+          <p class="update-card-note">
+            Scenes are a preview in 2.1. They work, but shooting several takes
+            of a scene at once is still being finished, so expect changes.
+          </p>
+          <article class="update-card">
+            <img
+              class="zoomable-image"
+              src="assets/Scene1.jpg"
+              alt="The scene At the diner in the Studio: Beth, Clementine and William placed on the diner with what each is doing written under them, a rubber duck prop on the counter, four takes in the sidebar, and Weather, Time, Happening and Shoot on the right"
+              loading="lazy"
+            />
+            <div class="update-card-cols">
+              <div class="update-card-body">
+                <p>
+                  A scene is a location with people and props in it. Drag them
+                  where you want them and say what each one is doing.
+                </p>
+                <p>
+                  Add the weather, the time of day and what is happening.
+                </p>
+              </div>
+              <div class="update-card-body">
+                <p>
+                  Pick a workflow and how many takes, and press
+                  <strong>Shoot</strong>. The pictures collect on the scene and
+                  go into your library.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/DinerScene.mp4"
+              aria-label="Making the scene At the diner: choosing the diner as the location, placing Beth, Clementine and William and a rubber duck, describing the scene, shooting it and opening a take"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                A whole scene: the diner, three people and a rubber duck, two
+                takes at a time.
+              </p>
+              <p>
+                <strong>Saturation Match</strong> tones down a person who is
+                more colourful than the room. It is in Filters for any picture
+                too.
+              </p>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/FarmFun.mp4"
+              aria-label="The scene Farm fun on the clay farm: placing Olga, a red tractor, a rubber duck and a lunchbox, then shooting two takes"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                The clay farm, with Olga, a tractor, a duck and a lunchbox.
+              </p>
+            </div>
+          </article>
+          <article class="update-card" style="margin-top: 20px">
+            <img
+              class="zoomable-image"
+              src="assets/Diner.jpg"
+              alt="The scene At the diner with Qwen-Image 2.1 3D Figures Scene chosen under Stills with, and Shoot 1"
+              loading="lazy"
+            />
+            <div class="update-card-body">
+              <p>
+                With the <strong>Qwen-Image 2.1 3D Figures Scene</strong>
+                workflow, PixlStash first stands a simple 3D figure of each
+                person in the room, so everyone is the right size and stays
+                where you put them. Then it gives each person their own face.
+              </p>
+              <p>
+                The first time, it installs about 500 MB of extra packages.
               </p>
             </div>
           </article>
