@@ -61,6 +61,19 @@ jobs:
           ref: ${{ steps.stable.outputs.tag }}
           persist-credentials: false
 
+      # A tag pushed before its release pull request merged ships the old
+      # manifests, so download links and update checks name the old version.
+      - name: Refuse a tag whose manifest names another version
+        env:
+          TAG: ${{ steps.stable.outputs.tag }}
+        run: |
+          WANT="${TAG#v}"; WANT="${WANT%%-*}"
+          HAVE=$(python3 -c 'import json; print(json.load(open("site/latest-version/electron.json"))["version"])')
+          if [ "$WANT" != "$HAVE" ]; then
+            echo "::error::$TAG ships latest-version/electron.json $HAVE, not $WANT. Merge the release pull request, then tag the merge."
+            exit 1
+          fi
+
       # Missing branch: no /test/.
       - name: Check out the test branch
         continue-on-error: true

@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What's New in PixlStash 2.0</title>
+    <title>What's New in PixlStash 2.1</title>
     <meta
       name="description"
-      content="What's new in PixlStash 2.0: train a LoRA from a person or a set and use it right away, face likeness clusters, character sheets for training, a Models workspace that sorts and moves model files, tags that copy, paste and suggest themselves in search, and pictures copied out as their original files."
+      content="What's new in PixlStash 2.1: the Studio, where you generate people, locations, props and wardrobe, with scenes as a preview; smart sets, colour search, a Guide, and 333 fixes."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -858,6 +858,18 @@
         max-height: none;
       }
 
+      .map-detail h2 .release-kicker {
+        vertical-align: middle;
+        margin-left: 8px;
+      }
+
+      .update-card-note {
+        margin: 0 0 16px;
+        color: var(--muted);
+        line-height: 1.58;
+        max-width: 70ch;
+      }
+
       /* A side-by-side card shows the part of the screen the section is
          about, cropped from a corner; the lightbox still opens all of it. */
       .map-detail .update-card--solo > img {
@@ -1083,6 +1095,497 @@
     <div class="shell">
       <div id="nav-placeholder"></div>
       <script src="nav.js"></script>
+
+      <!-- PixlStash 2.1 -->
+      <section class="release-hero">
+        <div class="map-hero-head">
+          <div>
+            <span class="release-kicker">PixlStash 2.1</span>
+            <h1>The Studio and 333 fixes</h1>
+          </div>
+          <p>
+            The Studio is new in 2.1: generate people, locations, props and
+            wardrobe. Scenes, where you put it all together, are a preview.
+            Plus 333 fixes.
+          </p>
+        </div>
+        <div class="map-hero-body">
+          <div class="app-map">
+            <img
+              class="zoomable-image"
+              src="assets/Locations.jpg"
+              alt="All locations in the Studio: a bedroom, a kitchen, a pub called The Winchester, a diner, a clay farm and an anime living room, each from the front, the reverse, the left and the right, with numbered pins on the Cast, Wardrobe, Locations and Props rows, the diner's four views, and the Scene button"
+            />
+            <span class="app-ring" style="left: 0.1%; top: 14.5%; width: 24.6%; height: 12.8%"></span>
+            <span class="app-pin" style="left: 24.7%; top: 14.5%" aria-hidden="true">1</span>
+            <span class="app-ring" style="left: 61.8%; top: 39.2%; width: 34%; height: 29.6%"></span>
+            <span class="app-pin" style="left: 95.8%; top: 39.2%" aria-hidden="true">2</span>
+            <span class="app-ring" style="left: 0.7%; top: 96%; width: 6.6%; height: 3.4%"></span>
+            <span class="app-pin" style="left: 7.3%; top: 93%" aria-hidden="true">3</span>
+          </div>
+          <ol class="map-legend">
+            <li>
+              <span class="app-pin" aria-hidden="true">1</span>
+              <div>
+                <h2><a href="#v21-sheets">People, wardrobe, locations and props</a></h2>
+                <p>
+                  Each has its own list in the Studio. Describe what you want
+                  and PixlStash generates it from several angles that match.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="app-pin" aria-hidden="true">2</span>
+              <div>
+                <h2><a href="#v21-locations">Locations from four sides</a></h2>
+                <p>
+                  Front, back, left and right. Pick a style: photo, 3D, anime,
+                  cartoon or clay.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="app-pin" aria-hidden="true">3</span>
+              <div>
+                <h2><a href="#v21-scenes">Scenes (preview)</a></h2>
+                <p>
+                  Put people and props in a location and generate pictures of
+                  it. Still being finished.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-sheets">
+        <div>
+          <h2>The Studio: generate people, locations, props and wardrobe</h2>
+          <article class="update-card">
+            <div class="update-card-media-pair">
+              <img
+                class="zoomable-image"
+                src="assets/Cast.jpg"
+                alt="All people in the Studio: Barry the garden gnome, Bernhard, Beth, Clementine, Nina and Olga, a clay figure, each with their reference pictures and how many outfits and scenes they have"
+                loading="lazy"
+              />
+              <img
+                class="zoomable-image"
+                src="assets/Wardrobe.jpg"
+                alt="The Studio's wardrobe: a fireman's uniform, lederhosen, a mustard raincoat, a red cocktail dress and a sailor outfit, each drawn front, three-quarter, side and back"
+                loading="lazy"
+              />
+            </div>
+            <div class="update-card-cols">
+              <div class="update-card-body">
+                <p>
+                  The Studio is next to Media in the title bar.
+                  <strong>People</strong> are your cast. Generate a new person
+                  from a name and a description, or make a new character sheet
+                  for someone you already have.
+                </p>
+              </div>
+              <div class="update-card-body">
+                <p>
+                  <strong>Wardrobe</strong>: describe an outfit and get it
+                  from the front, three-quarter, side and back. Keep the one
+                  you like. Start from the Wardrobe button, or right-click a
+                  person.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/CocktailDress.mp4"
+              aria-label="Drawing outfit sheets of a red cocktail dress: the description, two sheets of four angles each, and the kept sheet arriving in the wardrobe"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                Describe the outfit, generate a few and keep the best. MiniMax
+                H3 Image is the default.
+              </p>
+            </div>
+          </article>
+          <article class="update-card" id="v21-locations" style="margin-top: 20px">
+            <div class="update-card-media-pair">
+              <img
+                class="zoomable-image"
+                src="assets/Locations.jpg"
+                alt="All locations in the Studio: a bedroom, a kitchen, a pub called The Winchester, a diner, a clay farm and an anime living room, each seen from the front, the reverse, the left and the right"
+                loading="lazy"
+              />
+              <img
+                class="zoomable-image"
+                src="assets/Props.jpg"
+                alt="All props in the Studio: a ball of green yarn, a blue lunchbox, a rusty oil barrel, a red tractor, a cartoon wedge of cheese and a rubber duck in a beret, each from four angles"
+                loading="lazy"
+              />
+            </div>
+            <div class="update-card-cols">
+              <div class="update-card-body">
+                <p>
+                  <strong>Locations</strong>: describe a place and get it from
+                  the front, back, left and right. <strong>More angles…</strong>
+                  adds new views of a place you already have.
+                </p>
+              </div>
+              <div class="update-card-body">
+                <p>
+                  <strong>Props</strong> work the same way: a lunchbox, a
+                  tractor, a duck.
+                </p>
+                <p>
+                  Pick a <strong>Style</strong> for each: photo, 3D, anime,
+                  cartoon, clay, or describe your own. The farm is clay; the
+                  cheese is a cartoon.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/TheWinchester.mp4"
+              aria-label="Creating The Winchester, a pub: the location description, the wide pictures drawn from it, and the four views kept as a new location"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                Generating a location: The Winchester. Long waits are sped up.
+              </p>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/Cheese.mp4"
+              aria-label="Drawing prop sheets of a cartoon wedge of stinky Swiss cheese: the description, a sheet of four angles, and the prop arriving among the others"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>A prop in the cartoon style.</p>
+            </div>
+          </article>
+          <article class="update-card" style="margin-top: 20px">
+            <div class="update-card-body">
+              <p>
+                <strong>In ComfyUI too.</strong> Four new nodes, Location,
+                Wardrobe, Prop and Cast Loader, load anything from the Studio
+                into your workflow. See <a href="comfyui.html">the ComfyUI
+                nodes</a>.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-guide">
+        <div>
+          <h2>The Guide</h2>
+          <article class="update-card">
+            <img
+              class="zoomable-image"
+              src="assets/Guide.jpg"
+              alt="The Guide in PixlStash 2.1: Start here, New in 2.x and every concept as an illustrated card, browsable by goal or workspace, with a search box"
+              loading="lazy"
+            />
+            <div class="update-card-body">
+              <p>
+                Press F1 for a guide to all major PixlStash features. Search it, or browse by what you want to do.
+                <strong>Show me</strong> points at the button to press.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-face">
+        <div>
+          <h2>Detail face</h2>
+          <article class="update-card update-card--video">
+            <video
+              class="zoomable-video"
+              src="assets/FaceDetailing.mp4"
+              aria-label="Detail face on a picture of Clementine and William, where one LoRA has made both faces alike: a face pass on Clementine with her LoRA, then on William with his, and the before and after compared"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                Two people in one picture often end up with the same face.
+                <strong>Detail face</strong> redraws each face with that
+                person's own LoRA and keeps the expression.
+              </p>
+              <p>
+                It is in the Edit tab, and works with Z-Image and Krea 2
+                LoRAs.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v21-scenes">
+        <div>
+          <h2>Scenes <span class="release-kicker">Preview</span></h2>
+          <p class="update-card-note">
+            Scenes are a preview in 2.1. They work, but shooting several takes
+            of a scene at once is still being finished, so expect changes.
+          </p>
+          <article class="update-card">
+            <img
+              class="zoomable-image"
+              src="assets/Scene1.jpg"
+              alt="The scene At the diner in the Studio: Beth, Clementine and William placed on the diner with what each is doing written under them, a rubber duck prop on the counter, four takes in the sidebar, and Weather, Time, Happening and Shoot on the right"
+              loading="lazy"
+            />
+            <div class="update-card-cols">
+              <div class="update-card-body">
+                <p>
+                  A scene is a location with people and props in it. Drag them
+                  where you want them and say what each one is doing.
+                </p>
+                <p>
+                  Add the weather, the time of day and what is happening.
+                </p>
+              </div>
+              <div class="update-card-body">
+                <p>
+                  Pick a workflow and how many takes, and press
+                  <strong>Shoot</strong>. The pictures collect on the scene and
+                  go into your library.
+                </p>
+              </div>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/DinerScene.mp4"
+              aria-label="Making the scene At the diner: choosing the diner as the location, placing Beth, Clementine and William and a rubber duck, describing the scene, shooting it and opening a take"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                A whole scene: the diner, three people and a rubber duck, two
+                takes at a time.
+              </p>
+              <p>
+                <strong>Saturation Match</strong> tones down a person who is
+                more colourful than the room. It is in Filters for any picture
+                too.
+              </p>
+            </div>
+          </article>
+          <article class="update-card update-card--video" style="margin-top: 20px">
+            <video
+              class="zoomable-video"
+              src="assets/FarmFun.mp4"
+              aria-label="The scene Farm fun on the clay farm: placing Olga, a red tractor, a rubber duck and a lunchbox, then shooting two takes"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <div class="update-card-body">
+              <p>
+                The clay farm, with Olga, a tractor, a duck and a lunchbox.
+              </p>
+            </div>
+          </article>
+          <article class="update-card" style="margin-top: 20px">
+            <img
+              class="zoomable-image"
+              src="assets/Diner.jpg"
+              alt="The scene At the diner with Qwen-Image 2.1 3D Figures Scene chosen under Stills with, and Shoot 1"
+              loading="lazy"
+            />
+            <div class="update-card-body">
+              <p>
+                With the <strong>Qwen-Image 2.1 3D Figures Scene</strong>
+                workflow, PixlStash first stands a simple 3D figure of each
+                person in the room, so everyone is the right size and stays
+                where you put them. Then it gives each person their own face.
+              </p>
+              <p>
+                The first time, it installs about 500 MB of extra packages.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <article class="update-card" style="margin-top: 44px">
+        <div class="update-card-body">
+          <h2>Also in 2.1</h2>
+          <ul class="release-bullets">
+            <li>
+              <strong>Smart sets</strong> that fill themselves
+              from your filters
+            </li>
+            <li>
+              Search by colour, and filter by date
+            </li>
+            <li>
+              <strong>Extend</strong> makes a picture bigger by
+              drawing past its edges
+            </li>
+            <li>
+              More video formats play, such as ProRes, MOV and
+              MKV. See the sound, and save a frame as a picture
+            </li>
+            <li>
+              Move the picture viewer to a second screen
+            </li>
+            <li>
+              See which sets a picture is in, and drag a set onto
+              a picture to add it
+            </li>
+            <li>
+              A new stack shows its best picture first. Heart a
+              picture to make it the cover
+            </li>
+            <li>
+              Faces are found in anime and cartoon pictures
+            </li>
+            <li>
+              Open a picture's folder, or turn a folder into a set
+              or a person
+            </li>
+            <li>
+              Camera Filter adds film grain and a faint lens flare
+            </li>
+            <li>
+              Share links leave out location, camera and
+              generation data
+            </li>
+            <li>
+              Pick a smaller or larger font in Settings
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="update-card" style="margin-top: 20px">
+        <div class="update-card-body">
+          <h2>333 fixes</h2>
+          <p>
+            Most of this release is fixes. The ones you are most likely to
+            notice:
+          </p>
+          <ul class="release-bullets">
+            <li>
+              <strong>Your pictures are safer.</strong> An unplugged drive, a
+              missing file or a delete no longer takes other pictures, faces
+              or tags with it. Pictures on an unplugged drive wait until it is
+              back
+            </li>
+            <li>
+              <strong>Share links</strong> show only what you shared: no other
+              sets, people or hidden tags
+            </li>
+            <li>
+              <strong>Backups and restores</strong> refuse a damaged file
+              instead of restoring half of it
+            </li>
+            <li>
+              <strong>Imports and exports</strong> survive a dropped
+              connection, and big exports no longer run out of memory
+            </li>
+            <li>
+              <strong>The grid and the lightbox</strong> keep your place when
+              you tag, stack or scroll, and large views load smoothly
+            </li>
+            <li>
+              Sideways photos from a phone or camera show, crop and export the
+              right way up
+            </li>
+            <li>
+              Typing Japanese, Chinese or Korean works in every field
+            </li>
+          </ul>
+          <p style="margin-top: 24px">
+            Every change is in the
+            <a
+              href="https://github.com/Pikselkroken/pixlstash/blob/main/CHANGELOG.md"
+              target="_blank"
+              rel="noopener"
+              >changelog</a
+            >.
+          </p>
+        </div>
+      </article>
+
+      <article class="update-card" style="margin-top: 20px">
+        <div class="update-card-body">
+          <h2>Upgrading to 2.1</h2>
+          <p>
+            2.1 updates a library's database when you open it. To go back,
+            Settings › Libraries can return it to 2.0.4. Anything made with
+            2.1's new features is removed, and a copy of the library is kept.
+            Older snapshots show every picture as changed.
+          </p>
+          <p>
+            NVIDIA GPUs now use CUDA 13.2. The desktop app needs driver 580 or
+            newer, and the Docker GPU image needs 595 or newer. Your CUDA 12.8
+            download keeps working until you install the new one from
+            Settings › Compute. With Docker Compose, add
+            <code>docker-compose.gpu.yml</code> for the GPU.
+          </p>
+          <p>
+            The sheet, image to image, inpaint and outpaint menus now show
+            PixlStash's own workflows and the ones you tick in Workflows ›
+            Operations. Tick your own there to bring them back. The
+            <a href="upgrade.html">upgrade guide</a> has the steps for your
+            install.
+          </p>
+        </div>
+      </article>
+
+      <section class="release-cta">
+        <div>
+          <h3>Get PixlStash 2.1</h3>
+          <p>
+            Download the desktop app for Windows, macOS or Linux. Or keep using
+            pip, Docker or the source build, and read the upgrade guide first.
+          </p>
+        </div>
+        <div class="release-cta-actions">
+          <a class="release-btn release-btn-primary" href="install.html"
+            >Download</a
+          >
+          <a class="release-btn release-btn-secondary" href="upgrade.html"
+            >Upgrade guide</a
+          >
+        </div>
+      </section>
+
+      <!-- ── PixlStash 2.0 (previous release) ───────────────────────── -->
+      <div class="prev-release">
+        <span class="prev-release-label">Previous release: PixlStash 2.0</span>
 
       <!-- PixlStash 2.0 -->
       <section class="release-hero">
@@ -1558,6 +2061,9 @@
           >
         </div>
       </section>
+
+      </div>
+      <!-- end prev-release 2.0 -->
 
       <!-- ── PixlStash 1.13 (previous release) ───────────────────────── -->
       <div class="prev-release">
