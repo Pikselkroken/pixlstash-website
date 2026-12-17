@@ -16,10 +16,17 @@
       "min_pixlstash": "1.13.0"
     },
     {
-      "id": "krea2-raw",
+      "id": "ideogram-4-6",
       "version": 1,
+      "file": "ideogram-4-6.json",
+      "sha256": "f98ef2b3843c96efe079cd00f1876aa0a65ccfb4b9c99c9820cd8ae077d43d8c",
+      "min_pixlstash": "1.13.0"
+    },
+    {
+      "id": "krea2-raw",
+      "version": 2,
       "file": "krea2-raw.json",
-      "sha256": "74449bcf89a8ca263cf767508d09fc634a92eac9551d15bf2bfeb99cf0efce5a",
+      "sha256": "a468b2d3ee7e943ad6bcb7647966a026dbef035bcfeff4739c79c43432b519af",
       "min_pixlstash": "1.13.0"
     },
     {
@@ -27,6 +34,13 @@
       "version": 2,
       "file": "minimax-h3-image.json",
       "sha256": "c85db249fb1c5f3bbe12ba8572d405dc3203f96dc1f67dee84afff84d3aa1aed",
+      "min_pixlstash": "1.13.0"
+    },
+    {
+      "id": "minimax-h3-image-model",
+      "version": 1,
+      "file": "minimax-h3-image-model.json",
+      "sha256": "198672e36851a33793d3a4f70f4d90ecc37e0f649bdb76060d603720e147d52f",
       "min_pixlstash": "1.13.0"
     },
     {
