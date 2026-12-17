@@ -688,6 +688,42 @@
         object-fit: cover;
       }
 
+      /* The cards share one grid cell, so the box is as big as the biggest. */
+      .needs-you-carousel {
+        display: grid;
+      }
+
+      .needs-you-carousel > .needs-you-card {
+        grid-area: 1 / 1;
+        justify-self: stretch;
+      }
+
+      .needs-you-carousel > .needs-you-card.is-off {
+        visibility: hidden;
+      }
+
+      .needs-you-dots {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .needs-you-dots button {
+        width: 22px;
+        height: 22px;
+        padding: 6px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--border);
+        background-clip: content-box;
+        cursor: pointer;
+      }
+
+      .needs-you-dots button[aria-current="true"] {
+        background-color: var(--accent);
+      }
+
       .needs-you-stack {
         display: flex;
         flex-direction: column;
@@ -728,6 +764,12 @@
 
         .needs-you-card {
           justify-self: center;
+          max-width: 320px;
+        }
+
+        .needs-you-carousel {
+          align-self: center;
+          width: 100%;
           max-width: 320px;
         }
       }
@@ -773,7 +815,7 @@
       <div class="page-hero hero-split">
         <div class="hero-main">
         <a class="launch-pill" href="whatsnew.html"
-          ><span>New</span> PixlStash 2.0: LoRA training, face likeness clusters, character sheets and a streamlined UI →</a
+          ><span>New</span> PixlStash 2.1: the Studio and 333 fixes →</a
         >
         <h1>A desktop image manager for creators</h1>
         <p>
@@ -809,49 +851,63 @@
             <strong>PixlStash needs you!</strong>
             <a class="needs-you-link" href="report.html">Found a bug? Report it &rarr;</a>
           </p>
-          <a class="needs-you-card" href="minimax-h3-image.html">
-            <img
-              src="assets/minimax-h3-image/fig1_official_vs_fixed.jpg"
-              width="256"
-              height="256"
-              alt="Improving MiniMax H3 Image"
-            />
-            <span class="needs-you-text">Improving MiniMax H3 Image</span>
-            <span class="needs-you-link">See how &rarr;</span>
-          </a>
+          <div class="needs-you-carousel">
+            <a class="needs-you-card" href="minimax-h3-image.html">
+              <img
+                src="assets/minimax-h3-image/fig1_official_vs_fixed.jpg"
+                width="256"
+                height="256"
+                alt="Improving MiniMax H3 Image"
+              />
+              <span class="needs-you-text">Improving MiniMax H3 Image</span>
+              <span class="needs-you-link">See how &rarr;</span>
+            </a>
+          </div>
+          <div class="needs-you-dots" role="group" aria-label="Articles"></div>
         </div>
       </div>
 
       <section class="launch">
         <div class="launch-head">
           <div>
-            <span class="launch-kicker">PixlStash 2.0</span>
-            <h2>Three workspaces, and LoRAs trained from your library</h2>
+            <span class="launch-kicker">PixlStash 2.1</span>
+            <h2>The Studio: generate people, locations, props and wardrobe</h2>
             <p class="launch-lead">
-              Media, Workflows and Models each have their own sidebar, and the
-              toolbars are for browsing. Select a person or a set and press
-              Train LoRA, and the result is attached to them when it finishes.
+              Describe a person, a place, an outfit or a thing, pick a style,
+              and get it from several angles that match. Scenes, where you put
+              it all together, are a preview.
             </p>
           </div>
           <div class="app-map launch-map">
             <img
-              src="assets/BarryTraining.jpg"
-              alt="PixlStash 2.0 showing a garden gnome hammering a 2.0 sign, with numbered pins on Train LoRA in the gnome's person menu and the Media, Workflows and Models switcher"
+              src="assets/Locations.jpg"
+              alt="The Studio in PixlStash 2.1: six locations, from a bedroom to a clay farm, each from the front, the reverse, the left and the right"
             />
-            <span class="app-pin" style="left: 19.6%; top: 62.9%" aria-hidden="true">1</span>
-            <span class="app-pin" style="left: 59.4%; top: 1.9%" aria-hidden="true">2</span>
           </div>
         </div>
         <div class="launch-head">
           <div>
-            <span class="launch-kicker">New in 2.0</span>
-            <h2>Face likeness clusters and character sheets</h2>
+            <span class="launch-kicker">New in 2.1</span>
+            <h2>A guide in the app</h2>
             <p class="launch-lead">
-              PixlStash groups a person's faces by who they look like. Pick the
-              group that is the person and it steers likeness ranking and which
-              pictures go into a training set. No pictures yet? Draw character
-              sheets from a description or a reference picture and train on
-              those.
+              Press F1 for a guide to all major PixlStash features.
+            </p>
+          </div>
+          <div class="app-map launch-map">
+            <img
+              src="assets/Guide.jpg"
+              alt="The Guide in PixlStash 2.1: Start here, New in 2.x and every concept as an illustrated card, browsable by goal or workspace, with a search box"
+            />
+          </div>
+        </div>
+        <div class="launch-head">
+          <div>
+            <span class="launch-kicker">Since 2.0</span>
+            <h2>LoRAs trained from your library</h2>
+            <p class="launch-lead">
+              PixlStash groups a person's faces by who they look like, picks
+              the pictures for a training set, and trains a LoRA on your own
+              GPU. No pictures yet? Draw character sheets and train on those.
             </p>
           </div>
           <div class="launch-video">
@@ -865,32 +921,10 @@
             ></video>
           </div>
         </div>
-        <div class="launch-head">
-          <div>
-            <span class="launch-kicker">Further refined</span>
-            <h2>Draw inpainting selection and run</h2>
-            <p class="launch-lead">
-              The picture viewer has paint tools. Mark a part of a picture,
-              describe the change, and an inpaint workflow redraws only that
-              part. Three inpaint workflows come with PixlStash, and your own
-              inpaint workflows run there too.
-            </p>
-          </div>
-          <div class="launch-video">
-            <video
-              src="assets/WorkflowInpainting2.0.mp4"
-              aria-label="Inpainting in the picture viewer: a rectangle drawn over the bearded garden gnome's hand and a prompt give him an orange cocktail with an umbrella, then a second edit turns the next gnome's hat purple"
-              autoplay
-              loop
-              muted
-              playsinline
-            ></video>
-          </div>
-        </div>
         <div class="launch-foot">
-          <p>Upgrading? Things have moved. The What's New page shows where.</p>
+          <p>Also new: smart sets, colour search, Detail face, and 333 fixes.</p>
           <a class="btn btn-primary" href="whatsnew.html"
-            >See everything in 2.0</a
+            >See everything in 2.1</a
           >
         </div>
       </section>
@@ -1078,6 +1112,44 @@
       <video class="lightbox-video" controls playsinline></video>
     </div>
     <script>
+      // The article cards take turns every 5 seconds. Hovering or focusing
+      // them holds the current one; a dot jumps to its card.
+      (() => {
+        const box = document.querySelector(".needs-you-carousel");
+        const dotsBox = document.querySelector(".needs-you-dots");
+        const cards = [...box.children];
+        if (cards.length < 2) return;
+        let i = 0;
+        let held = false;
+        let timer;
+        const dots = cards.map((card, n) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.setAttribute("aria-label", card.querySelector(".needs-you-text").textContent);
+          dot.addEventListener("click", () => {
+            show(n);
+            start();
+          });
+          dotsBox.append(dot);
+          return dot;
+        });
+        function show(n) {
+          i = n;
+          cards.forEach((card, k) => card.classList.toggle("is-off", k !== i));
+          dots.forEach((dot, k) => dot.setAttribute("aria-current", k === i));
+        }
+        function start() {
+          clearInterval(timer);
+          timer = setInterval(() => held || show((i + 1) % cards.length), 5000);
+        }
+        for (const el of [box, dotsBox]) {
+          for (const ev of ["mouseenter", "focusin"]) el.addEventListener(ev, () => (held = true));
+          for (const ev of ["mouseleave", "focusout"]) el.addEventListener(ev, () => (held = false));
+        }
+        show(0);
+        start();
+      })();
+
       const lightbox = document.getElementById("lightbox");
       const lightboxImage = lightbox.querySelector(".lightbox-image");
       const lightboxVideo = lightbox.querySelector(".lightbox-video");

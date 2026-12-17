@@ -549,8 +549,8 @@
           <p class="section-subtitle">
             A native PixlStash window for Windows, macOS, and Linux: no Python,
             Node.js, or browser tab required. The app auto-detects your hardware
-            and downloads a matching AI backend (NVIDIA, experimetal AMD or CPU)
-            on first run.
+            and downloads a matching AI backend (NVIDIA, experimental AMD or
+            CPU) on first run. The NVIDIA backend needs driver 580 or newer.
           </p>
 
           <div class="method-steps">
@@ -1078,8 +1078,9 @@
                 To enable GPU inference with NVIDIA (Linux / WSL2)
               </p>
               <p class="step-note">
-                Skip this section if you are happy with CPU inference. To use
-                your NVIDIA GPU, first install the
+                Skip this section if you are happy with CPU inference. The GPU
+                image runs on CUDA 13.2 and needs NVIDIA driver 595 or newer.
+                To use your NVIDIA GPU, first install the
                 <strong>NVIDIA Container Toolkit</strong>:
               </p>
             </div>
@@ -1131,7 +1132,7 @@ sudo systemctl restart docker"
                     rel="noopener"
                     >WSL2</a
                   >
-                  with an NVIDIA Windows driver ≥ 525, then run the same
+                  with an NVIDIA Windows driver ≥ 595, then run the same
                   commands inside your WSL2 distro.
                 </p>
               </div>
@@ -1146,11 +1147,11 @@ sudo systemctl restart docker"
               <div class="cmd-block">
                 <code
                   >docker run --rm --gpus all
-                  nvidia/cuda:12.8.1-base-ubuntu24.04 nvidia-smi</code
+                  nvidia/cuda:13.2.1-base-ubuntu24.04 nvidia-smi</code
                 >
                 <button
                   class="copy-btn"
-                  data-copy="docker run --rm --gpus all nvidia/cuda:12.8.1-base-ubuntu24.04 nvidia-smi"
+                  data-copy="docker run --rm --gpus all nvidia/cuda:13.2.1-base-ubuntu24.04 nvidia-smi"
                 >
                   Copy
                 </button>
@@ -1541,7 +1542,7 @@ WantedBy=multi-user.target"
               <p class="sub-heading">GPU Acceleration (optional)</p>
               <p class="step-note">
                 Skip this section if you are happy with CPU inference. To use
-                your NVIDIA GPU, install CUDA 12.8 and the matching PyTorch and
+                your NVIDIA GPU, install CUDA 13.2 and the matching PyTorch and
                 ONNX Runtime packages.
               </p>
             </div>
@@ -1551,13 +1552,13 @@ WantedBy=multi-user.target"
                 >A. Install NVIDIA driver and CUDA Toolkit</span
               >
               <p class="step-note">
-                Install or update your NVIDIA driver (must support CUDA 12.x),
+                Install or update your NVIDIA driver (580 or newer, for CUDA 13),
                 then install the
                 <a
                   href="https://developer.nvidia.com/cuda-toolkit-archive"
                   target="_blank"
                   rel="noopener"
-                  >CUDA 12.8 Toolkit</a
+                  >CUDA 13.2 Toolkit</a
                 >
                 for your OS. Verify the installation:
               </p>
@@ -1574,15 +1575,15 @@ nvidia-smi"
             </div>
 
             <div class="step">
-              <span class="step-label">B. Install PyTorch with CUDA 12.8</span>
+              <span class="step-label">B. Install PyTorch with CUDA 13.2</span>
               <div class="cmd-block">
                 <code
                   >pip install torch torchvision --force-reinstall --index-url
-                  https://download.pytorch.org/whl/cu128</code
+                  https://download.pytorch.org/whl/cu132</code
                 >
                 <button
                   class="copy-btn"
-                  data-copy="pip install torch torchvision --force-reinstall --index-url https://download.pytorch.org/whl/cu128"
+                  data-copy="pip install torch torchvision --force-reinstall --index-url https://download.pytorch.org/whl/cu132"
                 >
                   Copy
                 </button>

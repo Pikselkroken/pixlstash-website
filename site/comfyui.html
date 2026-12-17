@@ -7,7 +7,7 @@
     <title>ComfyUI nodes | PixlStash</title>
     <meta
       name="description"
-      content="ComfyUI-PixlStash connects your ComfyUI workflows to a PixlStash vaul. Load, search, gate, and save images by project, set, or character. Explore the nodes, example workflows, and how to install them."
+      content="ComfyUI-PixlStash connects your ComfyUI workflows to a PixlStash vault. Load, search, gate, and save images by project, set, or character. Explore the nodes, example workflows, and how to install them."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,7 +28,8 @@
         }
       }
 
-      #install-manager {
+      #install-manager,
+      #install-pixlstash {
         scroll-margin-top: 24px;
       }
 
@@ -351,8 +352,17 @@
           the results back with full metadata with no manual exporting in
           between.
         </p>
+        <p>
+          <strong>PixlStash connects to ComfyUI for you.</strong> Open
+          Settings › ComfyUI › Connect in PixlStash: it finds ComfyUI on your
+          computer, installs the nodes and links the two apps. No URL or token
+          to enter.
+        </p>
         <div class="cta-row">
-          <a class="download-btn" href="#install-manager"
+          <a class="download-btn" href="#install-pixlstash"
+            >Connect from PixlStash</a
+          >
+          <a class="demo-btn" href="#install-manager"
             >Install with ComfyUI Manager</a
           >
           <a
@@ -639,6 +649,32 @@
               <code>max</code> means match any.
               <span class="node-req">Requires PixlStash v1.4+.</span>
             </p>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 36px">
+          <h2 class="section-title" style="font-size: 1.4rem">
+            Studio loaders
+          </h2>
+          <p class="section-subtitle">
+            The Location, Wardrobe, Prop and Cast Loaders load a location,
+            outfit, prop or person from the PixlStash Studio, from the angle
+            you pick: front, three-quarter, side or back. Each outputs
+            <code>IMAGE</code> and <code>MASK</code>. Wire in a Project Loader
+            to see only that project's items.
+            <span class="node-req">Requires PixlStash v2.1+.</span>
+          </p>
+        </div>
+        <div class="shot-grid">
+          <div class="shot" style="grid-column: 1 / -1">
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/StudioNodes.jpg"
+                data-full="assets/StudioNodes.jpg"
+                alt="PixlStash Location, Prop and Wardrobe Loader nodes in ComfyUI loading a bedroom from the front, a rubber duck from three-quarters and a yellow raincoat from the side"
+                loading="lazy"
+              />
+            </button>
           </div>
         </div>
 
@@ -933,13 +969,14 @@
         <div class="section-header">
           <h2 class="section-title">Install the nodes</h2>
           <p class="section-subtitle">
-            Add the PixlStash nodes to your ComfyUI install, then point them at
-            your library.
+            The easiest way is to let PixlStash do it: it installs the nodes
+            and connects the two apps for you. You can also install them
+            yourself with ComfyUI Manager or by hand.
           </p>
         </div>
 
         <div class="install-grid">
-          <div class="install-card">
+          <div class="install-card" id="install-pixlstash">
             <h3>From PixlStash (easiest)</h3>
             <button class="shot-image-btn" type="button">
               <img
@@ -953,11 +990,9 @@
               <div class="step">
                 <span class="step-label">Settings › ComfyUI › Connect</span>
                 <p class="step-note">
-                  With ComfyUI running on the same computer, PixlStash 1.12
-                  finds it, <strong>installs the nodes</strong>, restarts
-                  ComfyUI through
-                  ComfyUI Manager and links the two apps. No URL or token to
-                  enter.
+                  With ComfyUI running on the same computer, PixlStash finds
+                  it, <strong>installs the nodes</strong>, restarts ComfyUI
+                  and links the two apps. No URL or token to enter.
                 </p>
               </div>
             </div>

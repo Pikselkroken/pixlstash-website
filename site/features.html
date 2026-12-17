@@ -7,7 +7,7 @@
     <title>Features | PixlStash</title>
     <meta
       name="description"
-      content="Explore PixlStash features: AI tagging, semantic search and face recognition, ComfyUI workflows and recipes, inpainting, the folders you already have, several libraries, LoRA training, a Models workspace, undo, duplicate review and more."
+      content="Explore PixlStash features: AI tagging, semantic search and face recognition, the Studio for generating people, locations, props and wardrobe, ComfyUI workflows and recipes, inpainting, the folders you already have, several libraries, LoRA training, a Models workspace, undo, duplicate review and more."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -710,13 +710,103 @@
 
       <section class="section">
         <div class="section-header">
-          <h2 class="section-title">Inpaint, crop and compare</h2>
+          <h2 class="section-title">The Studio</h2>
+          <p class="section-subtitle">
+            Generate people, locations, props and wardrobe, each from several
+            angles that match, in a photo, 3D, anime, cartoon or clay style.
+            Scenes, where you put it all together, are a preview.
+          </p>
+        </div>
+        <div class="shot-grid">
+          <div class="shot">
+            <div class="shot-label"><h4>People</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Cast.jpg"
+                data-full="assets/Cast.jpg"
+                alt="All people in the Studio, each with their reference pictures"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Generate a new person from a name and a description, or a new
+              character sheet for someone you have.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Wardrobe</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Wardrobe.jpg"
+                data-full="assets/Wardrobe.jpg"
+                alt="The Studio wardrobe: five outfits, each drawn front, three-quarter, side and back"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Describe an outfit and get it from the front, three-quarter,
+              side and back.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Locations</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Locations.jpg"
+                data-full="assets/Locations.jpg"
+                alt="Six Studio locations, from a bedroom to a clay farm, each seen from the front, the reverse, the left and the right"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Describe a place and get it from four sides, or add more angles
+              of a place you already have.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Props</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Props.jpg"
+                data-full="assets/Props.jpg"
+                alt="Six Studio props, from a ball of yarn to a rubber duck in a beret, each from four angles"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Lunchboxes, tractors, ducks. Four ComfyUI nodes load anything
+              from the Studio into your workflow.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Scenes (preview)</h4></div>
+            <button class="shot-image-btn" type="button">
+              <img
+                src="assets/Scene1.jpg"
+                data-full="assets/Scene1.jpg"
+                alt="The scene At the diner in the Studio: three people and a rubber duck placed on a picture of a diner, with the takes in the sidebar and Shoot on the right"
+                loading="lazy"
+              />
+            </button>
+            <p>
+              Put people and props in a location, say what is happening, and
+              press Shoot. A preview in 2.1: it works, but is still being
+              finished.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Inpaint, extend and compare</h2>
           <p class="section-subtitle">
             Mark part of a picture in the Edit tab, say what goes there, and an
             inpaint workflow redraws only that part. Three come with PixlStash,
             Qwen Image 2.1, Qwen Image Edit 2511 and FLUX.2 Klein 9B, and your
-            own inpaint workflows show up in the same list. Cropping needs no
-            ComfyUI at all.
+            own inpaint workflows show up in the same list. The Extend tool
+            outpaints past the picture's edges, and Detail face redraws a face
+            sharper with the person's LoRA. Cropping needs no ComfyUI at all.
           </p>
         </div>
         <div class="shot-grid">
@@ -752,6 +842,22 @@
               An axe head for one gnome, blue lipstick for another. Each edit
               is a new picture in the original's stack, so the next one can
               start while the last is still running.
+            </p>
+          </div>
+          <div class="shot">
+            <div class="shot-label"><h4>Detail face</h4></div>
+            <video
+              src="assets/FaceDetailing.mp4"
+              aria-label="Detail face on a picture of Clementine and William, where one LoRA has made both faces alike: a face pass on Clementine with her LoRA, then on William with his, and the before and after compared"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+            <p>
+              Two people, one LoRA, two faces alike? Redraw each face with its
+              own person's LoRA, one at a time.
             </p>
           </div>
           <div class="shot">
@@ -1363,6 +1469,26 @@
           </p>
         </div>
         <div class="feature-grid">
+          <div class="feature-card">
+            <h3>Smart sets</h3>
+            <p>
+              Save the filters you have on as a set that fills itself, and
+              keeps up as you import, tag and score.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>Search by colour</h3>
+            <p>
+              Pick a swatch or sample a colour with the eyedropper, and find
+              the pictures that hold it.
+            </p>
+          </div>
+          <div class="feature-card">
+            <h3>A Guide in the app</h3>
+            <p>
+              Press F1 for a guide to all major PixlStash features.
+            </p>
+          </div>
           <div class="feature-card">
             <h3>Smart score</h3>
             <p>

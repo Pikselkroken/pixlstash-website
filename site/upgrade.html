@@ -404,7 +404,8 @@
       <div id="upgrade-notice" class="method-warning upgrade-notice">
         ⚠️ <strong>Back your library up first</strong> by copying the library
         folder somewhere safe while PixlStash is stopped. Opening a library with
-        2.0 updates its database. Coming from 1.11 or earlier, 1.12 and later
+        2.1 updates its database; Settings › Libraries can take it back to
+        2.0.4 if you need to. Coming from 1.11 or earlier, 1.12 and later
         also carry your workflows over to the Workflows screen. And if you are
         coming from 1.9 or
         earlier, the 1.10 library upgrade is not backwards compatible: once a
@@ -414,23 +415,22 @@
 
       <a class="whatsnew-banner" href="whatsnew.html">
         <div>
-          <span class="whatsnew-kicker">New in 2.0</span>
+          <span class="whatsnew-kicker">New in 2.1</span>
           <h2 class="whatsnew-title">
             Explore what changed before you upgrade
           </h2>
           <p class="whatsnew-copy">
-            Things have moved: Settings is in the title bar, Export and Train
-            LoRA are in the selection bar, and Models and Workflows have their
-            own workspaces. Select a person or a set and press Train LoRA, and
-            the result is attached to them when it finishes. Training uses
-            AI-toolkit, which Settings › AI-toolkit helps you find or get.
+            The Studio is new: generate people, locations, props and
+            wardrobe. Press F1 for a guide to all major PixlStash features.
+            NVIDIA GPUs now need driver 580 or newer for
+            the desktop app, and 595 or newer for the Docker GPU image.
           </p>
           <span class="whatsnew-cta">Open the What's New page →</span>
         </div>
         <div class="whatsnew-media">
           <img
-            src="assets/ScreenshotGridSelection.jpg"
-            alt="PixlStash 2.0: the Media workspace, with the workspace switcher in the title bar and Train LoRA in the selection bar"
+            src="assets/Wardrobe.jpg"
+            alt="PixlStash 2.1: the Studio's wardrobe, five outfits each drawn front, three-quarter, side and back"
           />
         </div>
       </a>
@@ -548,7 +548,9 @@
                   Copy
                 </button>
               </div>
-              <p class="cmd-row-label" style="margin-top: 8px">GPU</p>
+              <p class="cmd-row-label" style="margin-top: 8px">
+                GPU (needs NVIDIA driver 595 or newer from 2.1)
+              </p>
               <div class="cmd-block">
                 <code
                   >docker pull ghcr.io/pikselkroken/pixlstash:latest-gpu</code
