@@ -370,14 +370,6 @@
   {
     "page": "freckle-distributions.html",
     "asset": "freckle-distributions/clementine1.jpg",
-    "label": "Clementine with the Mild preset",
-    "alt": "Clementine with the Mild preset",
-    "caption": null,
-    "kind": "image"
-  },
-  {
-    "page": "freckle-distributions.html",
-    "asset": "freckle-distributions/clementine2.jpg",
     "label": "Clementine with the Medium preset",
     "alt": "Clementine with the Medium preset",
     "caption": null,
@@ -385,9 +377,9 @@
   },
   {
     "page": "freckle-distributions.html",
-    "asset": "freckle-distributions/clementine3.jpg",
-    "label": "Clementine with the Full-on preset",
-    "alt": "Clementine with the Full-on preset",
+    "asset": "freckle-distributions/clementine2.jpg",
+    "label": "Clementine with the Full preset",
+    "alt": "Clementine with the Full preset",
     "caption": null,
     "kind": "image"
   },
@@ -402,22 +394,14 @@
   {
     "page": "freckle-distributions.html",
     "asset": "freckle-distributions/real0.jpg",
-    "label": "Real face with a few faint freckles",
-    "alt": "Real face with a few faint freckles",
+    "label": "Real face with mild freckles",
+    "alt": "Real face with mild freckles",
     "caption": null,
     "kind": "image"
   },
   {
     "page": "freckle-distributions.html",
     "asset": "freckle-distributions/real1.jpg",
-    "label": "Real face with many small faint freckles",
-    "alt": "Real face with many small faint freckles",
-    "caption": null,
-    "kind": "image"
-  },
-  {
-    "page": "freckle-distributions.html",
-    "asset": "freckle-distributions/real2.jpg",
     "label": "Real face with moderate freckles",
     "alt": "Real face with moderate freckles",
     "caption": null,
@@ -425,7 +409,7 @@
   },
   {
     "page": "freckle-distributions.html",
-    "asset": "freckle-distributions/real3.jpg",
+    "asset": "freckle-distributions/real2.jpg",
     "label": "Real face with dense freckles",
     "alt": "Real face with dense freckles",
     "caption": null,
@@ -442,14 +426,6 @@
   {
     "page": "freckle-distributions.html",
     "asset": "freckle-distributions/william1.jpg",
-    "label": "William with the Mild preset",
-    "alt": "William with the Mild preset",
-    "caption": null,
-    "kind": "image"
-  },
-  {
-    "page": "freckle-distributions.html",
-    "asset": "freckle-distributions/william2.jpg",
     "label": "William with the Medium preset",
     "alt": "William with the Medium preset",
     "caption": null,
@@ -457,9 +433,9 @@
   },
   {
     "page": "freckle-distributions.html",
-    "asset": "freckle-distributions/william3.jpg",
-    "label": "William with the Full-on preset",
-    "alt": "William with the Full-on preset",
+    "asset": "freckle-distributions/william2.jpg",
+    "label": "William with the Full preset",
+    "alt": "William with the Full preset",
     "caption": null,
     "kind": "image"
   },

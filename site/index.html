@@ -748,6 +748,9 @@
         color: var(--muted);
         font-size: 0.85rem;
         line-height: 1.5;
+        /* Two even lines on every card, at any screen width. */
+        max-width: 160px;
+        text-wrap: balance;
       }
 
       .needs-you-link {
@@ -852,7 +855,17 @@
             <a class="needs-you-link" href="report.html">Found a bug? Report it &rarr;</a>
           </p>
           <div class="needs-you-carousel">
-            <a class="needs-you-card" href="minimax-h3-image.html">
+            <a class="needs-you-card" href="freckle-distributions.html">
+              <img
+                src="assets/freckle-distributions/william2.jpg"
+                width="256"
+                height="256"
+                alt="Procedural freckles matched to real faces"
+              />
+              <span class="needs-you-text">Procedural freckles matched to real faces</span>
+              <span class="needs-you-link">See how &rarr;</span>
+            </a>
+            <a class="needs-you-card is-off" href="minimax-h3-image.html">
               <img
                 src="assets/minimax-h3-image/fig1_official_vs_fixed.jpg"
                 width="256"
