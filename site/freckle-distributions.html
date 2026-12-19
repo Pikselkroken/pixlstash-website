@@ -7,7 +7,7 @@
     <title>Measured Freckle Distributions on Real Faces | PixlStash</title>
     <meta
       name="description"
-      content="Freckles measured on photographs of real people: where they sit on the face, their size, darkness, colour and shape, and the PixlStash freckle presets fitted to three real faces."
+      content="Freckles measured on photographs of real people: where they sit on the face, their size, darkness, colour and shape, and the PixlStash freckle presets beside three real faces."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -679,6 +679,16 @@
       }
     </style>
     <style>
+      .refs li {
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+      }
+      @media print {
+        /* the address is already the link's text */
+        .report .refs a[href^="http"]::after {
+          content: none;
+        }
+      }
       /* Figure 2: each real face beside Clementine and William at the matching preset. */
       .preset-grid {
         display: grid;
@@ -725,104 +735,151 @@
         </header>
 
         <p class="report-lede">
-          Freckles are a common feature of fair skin, and adding them convincingly to generated portraits requires more than scattering dark spots across the face. Their position, size, darkness, colour and shape all follow distributions, which we measure here from photographs in a form that can be used directly for synthesis.
+          Freckles are a common feature of fair skin, and adding them convincingly to generated portraits requires more than scattering dark spots across the face. Where they sit, how large and dark they are, and what colour they take all follow patterns, which we measure here from photographs so that they can be used to draw new ones.
         </p>
         <p>
-          In this work we measure 18,371 freckles on 34 openly licensed photographs of 24 people, mapping each freckle onto a common face map through a fitted three dimensional face mesh. We find that freckles are predominantly small, with a median diameter of 0.6 mm, evenly pigmented and typically 8% darker than the skin around them once the skin's own texture is allowed for, and that they gather on the upper cheeks beside the nose while being comparatively sparse on the nose tip, the nose wings and the chin. Contrary to our initial assumption, larger freckles tend to be darker rather than paler, and a freckle's colour levels off as it darkens. We use these measurements to set the defaults of the freckle layer in PixlStash's skin detail, and fit four presets against real faces ranging from faintly to densely freckled.
+          In this work we measure 44,288 freckles on 100 openly licensed photographs of 87 people, and place every freckle on one shared map of the face, so that people can be compared. We find that most freckles are small, typically 0.6 mm across, evenly coloured and about 7% darker than the skin around them, and that they gather on the upper cheeks beside the nose and below the eyes, with few on the nose wings, the jaw and the chin. We had assumed that large freckles are paler, but they tend to be darker, and the darkest freckles are less orange than their darkness would suggest. We use these measurements to set the defaults of the freckle layer in PixlStash's skin detail, which draws freckles onto a finished picture by rules rather than generating them, and set its three presets beside real faces ranging from mildly to densely freckled.
         </p>
 
-        <h2>1 Data and Method</h2>
+        <h2>1 Related Work</h2>
         <p>
-          Photographs were collected from Wikimedia Commons and Openverse, the latter mostly hosted on Flickr, all under open licences. Of the 1,376 images downloaded we retained sharp colour photographs containing a single face at least 350 pixels wide and turned less than 50°, and removed by inspection any generated faces, renders, dolls, drawings, beards, age spots and images lit by coloured light. Where a person appeared in several photographs, each person was given equal weight.
+          <strong>Drawing freckles.</strong> The work closest to ours is the model of Schneider et al. [<a href="#ref-1">1</a>]. They observe that the usual 3D face models cannot produce freckles, since those need every point of the skin to match between people. They match how densely the freckles lie instead, and scatter them at random by that density and a range of sizes. Our layer shares this idea, and draws from sizes and densities measured on 87 people, in millimetres and for each part of the face. Others copy or learn the look of freckled skin. Weyrich et al. [<a href="#ref-2">2</a>] measured the skin of 149 people and transfer moles and freckles from one face to another, Saito et al. [<a href="#ref-3">3</a>] build a detailed face texture from a single photograph, and Xu et al. [<a href="#ref-4">4</a>] use a LoRA to add moles, freckles and acne to generated portraits, as training data for retouching.
         </p>
         <p>
-          Each face was fitted with the same three dimensional face mesh that the freckle layer is drawn on. A freckle is defined as a spot darker than the skin beneath it, where the skin is estimated by a black top-hat transform: a grey-level closing with a 6.5 mm disc reconstructs the skin under any smaller spot, regardless of how densely the spots are packed. We accept spots more than 4% and three standard deviations of the skin texture darker than the skin, between 0.3 and 6 mm across on the skin surface, not elongated, and on skin as classified by a face parser. Each freckle is then placed on the face map through the mesh, allowing faces to be averaged.
+          <strong>Finding freckles.</strong> Freckles have been detected in order to retouch them [<a href="#ref-5">5</a>], recognised with a neural network [<a href="#ref-6">6</a>], and masked using the blue and saturation channels, tested on eight photographs [<a href="#ref-7">7</a>]. Park and Jain [<a href="#ref-8">8</a>] look for freckles, moles and scars to help tell faces apart. We need the size, darkness and place of each freckle rather than a mask, and so measure every spot against the skin around it.
         </p>
         <p>
-          It should be noted that an earlier version of the detector estimated the skin with a Gaussian blur, which is pulled down where freckles are dense and therefore missed most freckles on the nose.
+          <strong>Pigment.</strong> Tsumura et al. [<a href="#ref-9">9</a>] split a photograph of skin into melanin, its brown pigment, and haemoglobin, the red of the blood, and change either, for instance to add a tan. Lin et al. [<a href="#ref-10">10</a>] adjust both to imitate the effect of laser therapy on freckles, and Shuai et al. [<a href="#ref-11">11</a>] fade blemishes gradually in the same way. Section 5 compares a simple model of this kind with ours.
         </p>
         <p>
-          The closing rests on the light peaks of the skin's texture, and on a textured photograph the ordinary skin therefore already reads a few per cent darker than this estimate (median 3.4%, up to 13% on the most textured face). Our rendered skin is smooth and carries almost none of it, so freckles fitted to the raw numbers appeared too dark. Darkness is therefore given relative to the median of the skin's lightness, and a photograph and our layer are compared above the same threshold, the higher of the two, with our picture first scaled to the photograph's resolution.
+          <strong>Dermatology.</strong> Freckles are largely inherited and brought out by the sun [<a href="#ref-12">12</a>]. They are linked to fair skin and red hair and become rarer with age, whereas age spots become more common [<a href="#ref-13">13</a>]. Clinical studies generally record freckles as present or absent, or in a few grades [<a href="#ref-14">14</a>], which is too coarse to draw from.
         </p>
 
-        <h2>2 Results</h2>
+        <h2>2 Data and Method</h2>
+        <p>
+          Photographs were collected from Wikimedia Commons, Openverse and the Flickr-Faces-HQ dataset [<a href="#ref-15">15</a>], the latter two mostly hosted on Flickr, all under open licences. Of 1,750 images downloaded from the first two, and 16,000 faces of the third screened for freckles with an image tagger [<a href="#ref-16">16</a>, <a href="#ref-17">17</a>], we retained sharp colour photographs containing a single face, generally at least 350 pixels wide, turned less than 50°, and removed by inspection any generated faces, renders, dolls, drawings, beards, age spots and images lit by coloured light. Where a person appeared in several photographs, each person was given equal weight.
+        </p>
+        <p>
+          Each face was fitted with the 3D face mesh that the freckle layer is drawn on, the 468-point mesh of MediaPipe [<a href="#ref-18">18</a>]. The mesh is moved, turned and scaled to fit facial landmarks found by InsightFace [<a href="#ref-19">19</a>], by the method of Umeyama [<a href="#ref-20">20</a>], and then bent smoothly to meet them [<a href="#ref-21">21</a>]. We count as a freckle any spot darker than the skin beneath it. We estimate that hidden skin by filling in every dark spot narrower than 6.5 mm from the lighter skin around it, an operation known as a black top-hat [<a href="#ref-22">22</a>]. A simple blur would turn darker where freckles crowd together, and miss many of them on the nose. We keep spots that are more than 4% darker than this skin, stand out clearly from its texture (by three standard deviations), measure 0.3 to 6 mm across and are not elongated, and leave out eyes, lips and hair with a segmentation network, BiSeNet [<a href="#ref-23">23</a>] trained on CelebAMask-HQ [<a href="#ref-24">24</a>]. The mesh then places each freckle on a flat map of the face, much like the UV map of a 3D model, so that faces can be averaged.
+        </p>
+        <p>
+          This settles on the lightest parts of the skin's texture, so that in a photograph even plain skin reads a little darker than the estimate, typically by 2.8% and at most by 13%. The skin in our generated pictures is smooth, and freckles drawn by the raw numbers would appear too dark on it. We therefore give darkness relative to the typical skin of the face. Lightness is measured as L*, which runs from 0 for black to 100 for white in steps that look even to the eye. It belongs to the CIELAB colour space [<a href="#ref-25">25</a>], where two further numbers give the colour, a* from green to red and b* from blue to yellow. When a photograph is compared with our layer, our picture is first scaled to the photograph's resolution, and only freckles dark enough to be found in both are counted.
+        </p>
+
+        <h2>3 Results</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="measured-caption">
           <table>
             <caption id="measured-caption" class="sr-only">Measured freckle properties, each person weighted equally</caption>
             <thead>
-              <tr><th scope="col">Measure</th><th scope="col" class="num">Median</th><th scope="col" class="num">Range</th></tr>
+              <tr><th scope="col">Measure</th><th scope="col" class="num">Typical</th><th scope="col" class="num">Range</th></tr>
             </thead>
             <tbody>
-              <tr><td>Freckles per cm² of visible skin</td><td class="num">2.4</td><td class="num">1.0–12.5</td></tr>
-              <tr><td>Diameter, 5th / 50th / 95th percentile</td><td class="num">0.33 / 0.61 / 2.0 mm</td><td class="num"></td></tr>
-              <tr><td>Proportion larger than 1 mm</td><td class="num">25%</td><td class="num">7–44%</td></tr>
-              <tr><td>Peak darkness below the skin's median</td><td class="num">7.8% (95th percentile 15%)</td><td class="num"></td></tr>
-              <tr><td>Texture offset of the skin estimate</td><td class="num">3.4%</td><td class="num">1.1–13%</td></tr>
-              <tr><td>Evenness (mean over peak darkness)</td><td class="num">0.93</td><td class="num">0.88–1.0</td></tr>
-              <tr><td>Chroma gained per unit of darkening, faint / darkest</td><td class="num">0.56 / 0.35</td><td class="num"></td></tr>
-              <tr><td>Hue of the colour shift (CIELAB)</td><td class="num">43°, orange-brown</td><td class="num"></td></tr>
-              <tr><td>Outline asymmetry / raggedness (× radius)</td><td class="num">0.14 / 0.40</td><td class="num"></td></tr>
-              <tr><td>Rank correlation of size and darkness</td><td class="num">+0.41</td><td class="num">+0.04 to +0.66</td></tr>
+              <tr><td>Freckles per cm² of skin</td><td class="num">2.4</td><td class="num">0.8–12.5</td></tr>
+              <tr><td>Width: small, typical, large</td><td class="num">0.33, 0.63, 2.1 mm</td><td class="num"></td></tr>
+              <tr><td>Share wider than 1 mm</td><td class="num">25%</td><td class="num">7–50%</td></tr>
+              <tr><td>Darkness: typical, darkest</td><td class="num">7.1%, 14%</td><td class="num"></td></tr>
+              <tr><td>Skin texture, on the same scale</td><td class="num">2.8%</td><td class="num">0.9–13%</td></tr>
+              <tr><td>Evenness (1 is one flat tone)</td><td class="num">0.93</td><td class="num">0.88–0.99</td></tr>
+              <tr><td>Colour gained: faint, darkest</td><td class="num">0.56, 0.29</td><td class="num"></td></tr>
+              <tr><td>Direction of that colour</td><td class="num">orange-brown</td><td class="num"></td></tr>
+              <tr><td>Outline: lopsided, ragged</td><td class="num">0.15, 0.41</td><td class="num"></td></tr>
+              <tr><td>Larger is darker (−1 to 1)</td><td class="num">0.41</td><td class="num">0.04–0.66</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Table 1: Measured freckle properties, each person weighted equally.</p>
+        <p class="table-note">Table 1: What freckles are like, each person counting equally. Typical is the median, small, large and darkest are the 5% at each end, and the range runs from the lowest person to the highest. Darkness is how far the darkest point lies below the typical skin. Colour gained is per step of darkening, and the outline is a share of the radius. In the last row, 1 would mean that a larger freckle is always darker, and 0 that size says nothing.</p>
         <p>
-          <strong>Position.</strong> Relative to the average density of each face, freckles are densest on the inner cheek beside the nose (1.41) and below the eye (1.29), close to average on the forehead, temples and outer cheek (approximately 1.1), and comparatively sparse on the bridge of the nose (0.78), the chin (0.65), the lower sides of the nose (0.58), the nose tip (0.44) and the nose wings (0.42). The density is stored as 35 circular harmonic coefficients centred on the nose tip and symmetric about the midline. Beyond 75 mm from the nose tip, where the photographs provide little data, the density is held at its value at that radius, thus extending it to the edges of the face.
+          <strong>Position.</strong> Taking the average of each face as 1, freckles are densest on the inner cheek beside the nose (1.45), below the eye (1.37) and on the bridge of the nose (1.20), close to average on the sides and tip of the nose, the outer cheek, upper lip and forehead (0.9–1.1), and sparser on the temples (0.87), the chin (0.84), the jaw (0.73) and the nose wings (0.57). The nose is the least certain, with a 95% range of 0.68 to 1.17 for its tip, found by redrawing the 87 people at random [<a href="#ref-26">26</a>]. The map is stored as 35 numbers that describe smooth waves around the nose tip, and is the same on both sides of the face. Beyond 75 mm from the nose tip, where the photographs show little, the density is held steady out to the edges of the face.
         </p>
         <figure>
           <a class="fig-link" href="assets/freckle-distributions/density_full.png">
             <img src="assets/freckle-distributions/density_full.png" width="1820" height="900" loading="lazy" alt="Left: the measured freckle density on the face map, brightest beside the nose and below the eyes. Right: one layer's freckles scattered by it, different on the two sides of the face." />
           </a>
-          <figcaption><strong>Figure 1.</strong> <em>Left: measured freckle density on the face map, brighter being denser, with the face regions outlined in white. Right: freckles placed by a single layer at Amount 8, each drawn at random from the density and bunched; 831 fall on the left half of the face and 910 on the right, in different positions. While the density is symmetric, the freckles themselves are not.</em></figcaption>
+          <figcaption><strong>Figure 1.</strong> <em>Left: measured freckle density on the face map, brighter being denser, face regions outlined in white. Right: freckles placed from it by a single layer at Amount 8, drawn at random; 878 fall on the left half of the face and 863 on the right. The density is symmetric, the freckles are not.</em></figcaption>
         </figure>
 
-        <h2>3 Reproducing Real Faces</h2>
+        <h2>4 Reproducing Real Faces</h2>
         <p>
-          In order to reproduce real faces, we selected four sharp photographs ranging from faint to dense freckling, the faintest from outside the measured set, and fitted Amount together with the Size, Darkness and Colour ranges such that our layer, drawn on Clementine, measures like the photograph, with darkness compared as described in Section 1. The fitted values form the Subtle, Mild, Medium and Full-on presets, with Medium used as the default for new layers. Nose, Unevenness and Edges remain at 0.3, 0.5 and 0.5, and Large ones paler at 0, since larger freckles were found to be darker.
-        </p>
+          Figure 2 sets the layer's three presets beside real faces with mild, moderate and dense freckling. The presets were tuned by eye against a photograph of intense freckles, not fitted to these three people, so Table 2 shows how near they come. The sizes agree to within a fifth. Subtle draws more freckles than the mildest face has, and Medium and Full fewer than theirs, while our darkest freckles are darker than the real ones.</p>
         <figure>
           <div class="preset-grid" role="group" aria-label="Real faces against Clementine and William at the matching preset">
             <span></span><span class="col-head">Real face</span><span class="col-head">Clementine</span><span class="col-head">William</span>
-            <span class="row-head">Subtle</span><img src="assets/freckle-distributions/real0.jpg" width="720" height="480" loading="lazy" alt="Real face with a few faint freckles" /><img src="assets/freckle-distributions/clementine0.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Subtle preset" /><img src="assets/freckle-distributions/william0.jpg" width="720" height="480" loading="lazy" alt="William with the Subtle preset" />
-            <span class="row-head">Mild</span><img src="assets/freckle-distributions/real1.jpg" width="720" height="480" loading="lazy" alt="Real face with many small faint freckles" /><img src="assets/freckle-distributions/clementine1.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Mild preset" /><img src="assets/freckle-distributions/william1.jpg" width="720" height="480" loading="lazy" alt="William with the Mild preset" />
-            <span class="row-head">Medium</span><img src="assets/freckle-distributions/real2.jpg" width="720" height="479" loading="lazy" alt="Real face with moderate freckles" /><img src="assets/freckle-distributions/clementine2.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Medium preset" /><img src="assets/freckle-distributions/william2.jpg" width="720" height="480" loading="lazy" alt="William with the Medium preset" />
-            <span class="row-head">Full-on</span><img src="assets/freckle-distributions/real3.jpg" width="720" height="480" loading="lazy" alt="Real face with dense freckles" /><img src="assets/freckle-distributions/clementine3.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Full-on preset" /><img src="assets/freckle-distributions/william3.jpg" width="720" height="480" loading="lazy" alt="William with the Full-on preset" />
+            <span class="row-head">Subtle</span><img src="assets/freckle-distributions/real0.jpg" width="720" height="480" loading="lazy" alt="Real face with mild freckles" /><img src="assets/freckle-distributions/clementine0.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Subtle preset" /><img src="assets/freckle-distributions/william0.jpg" width="720" height="480" loading="lazy" alt="William with the Subtle preset" />
+            <span class="row-head">Medium</span><img src="assets/freckle-distributions/real1.jpg" width="720" height="480" loading="lazy" alt="Real face with moderate freckles" /><img src="assets/freckle-distributions/clementine1.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Medium preset" /><img src="assets/freckle-distributions/william1.jpg" width="720" height="480" loading="lazy" alt="William with the Medium preset" />
+            <span class="row-head">Full</span><img src="assets/freckle-distributions/real2.jpg" width="720" height="480" loading="lazy" alt="Real face with dense freckles" /><img src="assets/freckle-distributions/clementine2.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Full preset" /><img src="assets/freckle-distributions/william2.jpg" width="720" height="480" loading="lazy" alt="William with the Full preset" />
           </div>
-          <figcaption><strong>Figure 2.</strong> <em>The real face in each row followed by Clementine and William with the preset fitted to it.</em></figcaption>
+          <figcaption><strong>Figure 2.</strong> <em>In each row a real face, then Clementine and William with the preset nearest to it.</em></figcaption>
         </figure>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="presets-caption">
           <table>
             <caption id="presets-caption" class="sr-only">The real face against the freckle layer on Clementine for each preset, and the preset's settings</caption>
             <thead>
-              <tr><th scope="col">Preset</th><th scope="col" class="num">Per cm²</th><th scope="col" class="num">Median size</th><th scope="col" class="num">95th size</th><th scope="col" class="num">Darkness</th><th scope="col" class="num">Colour spread</th><th scope="col">Settings</th></tr>
+              <tr><th scope="col">Preset</th><th scope="col" class="num">Per cm²</th><th scope="col" class="num">Typical size</th><th scope="col" class="num">Large size</th><th scope="col" class="num">Darkness</th><th scope="col" class="num">Colour spread</th><th scope="col">Settings</th></tr>
             </thead>
             <tbody>
-              <tr><td>Subtle</td><td class="num">3.9 / 3.9</td><td class="num">0.47 / 0.61</td><td class="num">1.8 / 1.3</td><td class="num">8.0, 13.7 / 7.4, 16.5</td><td class="num">1.12 / 1.22</td><td>Amount 2, Size 0.25–1.5 mm, Darkness 0.008–0.07, Colour 0.3–1.1</td></tr>
-              <tr><td>Mild</td><td class="num">2.5 / 3.9</td><td class="num">0.73 / 0.49</td><td class="num">2.4 / 1.3</td><td class="num">13.5, 24.3 / 12.2, 21.4</td><td class="num">1.56 / 1.27</td><td>Amount 22, Size 0.25–1.8 mm, Darkness 0.012–0.12, Colour 0.3–1.1</td></tr>
-              <tr><td>Medium</td><td class="num">5.0 / 6.2</td><td class="num">0.62 / 0.57</td><td class="num">2.0 / 2.2</td><td class="num">9.5, 19.6 / 10.4, 19.0</td><td class="num">1.68 / 1.30</td><td>Amount 20, Size 0.3–3.5 mm, Darkness 0.018–0.10, Colour 0.3–1.0</td></tr>
-              <tr><td>Full-on</td><td class="num">10.3 / 7.3</td><td class="num">0.49 / 0.48</td><td class="num">1.5 / 1.0</td><td class="num">11.6, 21.4 / 12.1, 22.7</td><td class="num">1.21 / 1.23</td><td>Amount 40, Size 0.2–1.5 mm, Darkness 0.04–0.13, Colour 0–0.4</td></tr>
+              <tr><td>Subtle</td><td class="num">1.5 / 5.2</td><td class="num">0.53 / 0.60</td><td class="num">1.2 / 1.3</td><td class="num">5.7, 8.3 / 6.4, 13.3</td><td class="num">1.02 / 1.35</td><td>Amount 7.7, Size 0.31–1.15 mm, Darkness 0.0115–0.127, Colour 0.47–1.8</td></tr>
+              <tr><td>Medium</td><td class="num">6.5 / 3.3</td><td class="num">0.62 / 0.64</td><td class="num">2.0 / 1.9</td><td class="num">8.7, 18.6 / 10.3, 20.5</td><td class="num">1.94 / 1.53</td><td>Amount 12, Size 0.43–2.68 mm, Darkness 0.0145–0.121, Colour 0.63–2.5</td></tr>
+              <tr><td>Full</td><td class="num">3.4 / 1.3</td><td class="num">0.56 / 0.66</td><td class="num">1.9 / 2.1</td><td class="num">12.8, 21.0 / 16.1, 31.1</td><td class="num">3.97 / 1.61</td><td>Amount 25, Size 0.45–2.81 mm, Darkness 0.0145–0.121, Colour 0.63–2.5</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="table-note">Table 2: The real face against our layer on Clementine, given as real / ours. Density and darkness (median and 95th percentile, per cent below the skin's median) are counted above a common threshold at the photograph's resolution; sizes at the photograph's own threshold. Colour spread: standard deviation of a* on the cheeks with the face 600 pixels wide.</p>
+        <p class="table-note">Table 2: The real face against our layer on Clementine, given as real / ours. Sizes are in mm and darkness in per cent, for a typical freckle and for the largest or darkest 5%. Colour spread is how much the red of the cheeks varies (the standard deviation of a*, with the face 600 pixels wide).</p>
 
-        <h2>4 Changes to the Freckle Layer</h2>
+        <h2>5 The Freckle Layer</h2>
         <p>
-          Program freckles are now placed by the measured density, drawn at random for each layer, and their sizes are skewed towards the small end so that around a third exceed 1 mm. The Amount range has been extended to 40, which is required for a densely freckled face, the Colour range extends to 2.5 with a redder warm end, and Large ones paler defaults to 0. A freckle's colour now levels off as it darkens, as measured; our darkest freckles had otherwise been the most saturated and appeared red. The minimum gap between freckles, which spaced them more evenly than random and halved the share of the densest parts, has been replaced by a clumping field averaged to one over a few millimetres, so that they bunch without leaving the measured density. Heavily freckled faces also receive a faint darkening haze and a little skin texture, both growing with Amount. Layers saved before these changes are drawn as before until one of their settings is changed.
+          The layer scatters its freckles at random by the density of Figure 1, anew for each layer. Their sizes and darkness follow the lopsided spread of a heavily freckled face (a log-normal distribution), with many small, faint freckles and a few large, dark ones. We keep no minimum gap between them, since that would space them more evenly than on real faces. The setting Large ones paler is 0 by default, since larger freckles were found to be darker. A freckle gains less colour the darker it gets, as measured, and without this the darkest ones appear red. Heavily freckled faces also receive a faint darkening haze, growing with Amount.</p>
+        <p>
+          The nose needs separate care. It catches the light and its sides turn away, so the detector misses many freckles there, on photographs and on our pictures alike, and a layer that copies the measured density looks too bare. We therefore raised the density on the nose until the detector found as many on our faces as on real ones. Drawn on 12 plain faces and counted the same way, the presets show 1.12–1.15 times the face's average on the bridge (1.14 on real faces), 0.96–1.04 on the upper sides (1.08), 0.82–0.95 on the lower sides (0.97) and 0.89–0.98 on the tip (0.88). Nose freckles are also about a fifth wider than the others on the same face, and are drawn so.
+        </p>
+        <p>
+          The colour also follows the skin. On light skin a freckle is both darker and more orange than the skin around it, while on darker skin it is mostly just darker. On 93 people, including the six left out of the statistics for their dark skin, freckles had their full colour where the typical lightness of the face (L*, from 0 for black to 100 for white) was around 55 or more, and gradually less below that, down to none at 40. The layer therefore measures the lightness of the skin once for each picture, and blends the amount of colour from five base tones (0, 20, 50, 90 and 100% at L* 40, 45, 50, 55 and 60). Tested on people left out of the fit, this comes closer to their real freckle colour than one fixed colour change, with an average error of 2.38 against 2.59 in a* and b*. Skin tone is often classed by lightness and yellowness together [<a href="#ref-27">27</a>], but we use lightness alone, since a warm cast in a photograph makes any skin yellower. We also tried treating a freckle as a filter that absorbs red, green and blue light in one fixed ratio, as a pigment would. It did no better than the fixed colour change, the average errors differing by only 0.03 (95% range −0.17 to 0.24).
         </p>
 
-        <h2>5 Limitations and Future Work</h2>
+        <h2>6 Discussion and Limitations</h2>
         <p>
-          The study is limited to 24 people, mostly fair-skinned and red-haired, in compressed web photographs. Faint freckles are missed, although evenly across the face. The upper forehead lies above the fitted mesh and its density is therefore extrapolated, while some detections below the eye are likely to be creases of the lower eyelid. At the resolution of the Full-on photograph, fewer of our freckles clear the common threshold (7.3 against 10.3 per cm²), as the smallest blur together and bunched ones merge, and the colour spread of Mild and Medium is lower than in their photographs, whose skin varies in redness on its own. Mild was fitted by eye, as its noisy photograph hides its smallest freckles from the detector, and counts more (3.9 against 2.5 per cm²). A larger and more varied set of photographs would strengthen these results, and the added skin texture is a first step towards finer detail such as micropores.
+          Our typical width of 0.63 mm is below the 1–2 mm by which freckles are described clinically [<a href="#ref-14">14</a>], and only a quarter of those we measured are larger than 1 mm. We count every spot down to 0.3 mm, whereas a clinical description probably refers to the freckles that stand out. A layer drawn from the clinical sizes alone would therefore lack most of the small, faint freckles. The number per cm² also varies about fifteenfold between people, far more than three grades can express.
         </p>
+        <p>
+          The study is limited to 87 people in compressed web photographs, mostly light-skinned, around one in eight of them red-haired, and chosen because their freckles were visible, so they cannot show how common freckles are. Photographs do not always separate freckles from age spots, which are sometimes confused even in a clinical examination [<a href="#ref-28">28</a>], and although faces with evident age spots were removed, some may have been counted. On the darkest skin the detector misses most freckles, and six such faces with clear freckles were left out for this reason, so the results should not be taken to describe it. The photographs were not white balanced. This leaves position, size and darkness nearly unchanged, but a moderately warm cast turns the freckle colour we measure by around 24° on the colour wheel. Size and darkness do not vary with skin tone in these photographs, while freckles on darker skin gain less colour as they darken (Section 5). Faint freckles are missed, although evenly across the face. The upper forehead lies above the mesh and its density is therefore a guess continued from the skin below, while some detections below the eye are likely to be creases of the lower eyelid. A larger and more varied set of photographs would strengthen these results, and finer detail of the skin such as micropores is not yet drawn.
+        </p>
+
+        <h2>References</h2>
+        <ol class="refs">
+          <li id="ref-1">A. Schneider, B. Egger and T. Vetter. A Parametric Freckle Model for Faces. IEEE Conf. on Automatic Face &amp; Gesture Recognition, 431–435, 2018. <a href="https://doi.org/10.1109/FG.2018.00069">doi:10.1109/FG.2018.00069</a></li>
+          <li id="ref-2">T. Weyrich et al. Analysis of Human Faces using a Measurement-Based Skin Reflectance Model. ACM Trans. on Graphics 25(3), 1013–1024, 2006. <a href="https://doi.org/10.1145/1141911.1141987">doi:10.1145/1141911.1141987</a></li>
+          <li id="ref-3">S. Saito et al. Photorealistic Facial Texture Inference Using Deep Neural Networks. CVPR, 2326–2335, 2017. <a href="https://doi.org/10.1109/CVPR.2017.250">doi:10.1109/CVPR.2017.250</a></li>
+          <li id="ref-4">Z. Xu, X. Zhang and S. Lu. Face Retouching with Diffusion Data Generation and Spectral Restorement. ICCV, 14722–14731, 2025. <a href="https://doi.org/10.1109/ICCV51701.2025.01366">doi:10.1109/ICCV51701.2025.01366</a></li>
+          <li id="ref-5">U. Lipowezky and S. Cahen. Automatic Freckles Detection and Retouching. IEEE Convention of Electrical and Electronics Engineers in Israel, 142–146, 2008. <a href="https://doi.org/10.1109/EEEI.2008.4736675">doi:10.1109/EEEI.2008.4736675</a></li>
+          <li id="ref-6">L. Hu, L. Chen and J. Tian. Facial Freckles Recognition using Convolutional Neural Network. ISPACS, 145–148, 2017. <a href="https://doi.org/10.1109/ISPACS.2017.8266462">doi:10.1109/ISPACS.2017.8266462</a></li>
+          <li id="ref-7">Y.-S. Lim, M. J. Ju and H.-J. Jeon. A Probabilistic Detection-Based Approach to Skin and Freckle Segmentation. Scientific Reports 15, 36345, 2025. <a href="https://doi.org/10.1038/s41598-025-20275-4">doi:10.1038/s41598-025-20275-4</a></li>
+          <li id="ref-8">U. Park and A. K. Jain. Face Matching and Retrieval Using Soft Biometrics. IEEE Trans. on Information Forensics and Security 5(3), 406–415, 2010. <a href="https://doi.org/10.1109/TIFS.2010.2049842">doi:10.1109/TIFS.2010.2049842</a></li>
+          <li id="ref-9">N. Tsumura et al. Image-Based Skin Color and Texture Analysis/Synthesis by Extracting Hemoglobin and Melanin Information in the Skin. ACM Trans. on Graphics 22(3), 770–779, 2003. <a href="https://doi.org/10.1145/882262.882344">doi:10.1145/882262.882344</a></li>
+          <li id="ref-10">T.-Y. Lin et al. Exemplar-Based Freckle Retouching and Skin Tone Adjustment. Computers &amp; Graphics 78, 54–63, 2019. <a href="https://doi.org/10.1016/j.cag.2018.11.002">doi:10.1016/j.cag.2018.11.002</a></li>
+          <li id="ref-11">C. Shuai et al. Controllable and Gradual Facial Blemishes Retouching via Physics-Based Modelling. IEEE Int. Conf. on Multimedia and Expo, 2024. <a href="https://doi.org/10.1109/ICME57554.2024.10688234">doi:10.1109/ICME57554.2024.10688234</a></li>
+          <li id="ref-12">C. Praetorius, R. A. Sturm and E. Steingrimsson. Sun-Induced Freckling: Ephelides and Solar Lentigines. Pigment Cell &amp; Melanoma Research 27(3), 339–350, 2014. <a href="https://doi.org/10.1111/pcmr.12232">doi:10.1111/pcmr.12232</a></li>
+          <li id="ref-13">M. Bastiaens et al. Solar Lentigines are Strongly Related to Sun Exposure in Contrast to Ephelides. Pigment Cell Research 17(3), 225–229, 2004. <a href="https://doi.org/10.1111/j.1600-0749.2004.00131.x">doi:10.1111/j.1600-0749.2004.00131.x</a></li>
+          <li id="ref-14">M. Susinna et al. Development and Validation of a Total Body Photo-Numeric Freckling Density Scale. Skin Research and Technology 30(10), e70081, 2024. <a href="https://doi.org/10.1111/srt.70081">doi:10.1111/srt.70081</a></li>
+          <li id="ref-15">T. Karras, S. Laine and T. Aila. A Style-Based Generator Architecture for Generative Adversarial Networks. CVPR, 4396–4405, 2019. <a href="https://doi.org/10.1109/CVPR.2019.00453">doi:10.1109/CVPR.2019.00453</a></li>
+          <li id="ref-16">SmilingWolf. WD EVA02-Large Tagger v3. Hugging Face. <a href="https://huggingface.co/SmilingWolf/wd-eva02-large-tagger-v3">huggingface.co/SmilingWolf/wd-eva02-large-tagger-v3</a></li>
+          <li id="ref-17">Y. Fang et al. EVA-02: A Visual Representation for Neon Genesis. Image and Vision Computing 149, 105171, 2024. <a href="https://doi.org/10.1016/j.imavis.2024.105171">doi:10.1016/j.imavis.2024.105171</a></li>
+          <li id="ref-18">Y. Kartynnik, A. Ablavatski, I. Grishchenko and M. Grundmann. Real-Time Facial Surface Geometry from Monocular Video on Mobile GPUs. arXiv:1907.06724, 2019. <a href="https://arxiv.org/abs/1907.06724">arxiv.org/abs/1907.06724</a></li>
+          <li id="ref-19">J. Guo and J. Deng et al. InsightFace: 2D and 3D Face Analysis Project. GitHub. <a href="https://github.com/deepinsight/insightface">github.com/deepinsight/insightface</a></li>
+          <li id="ref-20">S. Umeyama. Least-Squares Estimation of Transformation Parameters Between Two Point Patterns. IEEE Trans. on Pattern Analysis and Machine Intelligence 13(4), 376–380, 1991. <a href="https://doi.org/10.1109/34.88573">doi:10.1109/34.88573</a></li>
+          <li id="ref-21">F. L. Bookstein. Principal Warps: Thin-Plate Splines and the Decomposition of Deformations. IEEE Trans. on Pattern Analysis and Machine Intelligence 11(6), 567–585, 1989. <a href="https://doi.org/10.1109/34.24792">doi:10.1109/34.24792</a></li>
+          <li id="ref-22">J. Serra. Image Analysis and Mathematical Morphology. Academic Press, 1982.</li>
+          <li id="ref-23">C. Yu et al. BiSeNet: Bilateral Segmentation Network for Real-Time Semantic Segmentation. ECCV, 334–349, 2018. <a href="https://doi.org/10.1007/978-3-030-01261-8_20">doi:10.1007/978-3-030-01261-8_20</a></li>
+          <li id="ref-24">C.-H. Lee, Z. Liu, L. Wu and P. Luo. MaskGAN: Towards Diverse and Interactive Facial Image Manipulation. CVPR, 5548–5557, 2020. <a href="https://doi.org/10.1109/CVPR42600.2020.00559">doi:10.1109/CVPR42600.2020.00559</a></li>
+          <li id="ref-25">ISO/CIE 11664-4:2019. Colorimetry, Part 4: CIE 1976 L*a*b* Colour Space. <a href="https://doi.org/10.25039/ds11664-4.2019">doi:10.25039/ds11664-4.2019</a></li>
+          <li id="ref-26">B. Efron. Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics 7(1), 1–26, 1979. <a href="https://doi.org/10.1214/aos/1176344552">doi:10.1214/aos/1176344552</a></li>
+          <li id="ref-27">A. Chardon, I. Cretois and C. Hourseau. Skin Colour Typology and Suntanning Pathways. Int. Journal of Cosmetic Science 13(4), 191–208, 1991. <a href="https://doi.org/10.1111/j.1467-2494.1991.tb00561.x">doi:10.1111/j.1467-2494.1991.tb00561.x</a></li>
+          <li id="ref-28">M. T. Bastiaens, R. G. J. Westendorp, B. J. Vermeer and J. N. Bouwes Bavinck. Ephelides are More Related to Pigmentary Constitutional Host Factors than Solar Lentigines. Pigment Cell Research 12(5), 316–322, 1999. <a href="https://doi.org/10.1111/j.1600-0749.1999.tb00765.x">doi:10.1111/j.1600-0749.1999.tb00765.x</a></li>
+        </ol>
 
         <h2>Photograph credits</h2>
         <ul>
-          <li>Subtle: <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a>, Harald Krichel, CC BY-SA 4.0.</li>
-          <li>Mild: <a href="https://commons.wikimedia.org/wiki/File:Brooke_Camarda_in_Sitges.jpg">“Brooke Camarda in Sitges”</a>, ZMcCune (WMF), CC BY-SA 4.0.</li>
+          <li>Subtle: <a href="https://commons.wikimedia.org/wiki/File:Sidney_Lynn.jpg">“Sidney Lynn”</a>, GirlCrush557, CC BY 4.0.</li>
           <li>Medium: <a href="https://commons.wikimedia.org/wiki/File:Erin_Kellyman-8437.jpg">“Erin Kellyman-8437”</a>, Harald Krichel, CC BY-SA 4.0.</li>
-          <li>Full-on: <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a>, Jorge Jaramillo, CC BY-SA 4.0.</li>
+          <li>Full: <a href="https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg">“Smile with Freckles”</a>, Gabriel Silvério, CC0.</li>
         </ul>
         <p>The crops above are by the author and shared under the same licences. Clementine and William are PixlStash demonstration characters.</p>
 
