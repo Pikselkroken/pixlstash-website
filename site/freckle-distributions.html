@@ -732,7 +732,7 @@
       <main class="report">
         <header class="page-hero">
           <h1>Freckles for Generated Portraits: What Photographs Can and Cannot Tell Us</h1>
-          <p class="report-revision">PixlStash Maintainer · <time datetime="2026-12">December 2026</time> · Second edition</p>
+          <p class="report-revision">PixlStash Maintainer · <time datetime="2026-12">December 2026</time></p>
           <p class="report-pdf">
             <a class="download-btn" href="freckle-distributions.pdf">Download the PDF</a>
           </p>
@@ -753,7 +753,7 @@
 
         <h2 id="measuring">2 What Photographs Show</h2>
         <p>
-          An image generator imitates photographs, so photographs are the natural reference. In the first edition of this paper we measured 18,371 freckles on 34 openly licensed photographs of 24 people. We found each spot darker than the skin around it and converted its size to millimetres using a mesh fitted to the face. We reported a median diameter of 0.6 mm, that larger freckles were darker, that freckles were evenly coloured, and a map of how densely they cover each part of the face (Figure 1).
+          An image generator imitates photographs, so photographs are the natural reference. We began by measuring 18,371 freckles on 34 openly licensed photographs of 24 people. We found each spot darker than the skin around it and converted its size to millimetres using a mesh fitted to the face. This first measurement gave a median diameter of 0.6 mm, suggested that larger freckles were darker and that freckles were evenly coloured, and gave a map of how densely they cover each part of the face (Figure 1).
         </p>
         <figure>
           <a class="fig-link" href="assets/freckle-distributions/density_full.png">
@@ -762,10 +762,10 @@
           <figcaption><strong>Figure 1.</strong> <em>Left: freckle density over the face, brighter being denser. Right: freckles placed at random from this density and allowed to bunch. The density is the same on both sides of the face, but the freckles themselves are not.</em></figcaption>
         </figure>
         <p>
-          However, a measurement on a photograph mixes the freckles with the camera. To separate the two, we wrote a second, independent version of the measurement and applied it to five photographs, one of them sharper than any in the original set. We reduced the photographs in size to see whether the results changed, added artificial freckles of known size and darkness to see how well they were found, and inspected the smallest spots by eye. Four lessons stand out.
+          However, a measurement on a photograph mixes the freckles with the camera. To separate the two, we wrote a second, independent version of the measurement and applied it to five photographs, one of them sharper than any of the 34. We reduced the photographs in size to see whether the results changed, added artificial freckles of known size and darkness to see how well they were found, and inspected the smallest spots by eye. Four lessons stand out.
         </p>
         <p>
-          <strong>Most small spots are not freckles.</strong> Of 60 spots under 2.5 pixels across, judged by eye, only 5 were freckles. The rest were pores, the fine lines of the skin, camera noise and strands of hair (Figure 2). Of the largest spots, over 4 pixels across, about two thirds were freckles. The change from mostly texture to mostly freckles came at the same number of pixels on two photographs of different sharpness, and so depends on the camera rather than the skin. Thus, the 0.6 mm median of the first edition describes the photographs, and the medical 1 to 2 mm is the better guide to the freckles themselves.
+          <strong>Most small spots are not freckles.</strong> Of 60 spots under 2.5 pixels across, judged by eye, only 5 were freckles. The rest were pores, the fine lines of the skin, camera noise and strands of hair (Figure 2). Of the largest spots, over 4 pixels across, about two thirds were freckles. The change from mostly texture to mostly freckles came at the same number of pixels on two photographs of different sharpness, and so depends on the camera rather than the skin. Thus, the 0.6 mm median of the first measurement describes the photographs, and the medical 1 to 2 mm is the better guide to the freckles themselves.
         </p>
         <figure>
           <a class="fig-link" href="assets/freckle-distributions/audit_tiles.jpg">
@@ -774,7 +774,7 @@
           <figcaption><strong>Figure 2.</strong> <em>Spots found on one photograph, ten of each size, each crop 6 mm across with its contrast increased and the spot at the centre of the blue marks. An orange bar marks a spot judged to be a freckle. The smallest spots are mostly the skin's own texture.</em></figcaption>
         </figure>
         <p>
-          <strong>Blur makes small freckles look pale.</strong> Artificial freckles under 0.6 mm were measured at about half their true darkness once the face was reduced to 350 pixels wide, while those over 1.2 mm were measured correctly. We drew the size and darkness of the artificial freckles independently, yet the measurement showed a strong link between them, stronger than the one reported in the first edition. The finding that larger freckles are darker is therefore what blur alone produces. The evenness of colour is affected in the same way.
+          <strong>Blur makes small freckles look pale.</strong> Artificial freckles under 0.6 mm were measured at about half their true darkness once the face was reduced to 350 pixels wide, while those over 1.2 mm were measured correctly. We drew the size and darkness of the artificial freckles independently, yet the measurement showed a strong link between them, stronger than the one in the first measurement. The finding that larger freckles are darker is therefore what blur alone produces. The evenness of colour is affected in the same way.
         </p>
         <p>
           <strong>Counts depend on the photograph.</strong> Reducing a face to 350 pixels wide halved the number of freckles found, and two reasonable versions of the measurement differed by a factor of three or more on the same face. A density should therefore be read only as an order of magnitude: roughly 1 to 10 freckles per cm² on a visibly freckled face.
@@ -783,13 +783,13 @@
           <strong>The pattern over the face holds.</strong> Both versions agree that freckles are densest on the cheeks beside the nose and below the eyes, close to average on the forehead and outer cheeks, and sparser on the chin and jaw. The nose appears somewhat less densely freckled than the cheeks, although this varies widely from face to face.
         </p>
         <p>
-          Finally, darkness can be expressed in two ways. The first edition gave it as a loss of perceived lightness, 7.8% for a typical freckle. In terms of the amount of light, which is what pixel values in linear light measure, the same freckle removes about 18%. Applying the first figure to linear pixel values draws freckles too pale. Table 1 summarises what remains of the first edition's findings.
+          Finally, darkness can be expressed in two ways. The first measurement gave it as a loss of perceived lightness, 7.8% for a typical freckle. In terms of the amount of light, which is what pixel values in linear light measure, the same freckle removes about 18%. Applying the first figure to linear pixel values draws freckles too pale. Table 1 summarises what remains of the first measurement.
         </p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t1-caption">
           <table>
-            <caption id="t1-caption" class="sr-only">Findings of the first edition and what holds after testing</caption>
+            <caption id="t1-caption" class="sr-only">Results of the first measurement and what holds after testing</caption>
             <thead>
-              <tr><th scope="col">First edition</th><th scope="col">After testing</th></tr>
+              <tr><th scope="col">First measurement</th><th scope="col">After testing</th></tr>
             </thead>
             <tbody>
               <tr><td>Median size 0.6 mm</td><td>Set by the photographs; use 1 to 2 mm</td></tr>
@@ -802,7 +802,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note"><strong>Table 1.</strong> The findings of the first edition and what holds after testing.</p>
+        <p class="table-note"><strong>Table 1.</strong> The results of the first measurement and what holds after testing.</p>
 
         <h2 id="resolution">3 Freckles at the Size of the Image</h2>
         <p>
