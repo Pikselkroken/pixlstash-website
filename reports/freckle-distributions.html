@@ -41,6 +41,7 @@ a{color:inherit}
 @media print{.page{max-width:none;padding:12mm 16mm}body{font-size:9.6pt;line-height:1.42}.report-lede{font-size:10.4pt}h1{font-size:19pt}h2{font-size:11pt;margin:14px 0 5px;break-after:avoid}h3{font-size:9.8pt;margin:10px 0 4px;break-after:avoid}p,li{margin-bottom:6px}table{font-size:7.8pt}td,th{padding:2px 6px 2px 0}figure{margin:8px 0 10px}figcaption,.table-note{font-size:7.8pt}.preset-grid{grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:4px;max-width:72%;margin:0 auto}.preset-grid .row-head,.preset-grid .col-head{font-size:8pt}ol.refs{font-size:8pt}tr{break-inside:avoid}.table-wrap{break-inside:avoid}figure img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}}
 @page{size:A4;margin:0}
 @media print{figure img{max-height:72mm}.preset-grid{max-width:56%}}
+.preset-grid .no-photo{display:grid;place-items:center;aspect-ratio:3/2;border:1px dashed var(--line);border-radius:3px;font:12px Inter,system-ui,sans-serif;color:var(--mute);text-align:center}
 </style>
 </head>
 <body>
@@ -70,7 +71,7 @@ a{color:inherit}
           <figcaption><strong>Figure 1.</strong> <em>Left: freckle density over the face, brighter being denser. Right: freckles placed at random from this density and allowed to bunch. The density is the same on both sides of the face, but the freckles themselves are not.</em></figcaption>
         </figure>
         <p>
-          However, a measurement on a photograph mixes the freckles with the camera. To separate the two, we wrote a second, independent version of the measurement and applied it to six photographs, two of them sharper than any in the original set. We reduced the photographs in size to see whether the results changed, added artificial freckles of known size and darkness to see how well they were found, and inspected the smallest spots by eye. Four lessons stand out.
+          However, a measurement on a photograph mixes the freckles with the camera. To separate the two, we wrote a second, independent version of the measurement and applied it to five photographs, one of them sharper than any in the original set. We reduced the photographs in size to see whether the results changed, added artificial freckles of known size and darkness to see how well they were found, and inspected the smallest spots by eye. Four lessons stand out.
         </p>
         <p>
           <strong>Most small spots are not freckles.</strong> Of 60 spots under 2.5 pixels across, judged by eye, only 5 were freckles. The rest were pores, the fine lines of the skin, camera noise and strands of hair (Figure 2). Of the largest spots, over 4 pixels across, about two thirds were freckles. The change from mostly texture to mostly freckles came at the same number of pixels on two photographs of different sharpness, and so depends on the camera rather than the skin. Thus, the 0.6 mm median of the first edition describes the photographs, and the medical 1 to 2 mm is the better guide to the freckles themselves.
@@ -117,7 +118,7 @@ a{color:inherit}
           These lessons have a direct consequence for generated images. A generator should draw freckles at their true size and let the resolution of the image do the rest. If it instead copied the sizes and darkness measured on photographs, which already carry one camera's blur, the result would be blurred twice: too many tiny spots, too pale. Drawn at true size and reduced to the final image, small freckles fade and larger ones keep their darkness, as in a photograph of the same size.
         </p>
         <p>
-          What a freckle becomes therefore depends on how many pixels cover a millimetre of skin. On our six photographs the face measured 124 to 153 mm across at the cheekbones, so the width of the face in pixels gives the scale. Table 2 shows what to expect, based on the tests of Section 2.
+          What a freckle becomes therefore depends on how many pixels cover a millimetre of skin. On our five photographs the face measured 124 to 153 mm across at the cheekbones, so the width of the face in pixels gives the scale. Table 2 shows what to expect, based on the tests of Section 2.
         </p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t2-caption">
           <table>
@@ -141,32 +142,32 @@ a{color:inherit}
         <h2 id="generating">4 A Procedure</h2>
         <p>On the basis of the above, we suggest the following procedure for adding freckles to a generated portrait.</p>
         <ol>
-          <li><strong>Find the face and its scale.</strong> Fit a face mesh and take the scale from the iris, which is about 11.7 mm across in almost all adults. All sizes below are in millimetres on the face, converted to pixels with this scale.</li>
+          <li><strong>Find the face and its scale.</strong> Fit a face mesh and take the scale from the iris. The visible iris of an adult is on average 11.7 mm across, but it varies from person to person by about 0.4 mm, and in most people lies between 10.7 and 12.6 mm [5]. The scale is therefore good to roughly 5% for a typical face, and to about 10% at worst, which is small beside the other uncertainties in this paper. All sizes below are in millimetres on the face, converted to pixels with this scale.</li>
           <li><strong>Choose the amount.</strong> Set the overall amount on a short graded scale [4] rather than as an exact count, spanning roughly 1 to 10 freckles per cm² averaged over the face.</li>
-          <li><strong>Place them.</strong> Use a density map such as Figure 1, laid over the face mesh so that freckles follow the curve of the face and are foreshortened on a turned head. Multiply the map by a smooth random pattern, drawn afresh for each face, so that freckles bunch together and the two sides of the face differ [5, 6]. How strongly real freckles bunch has not been measured, and should be set by eye.</li>
+          <li><strong>Place them.</strong> Use a density map such as Figure 1, laid over the face mesh so that freckles follow the curve of the face and are foreshortened on a turned head. Multiply the map by a smooth random pattern, drawn afresh for each face, so that freckles bunch together and the two sides of the face differ [6, 7]. How strongly real freckles bunch has not been measured, and should be set by eye.</li>
           <li><strong>Size and darkness.</strong> Draw sizes from a skewed distribution, such as a log-normal, with a median of about 1 mm, most between 0.5 and 2 mm and few over 3 mm. Draw darkness separately, as 10 to 25% less light than the surrounding skin.</li>
-          <li><strong>Colour.</strong> Treat a freckle as added melanin, which takes away more blue light than green and more green than red [7, 8]. Light losses in the proportion 0.55 : 0.85 : 1 for red, green and blue are a reasonable start.</li>
-          <li><strong>Shape.</strong> Draw each freckle as a soft-edged disc with a slightly irregular outline [9], and allow neighbours to merge.</li>
+          <li><strong>Colour.</strong> Treat a freckle as added melanin, which takes away more blue light than green and more green than red [8, 9]. Light losses in the proportion 0.55 : 0.85 : 1 for red, green and blue are a reasonable start.</li>
+          <li><strong>Shape.</strong> Draw each freckle as a soft-edged disc with a slightly irregular outline [10], and allow neighbours to merge.</li>
           <li><strong>Draw them into the image.</strong> Render the freckle layer at a higher resolution and reduce it to the size of the image, so that small freckles fade as they would in a photograph. Blur it to match the sharpness of the skin. Multiply it into the image in linear light, so that freckles follow the lighting of the face, and keep it to the skin: not on the eyes, brows, lips, hair or beard. Do this before the image is compressed.</li>
-          <li><strong>Check the skin.</strong> Where the skin has no texture of its own, add pores and fine lines as well [10].</li>
+          <li><strong>Check the skin.</strong> Where the skin has no texture of its own, add pores and fine lines as well [11].</li>
         </ol>
         <p>
-          PixlStash's four freckle presets were each matched by eye to one photograph (Figure 3). They should be regarded as artistic starting points rather than measurements.
+          Figure 3 shows PixlStash's four freckle presets beside real faces with a similar amount of freckling, chosen by eye. The presets were themselves set by eye, and should be regarded as artistic starting points rather than measurements.
         </p>
         <figure>
-          <div class="preset-grid" role="group" aria-label="Real faces against Clementine and William at the matching preset">
+          <div class="preset-grid" role="group" aria-label="Real faces beside Clementine and William at each preset">
             <span></span><span class="col-head">Real face</span><span class="col-head">Clementine</span><span class="col-head">William</span>
             <span class="row-head">Subtle</span><img src="../site/assets/freckle-distributions/real0.jpg" width="720" height="480" loading="lazy" alt="Real face with a few faint freckles" /><img src="../site/assets/freckle-distributions/clementine0.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Subtle preset" /><img src="../site/assets/freckle-distributions/william0.jpg" width="720" height="480" loading="lazy" alt="William with the Subtle preset" />
-            <span class="row-head">Mild</span><img src="../site/assets/freckle-distributions/real1.jpg" width="720" height="480" loading="lazy" alt="Real face with many small faint freckles" /><img src="../site/assets/freckle-distributions/clementine1.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Mild preset" /><img src="../site/assets/freckle-distributions/william1.jpg" width="720" height="480" loading="lazy" alt="William with the Mild preset" />
+            <span class="row-head">Mild</span><span class="no-photo">No real face shown</span><img src="../site/assets/freckle-distributions/clementine1.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Mild preset" /><img src="../site/assets/freckle-distributions/william1.jpg" width="720" height="480" loading="lazy" alt="William with the Mild preset" />
             <span class="row-head">Medium</span><img src="../site/assets/freckle-distributions/real2.jpg" width="720" height="479" loading="lazy" alt="Real face with moderate freckles" /><img src="../site/assets/freckle-distributions/clementine2.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Medium preset" /><img src="../site/assets/freckle-distributions/william2.jpg" width="720" height="480" loading="lazy" alt="William with the Medium preset" />
             <span class="row-head">Full-on</span><img src="../site/assets/freckle-distributions/real3.jpg" width="720" height="480" loading="lazy" alt="Real face with dense freckles" /><img src="../site/assets/freckle-distributions/clementine3.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Full-on preset" /><img src="../site/assets/freckle-distributions/william3.jpg" width="720" height="480" loading="lazy" alt="William with the Full-on preset" />
           </div>
-          <figcaption><strong>Figure 3.</strong> <em>Each real face followed by the demonstration characters Clementine and William with the preset matched to it.</em></figcaption>
+          <figcaption><strong>Figure 3.</strong> <em>Each preset on the demonstration characters Clementine and William, after a real face with a similar amount of freckling. No real face is shown for Mild.</em></figcaption>
         </figure>
 
         <h2 id="limits">5 Limitations and Further Work</h2>
         <p>
-          Our tests rest on six photographs and on one observer's judgement of 180 small crops, and the artificial freckles are simpler than real ones. They therefore show the direction and rough size of the errors rather than corrected values. Table 2 is derived from these tests and has not itself been checked on generated images. Sharper photographs would allow the sizes and the bunching of freckles to be measured directly. Ultimately, the test that matters is whether people can tell real faces from generated ones at the same resolution, and to the best of our knowledge this has not yet been done for freckles.
+          Our tests rest on five photographs and on one observer's judgement of 180 small crops, and the artificial freckles are simpler than real ones. They therefore show the direction and rough size of the errors rather than corrected values. Table 2 is derived from these tests and has not itself been checked on generated images. Sharper photographs would allow the sizes and the bunching of freckles to be measured directly. Ultimately, the test that matters is whether people can tell real faces from generated ones at the same resolution, and to the best of our knowledge this has not yet been done for freckles.
         </p>
 
         <h2 id="references">References</h2>
@@ -175,6 +176,7 @@ a{color:inherit}
           <li>DermNet. Ephelis (freckle). DermNet NZ. <a href="https://dermnetnz.org/topics/ephelis">dermnetnz.org/topics/ephelis</a>.</li>
           <li>Cleveland Clinic. Freckles. <a href="https://my.clevelandclinic.org/health/diseases/23091-freckles">my.clevelandclinic.org/health/diseases/23091-freckles</a>.</li>
           <li>Development and validation of a total body photo-numeric freckling density scale. <em>Skin Research and Technology</em>, 30(10):e70081, 2024. doi:10.1111/srt.70081.</li>
+          <li>F. Rüfer, A. Schröder and C. Erb. White-to-white corneal diameter: normal values in healthy humans obtained with the Orbscan II topography system. <em>Cornea</em>, 24(3):259–261, 2005.</li>
           <li>J. Møller, A.R. Syversveen and R.P. Waagepetersen. Log Gaussian Cox processes. <em>Scandinavian Journal of Statistics</em>, 25(3):451–482, 1998.</li>
           <li>A.C. Öztireli and M. Gross. Analysis and synthesis of point distributions based on pair correlation. <em>ACM Transactions on Graphics</em>, 31(6):170, 2012.</li>
           <li>C. Donner, T. Weyrich, E. d'Eon, R. Ramamoorthi and S. Rusinkiewicz. A layered, heterogeneous reflectance model for acquiring and rendering human skin. <em>ACM Transactions on Graphics</em>, 27(5):140, 2008.</li>
@@ -186,11 +188,11 @@ a{color:inherit}
         <h2 id="credits">Photograph credits</h2>
         <ul>
           <li>Subtle: <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a>, Harald Krichel, CC BY-SA 4.0.</li>
-          <li>Mild: <a href="https://commons.wikimedia.org/wiki/File:Brooke_Camarda_in_Sitges.jpg">“Brooke Camarda in Sitges”</a>, ZMcCune (WMF), CC BY-SA 4.0. Figure 2 shows crops of this photograph.</li>
           <li>Medium: <a href="https://commons.wikimedia.org/wiki/File:Erin_Kellyman-8437.jpg">“Erin Kellyman-8437”</a>, Harald Krichel, CC BY-SA 4.0.</li>
           <li>Full-on: <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a>, Jorge Jaramillo, CC BY-SA 4.0.</li>
+          <li>Figure 2: <a href="https://commons.wikimedia.org/wiki/File:Brooke_Camarda_in_Sitges.jpg">“Brooke Camarda in Sitges”</a>, ZMcCune (WMF), CC BY-SA 4.0.</li>
         </ul>
-        <p>All via Wikimedia Commons. The crops in Figures 2 and 3 are by the author and shared under the same licences. Two further photographs were measured but are not shown. Clementine and William are PixlStash demonstration characters.</p>
+        <p>All via Wikimedia Commons. The crops in Figures 2 and 3 are by the author and shared under the same licences. One further photograph was measured but is not shown. Clementine and William are PixlStash demonstration characters.</p>
 
 </main>
 </body>
