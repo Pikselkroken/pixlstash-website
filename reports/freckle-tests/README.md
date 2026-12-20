@@ -40,7 +40,7 @@ Use Python 3.11 or newer. It needs
 | `injan.py` | Prints recovery, size and darkness bias and the size–darkness correlation from `inject.py` output. |
 | `clusterdat.py`, `cluster.py` | Detections without the pixel cut, and the size, colour and darkness comparison with the Gaussian mixture (Section 5.3). |
 | `sheet2.py` | Draws 30 random detections per size class as contrast-stretched crops for judging by eye. |
-| `fig_*.py`, `figstyle.py` | The figures of Section 5. |
+| `fig_*.py`, `figstyle.py` | The figures of Section 5 of the full report. `fig_harm.py` draws Figure 3 of the short paper: a freckle outline built from harmonics with the formula PixlStash uses. |
 | `viz.py` | An overlay of regions and detections, for checking a face by eye. |
 
 ## Results
