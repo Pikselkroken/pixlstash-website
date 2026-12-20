@@ -40,7 +40,7 @@ ol.refs li{margin-bottom:4px}
 a{color:inherit}
 @media print{.page{max-width:none;padding:0}body{font-size:9.6pt;line-height:1.42}.report-lede{font-size:10.4pt}h1{font-size:19pt}h2{font-size:11pt;margin:14px 0 5px;break-after:avoid}h3{font-size:9.8pt;margin:10px 0 4px;break-after:avoid}p,li{margin-bottom:6px}table{font-size:7.8pt}td,th{padding:2px 6px 2px 0}figure{margin:8px 0 10px}figcaption,.table-note{font-size:7.8pt}.preset-grid{grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:4px;max-width:72%;margin:0 auto}.preset-grid .row-head,.preset-grid .col-head{font-size:8pt}ol.refs{font-size:8pt}tr{break-inside:avoid}.table-wrap{break-inside:avoid}figure img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}}
 @page{size:A4;margin:15mm 16mm}
-@media print{figure img{max-height:58mm}.preset-grid{max-width:44%}h2#credits~ul li,h2#credits~p{font-size:8pt;margin-bottom:2px}}
+@media print{figure img{max-height:58mm}.preset-grid{max-width:54%}h2#credits~ul li,h2#credits~p{font-size:8pt;margin-bottom:2px}}
 .eq{text-align:center;font-style:italic;margin:6px 0}
 @media print{img[src$="harmonics.png"]{max-height:30mm}}
 </style>
@@ -163,17 +163,16 @@ a{color:inherit}
           <figcaption><strong>Figure 3.</strong> <em>A freckle outline built from harmonics with the formula above, the dashed circle being the radius R. From left: a circle; the first harmonic alone; the first two; and all twelve, with amplitudes adding up to 0.12 and to 0.32 of the radius. The phases and amplitudes are one random draw.</em></figcaption>
         </figure>
         <p>
-          Figure 4 shows PixlStash's four freckle presets beside real faces with a similar amount of freckling, chosen by eye. The presets were themselves set by eye, and should be regarded as artistic starting points rather than measurements.
+          Figure 4 shows PixlStash's three freckle presets beside real faces with mild, moderate and dense freckling. The presets were fitted to one photograph of intense freckles and then adjusted by eye. They were not fitted to these three faces, and should be regarded as artistic starting points rather than measurements.
         </p>
         <figure>
           <div class="preset-grid" role="group" aria-label="Real faces beside Clementine and William at each preset">
             <span></span><span class="col-head">Real face</span><span class="col-head">Clementine</span><span class="col-head">William</span>
-            <span class="row-head">Subtle</span><img src="../site/assets/freckle-distributions/real0.jpg" width="720" height="480" loading="lazy" alt="Real face with a few faint freckles" /><img src="../site/assets/freckle-distributions/clementine0.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Subtle preset" /><img src="../site/assets/freckle-distributions/william0.jpg" width="720" height="480" loading="lazy" alt="William with the Subtle preset" />
-            <span class="row-head">Mild</span><img src="../site/assets/freckle-distributions/real-mild-tess.jpg" width="720" height="480" loading="lazy" alt="Real face with many small, faint freckles" /><img src="../site/assets/freckle-distributions/clementine1.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Mild preset" /><img src="../site/assets/freckle-distributions/william1.jpg" width="720" height="480" loading="lazy" alt="William with the Mild preset" />
-            <span class="row-head">Medium</span><img src="../site/assets/freckle-distributions/real2.jpg" width="720" height="479" loading="lazy" alt="Real face with moderate freckles" /><img src="../site/assets/freckle-distributions/clementine2.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Medium preset" /><img src="../site/assets/freckle-distributions/william2.jpg" width="720" height="480" loading="lazy" alt="William with the Medium preset" />
-            <span class="row-head">Full-on</span><img src="../site/assets/freckle-distributions/real3.jpg" width="720" height="480" loading="lazy" alt="Real face with dense freckles" /><img src="../site/assets/freckle-distributions/clementine3.jpg" width="720" height="479" loading="lazy" alt="Clementine with the Full-on preset" /><img src="../site/assets/freckle-distributions/william3.jpg" width="720" height="480" loading="lazy" alt="William with the Full-on preset" />
+            <span class="row-head">Subtle</span><img src="../site/assets/freckle-distributions/preset-subtle-real.jpg" width="720" height="480" loading="lazy" alt="Real face with mild freckles" /><img src="../site/assets/freckle-distributions/preset-subtle-clementine.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Subtle preset" /><img src="../site/assets/freckle-distributions/preset-subtle-william.jpg" width="720" height="480" loading="lazy" alt="William with the Subtle preset" />
+            <span class="row-head">Medium</span><img src="../site/assets/freckle-distributions/preset-medium-real.jpg" width="720" height="480" loading="lazy" alt="Real face with moderate freckles" /><img src="../site/assets/freckle-distributions/preset-medium-clementine.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Medium preset" /><img src="../site/assets/freckle-distributions/preset-medium-william.jpg" width="720" height="480" loading="lazy" alt="William with the Medium preset" />
+            <span class="row-head">Full</span><img src="../site/assets/freckle-distributions/preset-full-real.jpg" width="720" height="480" loading="lazy" alt="Real face with dense freckles" /><img src="../site/assets/freckle-distributions/preset-full-clementine.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Full preset" /><img src="../site/assets/freckle-distributions/preset-full-william.jpg" width="720" height="480" loading="lazy" alt="William with the Full preset" />
           </div>
-          <figcaption><strong>Figure 4.</strong> <em>Each preset on the demonstration characters Clementine and William, after a real face with a similar amount of freckling.</em></figcaption>
+          <figcaption><strong>Figure 4.</strong> <em>In each row a real face, then the demonstration characters Clementine and William with the preset nearest to it.</em></figcaption>
         </figure>
 
         <h2 id="limits">5 Limitations and Further Work</h2>
@@ -198,13 +197,12 @@ a{color:inherit}
 
         <h2 id="credits">Photograph credits</h2>
         <ul>
-          <li>Subtle: <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a>, Harald Krichel, CC BY-SA 4.0.</li>
-          <li>Mild: <a href="https://commons.wikimedia.org/wiki/File:Tess_(3764004206).jpg">“Tess (3764004206)”</a>, Darren Stone, CC BY-SA 2.0.</li>
+          <li>Subtle: <a href="https://commons.wikimedia.org/wiki/File:Sidney_Lynn.jpg">“Sidney Lynn”</a>, GirlCrush557, CC BY 4.0.</li>
           <li>Medium: <a href="https://commons.wikimedia.org/wiki/File:Erin_Kellyman-8437.jpg">“Erin Kellyman-8437”</a>, Harald Krichel, CC BY-SA 4.0.</li>
-          <li>Full-on: <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a>, Jorge Jaramillo, CC BY-SA 4.0.</li>
+          <li>Full: <a href="https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg">“Smile with Freckles”</a>, Gabriel Silvério, CC0.</li>
           <li>Figure 2: <a href="https://commons.wikimedia.org/wiki/File:Brooke_Camarda_in_Sitges.jpg">“Brooke Camarda in Sitges”</a>, ZMcCune (WMF), CC BY-SA 4.0.</li>
         </ul>
-        <p>All via Wikimedia Commons. The crops in Figures 2 and 4 are by the author and shared under the same licences. Clementine and William are PixlStash demonstration characters.</p>
+        <p>All via Wikimedia Commons. The crops in Figures 2 and 4 are by the author and shared under the same licences. Three further photographs were measured but are not shown: <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a> by Harald Krichel, <a href="https://commons.wikimedia.org/wiki/File:Tess_(3764004206).jpg">“Tess (3764004206)”</a> by Darren Stone and <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a> by Jorge Jaramillo. Clementine and William are PixlStash demonstration characters.</p>
 
 </main>
 </body>
