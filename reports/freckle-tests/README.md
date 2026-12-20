@@ -39,6 +39,7 @@ Use Python 3.11 or newer. It needs
 | `inject.py` | Plants 400 synthetic freckles per trial and measures what is recovered (Section 5.4). |
 | `injan.py` | Prints recovery, size and darkness bias and the size–darkness correlation from `inject.py` output. |
 | `clusterdat.py`, `cluster.py` | Detections without the pixel cut, and the size, colour and darkness comparison with the Gaussian mixture (Section 5.3). |
+| `bunch.py` | Counts pairs of spots closer than 1.5 to 8 mm and compares them with random placements from the same density: per face part, and smoothed at 10 and 25 mm. Run with `FRECKLE_REF=median`; spots of 4 px and over only. |
 | `sheet2.py` | Draws 30 random detections per size class as contrast-stretched crops for judging by eye. |
 | `fig_*.py`, `figstyle.py` | The figures of Section 5 of the full report. `fig_harm.py` draws Figure 3 of the short paper: a freckle outline built from harmonics with the formula PixlStash uses. |
 | `viz.py` | An overlay of regions and detections, for checking a face by eye. |
@@ -50,5 +51,6 @@ Use Python 3.11 or newer. It needs
 | `results/resolution_summary.json` | Density, median diameter and size–darkness correlation per face and face width, for both detectors. |
 | `results/injection_summary.json` | Pooled recovery and bias of the planted freckles per resolution. |
 | `results/regions_summary.json` | Density per face region relative to the whole face: median, minimum and maximum over the six faces. |
+| `results/bunch_median_4.json` | Observed and simulated pair counts (mean and 95% range of 200 placements) per face, for `bunch.py`. |
 | `results/audit_rows.json` | The 180 inspected detections: face, size class, judgement, melanin index, darkness, diameter in mm and in pixels. |
 | `results/sheet_*_labels.json` | The judgements by crop number. Crops not listed were judged to be skin texture or pores. F = freckle, H = hair, O = unclear. |

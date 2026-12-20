@@ -40,9 +40,9 @@ ol.refs li{margin-bottom:4px}
 a{color:inherit}
 @media print{.page{max-width:none;padding:0}body{font-size:9.6pt;line-height:1.42}.report-lede{font-size:10.4pt}h1{font-size:19pt}h2{font-size:11pt;margin:14px 0 5px;break-after:avoid}h3{font-size:9.8pt;margin:10px 0 4px;break-after:avoid}p,li{margin-bottom:6px}table{font-size:7.8pt}td,th{padding:2px 6px 2px 0}figure{margin:8px 0 10px}figcaption,.table-note{font-size:7.8pt}.preset-grid{grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:4px;max-width:72%;margin:0 auto}.preset-grid .row-head,.preset-grid .col-head{font-size:8pt}ol.refs{font-size:8pt}tr{break-inside:avoid}.table-wrap{break-inside:avoid}figure img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}}
 @page{size:A4;margin:15mm 16mm}
-@media print{figure img{max-height:58mm}.preset-grid{max-width:54%}h2#credits~ul li,h2#credits~p{font-size:8pt;margin-bottom:2px}}
+@media print{figure img{max-height:58mm}.preset-grid{max-width:48%}h2#credits~ul li,h2#credits~p{font-size:8pt;margin-bottom:2px}}
 .eq{text-align:center;font-style:italic;margin:6px 0}
-@media print{img[src$="harmonics.png"]{max-height:30mm}}
+@media print{img[src$="harmonics.png"]{max-height:25mm}}
 </style>
 </head>
 <body>
@@ -144,9 +144,9 @@ a{color:inherit}
         <p>On the basis of the above, we suggest five steps for adding freckles to a generated portrait.</p>
         <ol>
           <li><strong>Scale.</strong> Fit a face mesh and take the scale from the iris, which is 11.7 mm across on average and between 10.7 and 12.6 mm in most adults [5]. The scale is thus good to about 5%. Work in millimetres on the face from then on.</li>
-          <li><strong>Place.</strong> Set the amount on a short graded scale [4], from roughly 1 to 10 freckles per cm² averaged over the face. Place freckles by a density map laid over the face mesh, multiplied by a smooth random pattern so that they bunch and the two sides of the face differ [6, 7]. Freckles reach right up to the brow hair, so the map should not leave the brows out.</li>
+          <li><strong>Place.</strong> Set the amount on a short graded scale [4], from roughly 1 to 10 freckles per cm² averaged over the face. Place them at random from a density map laid over the face mesh, with no minimum gap: chance alone then gives the close bunching we found. Freckles also gathered in patches about 1 cm across on three of our four faces, so multiply the map by a random pattern on that scale that changes the density by a factor of about 1.5 to 2, new for each face [6, 7]. Freckles reach right up to the brow hair, so the map should not leave the brows out.</li>
           <li><strong>Size, darkness and colour.</strong> Draw sizes from a log-normal distribution with a median of about 1 mm and few over 3 mm, and darkness separately, as 10 to 25% less light than the skin. For colour, take away light in the proportion 0.55 : 0.85 : 1 for red, green and blue, as added melanin does [8, 9].</li>
-          <li><strong>Shape.</strong> Give each freckle an irregular, soft-edged outline, as described below, and let overlapping freckles merge.</li>
+          <li><strong>Shape.</strong> Give each freckle an irregular, soft-edged outline, as described below. Where freckles overlap, keep the darker, so that they merge rather than double in darkness.</li>
           <li><strong>Into the image.</strong> Draw the freckles at a higher resolution and reduce them, blur them to match the skin, and multiply them in linear light before the image is compressed. Leave out the eyes and lips, but not the brows, hairline or beard: draw freckles there and let the hair cover them. Where the skin is too smooth, add pores and fine lines as well [10].</li>
         </ol>
         <p>
@@ -154,7 +154,7 @@ a{color:inherit}
         </p>
         <p class="eq">r(θ) = R [1 + Σ<sub>k=1…12</sub> a<sub>k</sub> cos(kθ + φ<sub>k</sub>)],</p>
         <p>
-          where R is the freckle's radius and the phases φ<sub>k</sub> are random. The amplitudes a<sub>k</sub> are random too, but fall roughly as 1/k and add up to between 0.12 and 0.32 of the radius. Thus the first harmonic makes a freckle lopsided, the second oval, and the higher ones add small ripples (Figure 3), while the fall-off keeps it rounded rather than star-shaped. The edge is then frayed slightly with noise [11] and softened, and the outline is laid on the skin and mapped to the picture through the face mesh. Where freckles overlap the darker one is kept, so that neighbours merge rather than double in darkness. To the best of our knowledge the outlines of real freckles have not been measured, and these numbers were set by eye.
+          where R is the freckle's radius and the phases φ<sub>k</sub> are random. The amplitudes a<sub>k</sub> are random too, but fall roughly as 1/k and add up to between 0.12 and 0.32 of the radius. Thus the first harmonic makes a freckle lopsided, the second oval, and the higher ones add small ripples (Figure 3), while the fall-off keeps it rounded rather than star-shaped. The edge is then frayed slightly with noise [11] and softened, and the outline is mapped to the picture through the face mesh. To the best of our knowledge the outlines of real freckles have not been measured, and these numbers were set by eye.
         </p>
         <figure>
           <a class="fig-link" href="../site/assets/freckle-distributions/harmonics.png">
@@ -202,7 +202,7 @@ a{color:inherit}
           <li>Full: <a href="https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg">“Smile with Freckles”</a>, Gabriel Silvério, CC0.</li>
           <li>Figure 2: <a href="https://commons.wikimedia.org/wiki/File:Brooke_Camarda_in_Sitges.jpg">“Brooke Camarda in Sitges”</a>, ZMcCune (WMF), CC BY-SA 4.0.</li>
         </ul>
-        <p>All via Wikimedia Commons. The crops in Figures 2 and 4 are by the author and shared under the same licences. Three further photographs were measured but are not shown: <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a> by Harald Krichel, <a href="https://commons.wikimedia.org/wiki/File:Tess_(3764004206).jpg">“Tess (3764004206)”</a> by Darren Stone and <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a> by Jorge Jaramillo. Clementine and William are PixlStash demonstration characters.</p>
+        <p>All via Wikimedia Commons. The crops in Figures 2 and 4 are by the author and shared under the same licences. <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a> (Harald Krichel), <a href="https://commons.wikimedia.org/wiki/File:Tess_(3764004206).jpg">“Tess (3764004206)”</a> (Darren Stone) and <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a> (Jorge Jaramillo) were measured but are not shown. Clementine and William are PixlStash demonstration characters.</p>
 
 </main>
 </body>
