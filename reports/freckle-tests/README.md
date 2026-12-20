@@ -1,7 +1,11 @@
 # Freckle measurement tests
 
-Code and summary results behind Section 5 of the revised freckle report
-(`site/freckle-distributions.html`). It is an independent re-implementation of
+Code and summary results behind Section 5 of the full technical freckle report
+(`reports/freckle-distributions-full.html`, PDF beside it). The full report is
+kept here and is not published on the site. The published paper
+(`site/freckle-distributions.html`) is a short summary of it for people who
+build image generators. The figures made by these scripts for the full report
+are in `figs/`. It is an independent re-implementation of
 the report's method, written from the report's description alone. It is not the
 PixlStash freckle code.
 
