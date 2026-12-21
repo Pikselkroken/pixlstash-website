@@ -72,8 +72,64 @@
     "kind": "video"
   },
   {
-    "page": "api.html",
-    "asset": "ai-toolkit.mp4",
+    "page": "whatsnew.html",
+    "asset": "BarryTraining.jpg",
+    "label": "PixlStash 2.0 showing a garden gnome hammering a 2.0 sign under a PixlStash sign, with the gnome's person menu open on Train LoRA, and the Media, Workflows and Models switcher in the title bar",
+    "alt": "PixlStash 2.0 showing a garden gnome hammering a 2.0 sign under a PixlStash sign, with the gnome's person menu open on Train LoRA, and the Media, Workflows and Models switcher in the title bar",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "Cast.jpg",
+    "label": "People",
+    "alt": "All people in the Studio, each with their reference pictures",
+    "caption": "Generate a new person from a name and a description, or a new character sheet for someone you have.",
+    "kind": "image"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "CharacterSheetBarry.jpg",
+    "label": "The character sheet dialog for Barry, a ceramic garden gnome: a description, drawn from one of his reference pictures, with body framing, sheet count and size",
+    "alt": "The character sheet dialog for Barry, a ceramic garden gnome: a description, drawn from one of his reference pictures, with body framing, sheet count and size",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "CharacterSheetGenerationFinn.jpg",
+    "label": "Face likeness clusters",
+    "alt": "The character sheet dialog for Finn: a description, drawn from one of his pictures, with clothes, a background, body framing, sheet count, size and proportions",
+    "caption": "See a person's faces grouped by who they look like and pick the group that is them. That group steers likeness ranking and the training set.",
+    "kind": "image"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "CharacterSheetsBarry.jpg",
+    "label": "Four sheets of Barry the garden gnome with likeness scores, two of them kept",
+    "alt": "Four sheets of Barry the garden gnome with likeness scores, two of them kept",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "CharacterSheetsFinn.jpg",
+    "label": "Face likeness clusters",
+    "alt": "Four character sheets of Finn, each with four passport photos and two body photos, a likeness score under every sheet and on every photo, and the first sheet kept",
+    "caption": "See a person's faces grouped by who they look like and pick the group that is them. That group steers likeness ranking and the training set.",
+    "kind": "image"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "Cheese.mp4",
+    "label": null,
+    "alt": null,
+    "caption": null,
+    "kind": "video"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "CocktailDress.mp4",
     "label": null,
     "alt": null,
     "caption": null,
@@ -192,6 +248,30 @@
     "kind": "image"
   },
   {
+    "page": "features.html",
+    "asset": "ConvertOutpaint.mp4",
+    "label": "Convert a workflow",
+    "alt": null,
+    "caption": "Turn a workflow you have into one for outpainting or another operation. PixlStash changes a copy and adds it to the menu.",
+    "kind": "video"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "Diner.jpg",
+    "label": "The scene At the diner with Qwen-Image 2.1 3D Figures Scene chosen under Stills with, and Shoot 1",
+    "alt": "The scene At the diner with Qwen-Image 2.1 3D Figures Scene chosen under Stills with, and Shoot 1",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "DinerScene.mp4",
+    "label": null,
+    "alt": null,
+    "caption": null,
+    "kind": "video"
+  },
+  {
     "page": "install.html",
     "asset": "docker-mark-black.svg",
     "label": "",
@@ -208,12 +288,52 @@
     "kind": "video"
   },
   {
-    "page": "whatsnew.html",
-    "asset": "EditInComfyUI.jpg",
-    "label": "A workflow opened in ComfyUI from PixlStash, with PixlStash loader nodes in the graph and a notice that it was saved to PixlStash as version 6",
-    "alt": "A workflow opened in ComfyUI from PixlStash, with PixlStash loader nodes in the graph and a notice that it was saved to PixlStash as version 6",
-    "caption": null,
+    "page": "features.html",
+    "asset": "EditHelp.jpg",
+    "label": "Steps inside ComfyUI",
+    "alt": "ComfyUI with a copy of FLUX.1 Fill Inpaint open and the PixlStash guide beside the graph: Make an Inpaint workflow, 2 of 5 steps done, with the node to take out outlined in the graph",
+    "caption": "When a workflow cannot be converted for you, ComfyUI opens a copy with the steps beside the graph, ticked off as you go.",
     "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "EditInComfyUI.jpg",
+    "label": "Open in ComfyUI, save back",
+    "alt": "A workflow opened in ComfyUI from PixlStash, with PixlStash loader nodes in the graph and a notice that it was saved to PixlStash as version 6",
+    "caption": "Open a workflow in ComfyUI with its models loading off your shelf, and Ctrl+S saves it back to PixlStash as a new version. The version menu takes you back to any earlier one.",
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "FaceClusters.jpg",
+    "label": "Face likeness clusters",
+    "alt": "Finn's faces: clusters of look-alike faces, the reference cluster laid out by likeness to its centre, and an Accept down to slider",
+    "caption": "See a person's faces grouped by who they look like and pick the group that is them. That group steers likeness ranking and the training set.",
+    "kind": "image"
+  },
+  {
+    "page": "index.html",
+    "asset": "FaceClustersAndTrainingSets.mp4",
+    "label": null,
+    "alt": null,
+    "caption": null,
+    "kind": "video"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "FaceDetailing.mp4",
+    "label": null,
+    "alt": null,
+    "caption": null,
+    "kind": "video"
+  },
+  {
+    "page": "features.html",
+    "asset": "FaceDetailing3.mp4",
+    "label": "Detail faces",
+    "alt": null,
+    "caption": "Two people, one LoRA, two faces alike? Redraw each face with its own person's LoRA, all in one run, and change an expression on the way.",
+    "kind": "video"
   },
   {
     "page": "comfyui.html",
@@ -225,11 +345,107 @@
   },
   {
     "page": "whatsnew.html",
-    "asset": "FixingWorkflows.mp4",
+    "asset": "FarmFun.mp4",
     "label": null,
     "alt": null,
     "caption": null,
     "kind": "video"
+  },
+  {
+    "page": "features.html",
+    "asset": "FixingWorkflows.mp4",
+    "label": "Workflows that fix themselves",
+    "alt": null,
+    "caption": "Swap a missing checkpoint, VAE or text encoder for one on your shelf. A missing LoRA or custom seed node no longer stops a run.",
+    "kind": "video"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/clementine0.jpg",
+    "label": "Clementine with the Subtle preset",
+    "alt": "Clementine with the Subtle preset",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/clementine1.jpg",
+    "label": "Clementine with the Medium preset",
+    "alt": "Clementine with the Medium preset",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/clementine2.jpg",
+    "label": "Clementine with the Full preset",
+    "alt": "Clementine with the Full preset",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/density_full.png",
+    "label": "Left: the measured freckle density on the face map, brightest beside the nose and below the eyes. Right: one layer's freckles scattered by it, different on the two sides of the face.",
+    "alt": "Left: the measured freckle density on the face map, brightest beside the nose and below the eyes. Right: one layer's freckles scattered by it, different on the two sides of the face.",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/real0.jpg",
+    "label": "Real face with mild freckles",
+    "alt": "Real face with mild freckles",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/real1.jpg",
+    "label": "Real face with moderate freckles",
+    "alt": "Real face with moderate freckles",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/real2.jpg",
+    "label": "Real face with dense freckles",
+    "alt": "Real face with dense freckles",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/william0.jpg",
+    "label": "William with the Subtle preset",
+    "alt": "William with the Subtle preset",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/william1.jpg",
+    "label": "William with the Medium preset",
+    "alt": "William with the Medium preset",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "freckle-distributions.html",
+    "asset": "freckle-distributions/william2.jpg",
+    "label": "William with the Full preset",
+    "alt": "William with the Full preset",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "index.html",
+    "asset": "Guide.jpg",
+    "label": "The Guide in PixlStash 2.1: Start here, New in 2.x and every concept as an illustrated card, browsable by goal or workspace, with a search box",
+    "alt": "The Guide in PixlStash 2.1: Start here, New in 2.x and every concept as an illustrated card, browsable by goal or workspace, with a search box",
+    "caption": null,
+    "kind": "image"
   },
   {
     "page": "features.html",
@@ -256,27 +472,227 @@
     "kind": "video"
   },
   {
-    "page": "comfyui.html",
+    "page": "features.html",
     "asset": "LinkingComfyUIAndCharacter.mp4",
-    "label": null,
+    "label": "Create with LoRA",
     "alt": null,
-    "caption": null,
+    "caption": "One click in Settings installs the PixlStash nodes into your ComfyUI and links the two apps. Then right-click a person or set to make new pictures with their LoRA, filed back under them.",
     "kind": "video"
   },
   {
-    "page": "demo-holiday.html",
+    "page": "features.html",
+    "asset": "Locations.jpg",
+    "label": "Locations",
+    "alt": "Six Studio locations, from a bedroom to a clay farm, each seen from the front, the reverse, the left and the right",
+    "caption": "Describe a place and get it from four sides, or add more angles of a place you already have.",
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
     "asset": "logo.png",
-    "label": "PixlStash logo",
-    "alt": "PixlStash logo",
+    "label": "",
+    "alt": "",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/cards/keep-a-seed.jpg",
+    "label": "",
+    "alt": "",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/cards/model-shelf.jpg",
+    "label": "The PixlStash model shelf",
+    "alt": "The PixlStash model shelf",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/cards/sheet-from-reference-pixlstash.jpg",
+    "label": "",
+    "alt": "",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/cards/sheet-from-reference-stock.jpg",
+    "label": "",
+    "alt": "",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/cards/sheet-pixlstash.jpg",
+    "label": "",
+    "alt": "",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/cards/t2i-pixlstash.jpg",
+    "label": "",
+    "alt": "",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/cards/t2i-stock.jpg",
+    "label": "",
+    "alt": "",
     "caption": null,
     "kind": "image"
   },
   {
     "page": "index.html",
-    "asset": "ModelDownload.jpg",
-    "label": "The Tasks tab downloading a 19 GB checkpoint, with a progress bar and a cancel button",
-    "alt": "The Tasks tab downloading a 19 GB checkpoint, with a progress bar and a cancel button",
+    "asset": "minimax-h3-image/fig1_official_vs_fixed.jpg",
+    "label": "Improving MiniMax H3 Image",
+    "alt": "Improving MiniMax H3 Image",
     "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig10_blank_steps.jpg",
+    "label": "The blank picture over 1, 2 and 6 steps, beside LCM only and euler 1 with the blank picture then LCM 5",
+    "alt": "The blank picture over 1, 2 and 6 steps, beside LCM only and euler 1 with the blank picture then LCM 5",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig11_broken_samplers.jpg",
+    "label": "Faces from the same text-only prompt and seed under several samplers, two of them broken",
+    "alt": "Faces from the same text-only prompt and seed under several samplers, two of them broken",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig12_narrowing_pca.png",
+    "label": "InsightFace identity of each face, projected per prompt: the blank picture's faces form a tight cloud of their own",
+    "alt": "InsightFace identity of each face, projected per prompt: the blank picture's faces form a tight cloud of their own",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig13_narrowing_faces.jpg",
+    "label": "Twelve seeds per prompt under euler, LCM only and LCM with the blank picture",
+    "alt": "Twelve seeds per prompt under euler, LCM only and LCM with the blank picture",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig14_barry.jpg",
+    "label": "Barry the Gnome, 12 seeds under euler, LCM only, the blank picture for all six steps and for step 1 only",
+    "alt": "Barry the Gnome, 12 seeds under euler, LCM only, the blank picture for all six steps and for step 1 only",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig15_reference.jpg",
+    "label": "Four reference pictures, each beside the first photo of a sheet drawn from it with LCM and with euler",
+    "alt": "Four reference pictures, each beside the first photo of a sheet drawn from it with LCM and with euler",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig16_4k_step1.jpg",
+    "label": "Face crops at 1:1 from 3552 x 4736 pictures: euler, the blank picture for all six steps and for step 1 only",
+    "alt": "Face crops at 1:1 from 3552 x 4736 pictures: euler, the blank picture for all six steps and for step 1 only",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig17_one_or_more.jpg",
+    "label": "New sheets drawn from one, four and six photos of the first sheet, for both people",
+    "alt": "New sheets drawn from one, four and six photos of the first sheet, for both people",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig18_reference_clusters.png",
+    "label": "Cluster plots of face identity: new sheets from 1, 4 and 6 photos overlap, all a similar distance from the first sheet's faces",
+    "alt": "Cluster plots of face identity: new sheets from 1, 4 and 6 photos overlap, all a similar distance from the first sheet's faces",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig19_kijai_pca.png",
+    "label": "InsightFace identity per prompt at 2048 x 2048: the stock node's and Kijai's faces on all six steps form equally tight clouds, away from LCM only",
+    "alt": "InsightFace identity per prompt at 2048 x 2048: the stock node's and Kijai's faces on all six steps form equally tight clouds, away from LCM only",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig2_samplers.jpg",
+    "label": "One face per sampler from the same text-only prompt and seed",
+    "alt": "One face per sampler from the same text-only prompt and seed",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig3_euler_vs_split.jpg",
+    "label": "Euler 6 steps against euler 1 plus LCM 5",
+    "alt": "Euler 6 steps against euler 1 plus LCM 5",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig4_blank_picture.jpg",
+    "label": "LCM with and without the blank picture, three people",
+    "alt": "LCM with and without the blank picture, three people",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig6_photo_look.jpg",
+    "label": "Photo look variants C to C6, three people",
+    "alt": "Photo look variants C to C6, three people",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig7_camera_light.jpg",
+    "label": "Nine camera and light combinations on the same prompt",
+    "alt": "Nine camera and light combinations on the same prompt",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "minimax-h3-image.html",
+    "asset": "minimax-h3-image/fig9_panel_numbers.jpg",
+    "label": "Numbered sheet prompt against the same prompt without numbers, same seed",
+    "alt": "Numbered sheet prompt against the same prompt without numbers, same seed",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "ModelDownload.jpg",
+    "label": "Missing models, downloaded",
+    "alt": "The Tasks tab during a model download: the GPU memory bar, and a running row for a 19 GB Qwen Image checkpoint with a progress bar and a cancel button",
+    "caption": "Download a missing model or LoRA from inside PixlStash, into the Download folder you set in Settings › Model folders, straight onto your shelf.",
     "kind": "image"
   },
   {
@@ -312,27 +728,59 @@
     "kind": "image"
   },
   {
-    "page": "features.html",
-    "asset": "ReverseImageSearch.jpg",
-    "label": "Reverse image & face search",
-    "alt": "PixlStash context menu with reverse image search and find similar faces",
-    "caption": "Right-click any picture to run a reverse image search for visually similar pictures, or find other pictures containing the same face.",
+    "page": "whatsnew.html",
+    "asset": "PersonMenuFinn.jpg",
+    "label": "Finn's menu in the sidebar: Create with LoRA, Train LoRA, Faces and reference cluster, Generate character sheets and Create a training set",
+    "alt": "Finn's menu in the sidebar: Create with LoRA, Train LoRA, Faces and reference cluster, Generate character sheets and Create a training set",
+    "caption": null,
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
-    "asset": "RunningWorkflow.mp4",
-    "label": null,
-    "alt": null,
+    "page": "report.html",
+    "asset": "PixlStashNeedsYou.jpg",
+    "label": "PixlStash needs you!",
+    "alt": "PixlStash needs you!",
     "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "Props.jpg",
+    "label": "Props",
+    "alt": "Six Studio props, from a ball of yarn to a rubber duck in a beret, each from four angles",
+    "caption": "Lunchboxes, tractors, ducks. Four ComfyUI nodes load anything from the Studio into your workflow.",
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "Resorting.mp4",
+    "label": "Sorting keeps your place",
+    "alt": null,
+    "caption": "Change the sort order and the selected picture stays put while the others move around it.",
     "kind": "video"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
+    "asset": "ReverseImageSearch.jpg",
+    "label": "Context menus and reverse search",
+    "alt": "The grid's right-click menu with its Find &amp; compare submenu open, offering Reverse image search and Compare",
+    "caption": "Right-click a picture to tag, assign, share or delete it without leaving the view, or to find visually similar pictures and other pictures of the same face.",
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "RunningWorkflow.mp4",
+    "label": "Runs in the Tasks tab",
+    "alt": null,
+    "caption": "A run keeps its row in the Tasks tab until ComfyUI is done, and the results come back tagged, with their people, sets and projects already attached. A failed run says which node failed.",
+    "kind": "video"
+  },
+  {
+    "page": "features.html",
     "asset": "RunWorkflow.jpg",
-    "label": "The Run workflow window with the prompt, a choice of person, LoRAs, size, steps, CFG, count, seed and checkpoint",
+    "label": "One Run window",
     "alt": "The Run workflow window with the prompt, a choice of person, LoRAs, size, steps, CFG, count, seed and checkpoint",
-    "caption": null,
+    "caption": "Run a workflow, make more like a picture, or run a workflow on a selection from the same window, with every value filled in and editable.",
     "kind": "image"
   },
   {
@@ -344,11 +792,19 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
+    "asset": "Scene1.jpg",
+    "label": "Scenes (preview)",
+    "alt": "The scene At the diner in the Studio: three people and a rubber duck placed on a picture of a diner, with the takes in the sidebar and Shoot on the right",
+    "caption": "Put people and props in a location, say what is happening, and press Shoot. A preview in 2.1: it works, but is still being finished.",
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
     "asset": "ScreenshotAddLibrary.jpg",
-    "label": "The Add a library dialog with a folder picked, PixlStash reporting what that folder is and what adding it would mean",
+    "label": "Add a library from Settings",
     "alt": "The Add a library dialog with a folder picked, PixlStash reporting what that folder is and what adding it would mean",
-    "caption": null,
+    "caption": "One folder picker, and the folder answers. A library you already made is added as it is, a folder of pictures is counted and offered, and an empty folder starts a fresh library. A folder another library already covers is refused, by name.",
     "kind": "image"
   },
   {
@@ -386,9 +842,9 @@
   {
     "page": "features.html",
     "asset": "ScreenshotCharacters.jpg",
-    "label": "People management",
-    "alt": "PixlStash character management view",
-    "caption": "Manage and organize people in your dataset efficiently.",
+    "label": "People",
+    "alt": "The sidebar's People list, each person with a face thumbnail and a picture count",
+    "caption": "Name the people in your pictures and keep their pictures together.",
     "kind": "image"
   },
   {
@@ -416,11 +872,11 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotCli.jpg",
-    "label": "pixlstash-cli --help in a terminal, listing the libraries and plugins command groups and the exit codes",
+    "label": "A command line",
     "alt": "pixlstash-cli --help in a terminal, listing the libraries and plugins command groups and the exit codes",
-    "caption": null,
+    "caption": "pixlstash-cli manages libraries, writes and restores backups, and installs plugins. Every command documents itself, including the exit codes a script needs, so a nightly backup is one cron line.",
     "kind": "image"
   },
   {
@@ -432,27 +888,27 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotCliPlugins.jpg",
-    "label": "pixlstash-cli plugins available listing the published captioning plugins and image filters with their licences",
+    "label": "Plugins",
     "alt": "pixlstash-cli plugins available listing the published captioning plugins and image filters with their licences",
+    "caption": "Extend PixlStash with Python plugins for captioning and image filters. Find a published one by name and install it from the command line, then apply filters to a selection from the grid.",
+    "kind": "image"
+  },
+  {
+    "page": "index.html",
+    "asset": "ScreenshotComfyUi.jpg",
+    "label": "PixlStash ComfyUI integration",
+    "alt": "PixlStash ComfyUI integration",
     "caption": null,
     "kind": "image"
   },
   {
-    "page": "features.html",
-    "asset": "ScreenshotComfyUi.jpg",
-    "label": "ComfyUI Integration",
-    "alt": "PixlStash ComfyUI integration view",
-    "caption": "Run the workflows behind your pictures directly from PixlStash, with progress in the Tasks tab, and open any of them in ComfyUI.",
-    "kind": "image"
-  },
-  {
-    "page": "features.html",
+    "page": "whatsnew.html",
     "asset": "ScreenshotContext.jpg",
-    "label": "Context menus",
+    "label": "Context menu in the PixlStash image grid",
     "alt": "Context menu in the PixlStash image grid",
-    "caption": "Right-click anywhere in the grid or sidebar to rate, tag, assign, move, share, or delete without leaving your current view.",
+    "caption": null,
     "kind": "image"
   },
   {
@@ -483,72 +939,64 @@
     "page": "features.html",
     "asset": "ScreenshotDuplicates.jpg",
     "label": "Duplicate review",
-    "alt": "PixlStash Duplicates view with likely copies grouped for review",
-    "caption": "Compare likely copies, choose a cover, stack the group, keep it separate, and undo the decision when it was not right.",
+    "alt": "The Duplicates view with likely copies grouped for review",
+    "caption": "Work through likely duplicate groups in a dedicated queue: compare, choose a cover, stack the group or keep it separate, and undo the decision if it was not right. A similarity threshold sets how broadly PixlStash searches.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotEmptyLibrary.jpg",
-    "label": "The first screen of a new library, offering a folder you already have, dropping pictures in, or connecting ComfyUI",
+    "label": "A new library's first screen",
     "alt": "The first screen of a new library, offering a folder you already have, dropping pictures in, or connecting ComfyUI",
-    "caption": null,
+    "caption": "An empty library offers three ways in: a folder you already have, pictures dropped onto the window, or a ComfyUI to connect.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotExportFolder.jpg",
-    "label": "The export panel offering Export to Folder alongside the zip download",
-    "alt": "The export panel offering Export to Folder alongside the zip download",
-    "caption": null,
+    "label": "Export straight into a folder",
+    "alt": "The export panel for the selected pictures, with Export to Folder under the Export button",
+    "caption": "Export the pictures you selected into a folder on the machine running PixlStash. Captions, resolution, sidecars and face crops come out as the zip export produces them, without the round trip through downloads.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotGrid.jpg",
     "label": "Image grid",
-    "alt": "PixlStash grid view",
-    "caption": "Pretty image view with scoring, stacking and sorting.",
+    "alt": "The PixlStash grid of pictures with the library sidebar on the left: media, review queues and people",
+    "caption": "A fast picture grid with scoring, stacking and sorting.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotGridSelection.jpg",
     "label": "Batch operations",
-    "alt": "PixlStash grid selection with set and character actions",
-    "caption": "Select images, tag or assign to sets or characters and perform batch actions.",
+    "alt": "Five pictures selected in the grid, with the selection bar offering tag, add to set, export and more",
+    "caption": "Select pictures, then tag them, assign them to sets or people, or run any batch action on them at once.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotGridSimilarity.jpg",
-    "label": "Similarity sorting",
-    "alt": "PixlStash grid sorted by character similarity",
-    "caption": "Easily find pictures containing particular characters.",
+    "label": "Face recognition",
+    "alt": "The grid sorted by likeness to one person, every picture of her face first",
+    "caption": "Faces are detected, embedded and grouped into people you name. Sort the grid by likeness to a person to find the pictures they are in, or search the library by one face.",
     "kind": "image"
   },
   {
-    "page": "features.html",
+    "page": "whatsnew.html",
     "asset": "ScreenshotIconColor.jpg",
-    "label": "Custom icons for sets",
+    "label": "Coloured icon picker for picture sets in PixlStash",
     "alt": "Coloured icon picker for picture sets in PixlStash",
-    "caption": "Give each picture set its own coloured icon for instant recognition, no matter how similar the contents look.",
-    "kind": "image"
-  },
-  {
-    "page": "features.html",
-    "asset": "ScreenshotImageOverlay.jpg",
-    "label": "Picture inspection",
-    "alt": "PixlStash image overlay view",
-    "caption": "Review and edit automatic descriptions and tags.",
+    "caption": null,
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotImageOverlay2.jpg",
-    "label": "Face detection",
-    "alt": "PixlStash image overlay tag management",
-    "caption": "Detect and assign faces to people in your photos.",
+    "label": "Tagging and captions",
+    "alt": "The picture viewer with a labelled box on the face, and beside it the picture's tags, the tags it rejected with their confidence, and its generated description",
+    "caption": "PixlStash Tagger, WD14, Florence-2 or JoyCaption, chosen per request rather than per install. Review and edit the tags and description, or re-tag any selection from the context menu.",
     "kind": "image"
   },
   {
@@ -576,35 +1024,35 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotKeepCoverOnly2.jpg",
-    "label": "Keep cover only preview showing three pictures moving to the recoverable Scrapheap in one undoable step",
-    "alt": "Keep cover only preview showing three pictures moving to the recoverable Scrapheap in one undoable step",
-    "caption": null,
+    "label": "Stack cleanup",
+    "alt": "The Keep cover only preview showing three pictures moving to the recoverable Scrapheap in one undoable step",
+    "caption": "Filter a view to stacked or unstacked pictures. Keep cover only previews a cleanup, keeps the stack's cover, and sends the other copies to the recoverable Scrapheap.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotKeyboard.jpg",
     "label": "Lots of keyboard shortcuts",
-    "alt": "PixlStash keyboard shortcuts view",
+    "alt": "The keyboard shortcuts dialog listing the grid view shortcuts for search, rating, tagging, selection and navigation",
     "caption": "Lots of convenient keyboard shortcuts for navigation, selection, scoring, tagging, and more.",
     "kind": "image"
   },
   {
-    "page": "features.html",
+    "page": "whatsnew.html",
     "asset": "ScreenshotLibraries.jpg",
-    "label": "Libraries",
+    "label": "PixlStash Settings with two registered picture libraries and the active one marked",
     "alt": "PixlStash Settings with two registered picture libraries and the active one marked",
-    "caption": "Switch between registered libraries from Settings. Each one keeps its own pictures, tags, scores and snapshots.",
+    "caption": null,
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotLibrariesManage.jpg",
-    "label": "Settings with several libraries listed and one row's menu open, offering switch, rename and stop using",
+    "label": "Several picture libraries",
     "alt": "Settings with several libraries listed and one row's menu open, offering switch, rename and stop using",
-    "caption": null,
+    "caption": "Register more than one library and keep one open at a time. Pictures, tags, scores, snapshots, API tokens and share links stay with their library; your account, preferences and model shelf stay with the installation. Move pictures from one library to another.",
     "kind": "image"
   },
   {
@@ -616,11 +1064,11 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotLockSets.jpg",
-    "label": "Sidebar context menu locking a picture set in PixlStash",
-    "alt": "Sidebar context menu locking a picture set in PixlStash",
-    "caption": null,
+    "label": "Lock a set when it is done",
+    "alt": "A picture set's right-click menu in the sidebar with Lock set among its options",
+    "caption": "Lock a finished picture set to freeze its pictures' tags, descriptions and scores, for eval sets and training data that must not drift.",
     "kind": "image"
   },
   {
@@ -632,43 +1080,43 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotMapPreview.jpg",
-    "label": "The review screen listing the projects, sets and people the folders will become, above a summary of what pressing the button does",
+    "label": "Nothing written until you agree",
     "alt": "The review screen listing the projects, sets and people the folders will become, above a summary of what pressing the button does",
-    "caption": null,
+    "caption": "The review screen names every project, set and person your folders are about to become, and says plainly that no file is copied, moved or renamed. An interrupted import resumes.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotMapTree.jpg",
-    "label": "PixlStash reading a folder of pictures, with each folder level labelled as a project, a person or a set",
-    "alt": "PixlStash reading a folder of pictures, with each folder level labelled as a project, a person or a set",
-    "caption": null,
+    "label": "Read what your folders mean",
+    "alt": "The folder mapping screen with three folder levels, each labelled as a project, a person or a set, with per-row overrides",
+    "caption": "PixlStash proposes what each folder level is: project, set, person, tag or just a folder, from what the pictures in it show. You make the final decision.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotMixedStacks.jpg",
-    "label": "PixlStash Mixed stacks view showing stacks flagged for review",
-    "alt": "PixlStash Mixed stacks view showing stacks flagged for review",
-    "caption": null,
+    "label": "Stacks that no longer fit",
+    "alt": "The Mixed stacks view showing stacks flagged for review",
+    "caption": "Stacks whose pictures no longer look like one another are flagged in a review queue of their own.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotModelShelf.jpg",
-    "label": "Model shelf",
-    "alt": "The PixlStash model shelf listing checkpoints and LoRAs grouped by kind, with size and date columns",
-    "caption": "See the checkpoints and LoRAs in the folders you register, grouped by kind, base model, folder or feature.",
+    "label": "The Models workspace",
+    "alt": "The Models workspace: a Folders tree with each drive's free space, and the model list with Name, Type, Base, Size and Date added columns",
+    "caption": "Register the folders holding your checkpoints and LoRAs and see what is in them: kind, base model, size, and every folder a copy sits in. Drag models between folders, cut and paste them, or create and rename folders from the tree, and PixlStash keeps finding them.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotMultiProject.jpg",
     "label": "Multi-project organisation",
-    "alt": "One PixlStash character assigned to more than one project",
-    "caption": "Keep one person or picture set in several projects without duplicating it or moving it back and forth.",
+    "alt": "The sidebar showing one person listed under more than one project",
+    "caption": "Add one person or picture set to several projects. Its pictures appear in each, and removing one membership leaves the others alone.",
     "kind": "image"
   },
   {
@@ -683,16 +1131,16 @@
     "page": "features.html",
     "asset": "ScreenshotOverlapNew.jpg",
     "label": "Boolean set operations",
-    "alt": "PixlStash boolean set operations toolbar",
+    "alt": "Two picture sets selected in the sidebar, the grid showing their union, with the operation picker in the bottom bar",
     "caption": "Ctrl-click multiple characters or picture sets, then combine them with Union, Overlap, Difference, or Unique (XOR) operations.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotPermissionRepair.jpg",
-    "label": "The PixlStash start-up screen listing library folders whose permissions are open to other accounts, with Quit and Fix it",
-    "alt": "The PixlStash start-up screen listing library folders whose permissions are open to other accounts, with Quit and Fix it",
-    "caption": null,
+    "label": "Folder permission repair",
+    "alt": "The start-up screen listing library folders whose permissions are open to other accounts, with Quit and Fix it",
+    "caption": "The desktop app checks at start-up whether another account on the computer can write to your library folder, and offers to tighten the permissions. Your own access is left alone.",
     "kind": "image"
   },
   {
@@ -707,32 +1155,16 @@
     "page": "features.html",
     "asset": "ScreenshotPictureStatistics.jpg",
     "label": "Statistics sidebar",
-    "alt": "Picture statistics sidebar in PixlStash",
-    "caption": "Get a rapid overview of your picture sets, tag distribution, tag prediction confidence, and picture statistics at a glance.",
+    "alt": "The statistics sidebar's Pictures tab: picture, tag and tags-per-picture counts above bars for score, smart score and resolution",
+    "caption": "Tag distribution, co-occurrences, tag confidence and picture statistics for whatever the grid is showing.",
     "kind": "image"
   },
   {
     "page": "features.html",
-    "asset": "ScreenshotPlugins.jpg",
-    "label": "Add your own image filter plugins",
-    "alt": "PixlStash plugins",
-    "caption": "Extend PixlStash's functionality with custom Python plugins for image processing.",
-    "kind": "image"
-  },
-  {
-    "page": "whatsnew.html",
     "asset": "ScreenshotPrivacy.jpg",
-    "label": "PixlStash Privacy settings with independent controls for update checks and anonymous install telemetry",
-    "alt": "PixlStash Privacy settings with independent controls for update checks and anonymous install telemetry",
-    "caption": null,
-    "kind": "image"
-  },
-  {
-    "page": "features.html",
-    "asset": "ScreenshotProject.jpg",
-    "label": "Project Organisation",
-    "alt": "PixlStash project organisation view",
-    "caption": "Organise your projects efficiently with intuitive controls and additional metadata (here in dark theme)",
+    "label": "Privacy controls",
+    "alt": "The Privacy &amp; sharing settings with separate switches for update checks and an anonymous install ID, both off",
+    "caption": "Update checks and anonymous install telemetry have their own controls. Both are off until you enable them, and the Privacy pane states what is and is not sent.",
     "kind": "image"
   },
   {
@@ -746,17 +1178,17 @@
   {
     "page": "features.html",
     "asset": "ScreenshotReview1.jpg",
-    "label": "Tag review",
-    "alt": "PixlStash tag review card asking whether a picture should have a tag",
-    "caption": "A review queue finds the tags most likely to be wrong or missing and asks one question per picture. Answer with a click or a single key to clean up your tags.",
+    "label": "Label review queue",
+    "alt": "A tag review card asking whether a picture should have the tag malformed hand, with similar pictures beside it",
+    "caption": "A ranked queue of the tags the models most likely got wrong or missed, one question per picture, answered with a click or a key. A health board per tag shows where to look next.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotReview3.jpg",
-    "label": "Tag health table ranking tags by review priority with estimated wrong and missing counts",
-    "alt": "Tag health table ranking tags by review priority with estimated wrong and missing counts",
-    "caption": null,
+    "label": "Label review queue",
+    "alt": "The tag health table ranking tags by review priority with estimated wrong and missing counts",
+    "caption": "A ranked queue of the tags the models most likely got wrong or missed, one question per picture, answered with a click or a key. A health board per tag shows where to look next.",
     "kind": "image"
   },
   {
@@ -771,7 +1203,7 @@
     "page": "features.html",
     "asset": "ScreenshotSegmentation.jpg",
     "label": "Object detection",
-    "alt": "PixlStash object detection drawing labelled bounding boxes in a picture",
+    "alt": "Labelled boxes drawn around a camera, a toy car and starfish in a picture of a desk",
     "caption": "Detect the objects in a picture and draw labelled boxes over them. Export the boxes as COCO or Ideogram JSON for training and annotation pipelines.",
     "kind": "image"
   },
@@ -779,8 +1211,16 @@
     "page": "features.html",
     "asset": "ScreenshotSelectiveRestore.jpg",
     "label": "Selective restore",
-    "alt": "PixlStash selective restore of selected pictures from a snapshot",
-    "caption": "Don't want to roll back everything? Restore just the pictures you select. Anything not selected is left untouched.",
+    "alt": "The picture menu's Restore from snapshot submenu listing daily snapshots to restore the three selected pictures from",
+    "caption": "Restore just the pictures you select from a snapshot. Anything not selected is left untouched.",
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "ScreenshotSemanticSearch.jpg",
+    "label": "Semantic search",
+    "alt": "The toolbar search field holding the query old man surrounded by photographs, with the grid ranked by match: pictures of an old man among piles of photos come first",
+    "caption": "Describe what you are looking for and get pictures back, tagged or not. CLIP embeddings, computed locally. Text in documents, receipts and screenshots is read too, and every search matches it.",
     "kind": "image"
   },
   {
@@ -792,11 +1232,11 @@
     "kind": "image"
   },
   {
-    "page": "features.html",
+    "page": "whatsnew.html",
     "asset": "ScreenshotShare1.jpg",
-    "label": "Picture sharing",
+    "label": "Sharing dialog in PixlStash showing a generated share link",
     "alt": "Sharing dialog in PixlStash showing a generated share link",
-    "caption": "Share pictures, sets, characters, and projects with a read-only link with no account required for viewers. Tokens are scoped and revocable. Optionally add your own watermarks for branding.",
+    "caption": null,
     "kind": "image"
   },
   {
@@ -819,32 +1259,32 @@
     "page": "features.html",
     "asset": "ScreenshotsJustified.jpg",
     "label": "Justified or square layout",
-    "alt": "PixlStash justified grid with thumbnails at their own aspect ratios filling each row to the full grid width",
-    "caption": "Thumbnails can keep their own aspect ratio and fill each row to the full grid width, or stay as squares. One size control in the toolbar, from Tiny to Huge, sets the thumbnail size in both layouts.",
+    "alt": "The justified grid with thumbnails at their own aspect ratios filling each row to the full grid width",
+    "caption": "Thumbnails can keep their own aspect ratio and fill each row, or stay as squares. One size control in the toolbar, from Tiny to Huge, sets the thumbnail size in both layouts.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotsJustifiedSettings.jpg",
     "label": "Justified or square layout",
-    "alt": "PixlStash Appearance settings with a Square and Justified thumbnail layout picker",
-    "caption": "Thumbnails can keep their own aspect ratio and fill each row to the full grid width, or stay as squares. One size control in the toolbar, from Tiny to Huge, sets the thumbnail size in both layouts.",
+    "alt": "The Appearance settings with a Square and Justified thumbnail layout picker",
+    "caption": "Thumbnails can keep their own aspect ratio and fill each row, or stay as squares. One size control in the toolbar, from Tiny to Huge, sets the thumbnail size in both layouts.",
     "kind": "image"
   },
   {
     "page": "features.html",
     "asset": "ScreenshotSnapshots.jpg",
     "label": "Snapshots & restore",
-    "alt": "PixlStash snapshots panel with daily, weekly, and monthly restore points",
-    "caption": "Automatic, compressed snapshots of your metadata, on a daily, weekly, and monthly schedule. Roll back to any restore point in a few clicks; a safety snapshot is taken first.",
+    "alt": "The Recovery settings: Scrapheap auto-empty above a list of daily snapshots, each with restore and delete buttons",
+    "caption": "Automatic, compressed snapshots of your metadata, on a daily, weekly and monthly schedule. Roll back to any restore point; a safety snapshot is taken first. Deleted pictures wait in the Scrapheap, which can empty itself after 30 to 120 days; that is off by default.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "ScreenshotStackFilter.jpg",
-    "label": "PixlStash grid filtered to show stacked pictures",
-    "alt": "PixlStash grid filtered to show stacked pictures",
-    "caption": null,
+    "label": "Stack cleanup",
+    "alt": "The grid filtered to show only stacked pictures",
+    "caption": "Filter a view to stacked or unstacked pictures. Keep cover only previews a cleanup, keeps the stack's cover, and sends the other copies to the recoverable Scrapheap.",
     "kind": "image"
   },
   {
@@ -859,7 +1299,7 @@
     "page": "features.html",
     "asset": "ScreenshotTagging.jpg",
     "label": "Tag autocompletion",
-    "alt": "Tag autocompletion",
+    "alt": "Typing a tag in the picture viewer with matching tags suggested below the field",
     "caption": "Tag with a keyboard shortcut and let PixlStash suggest tags as you type.",
     "kind": "image"
   },
@@ -867,8 +1307,8 @@
     "page": "features.html",
     "asset": "ScreenshotTagStatistics.jpg",
     "label": "Statistics sidebar",
-    "alt": "Tag distribution and statistics sidebar in PixlStash",
-    "caption": "Get a rapid overview of your picture sets, tag distribution, tag prediction confidence, and picture statistics at a glance.",
+    "alt": "The statistics sidebar's Tags tab: how many pictures are tagged, the most used tags as bars, and tag confidence",
+    "caption": "Tag distribution, co-occurrences, tag confidence and picture statistics for whatever the grid is showing.",
     "kind": "image"
   },
   {
@@ -890,9 +1330,9 @@
   {
     "page": "features.html",
     "asset": "ScreenshotUndoHistory.jpg",
-    "label": "Full undo and redo",
-    "alt": "PixlStash history showing several recent library changes and multi-step undo",
-    "caption": "Inspect named changes, undo one or several steps, and redo them across metadata edits, assignments, moves, and stack decisions.",
+    "label": "Undo, redo, and history",
+    "alt": "The history menu listing several recent library changes with Undo and Redo controls",
+    "caption": "Reverse soft-deletion, tagging, description edits, assignments, moves and duplicate decisions with the usual shortcuts or the toolbar. Open the history to step back several changes at once.",
     "kind": "image"
   },
   {
@@ -944,19 +1384,51 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "comfyui.html",
+    "asset": "StudioNodes.jpg",
+    "label": "PixlStash Location, Prop and Wardrobe Loader nodes in ComfyUI loading a bedroom from the front, a rubber duck from three-quarters and a yellow raincoat from the side",
+    "alt": "PixlStash Location, Prop and Wardrobe Loader nodes in ComfyUI loading a bedroom from the front, a rubber duck from three-quarters and a yellow raincoat from the side",
+    "caption": null,
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
     "asset": "SuggestMorePictures.mp4",
+    "label": "Suggest more pictures",
+    "alt": null,
+    "caption": "Start from a person or a picture set and rank the library by likeness. Adjust the match, review the result, and assign what was found in one action.",
+    "kind": "video"
+  },
+  {
+    "page": "features.html",
+    "asset": "TemplateDownloads.jpg",
+    "label": "Every ComfyUI template",
+    "alt": "The Workflows screen's Templates tab: a grid of ComfyUI template cards marked Ready to run or with how many files are missing, and the inspector for FLUX.2 Klein 9B Image Edit listing its three models, two of them on the shelf and one with a download button",
+    "caption": "A Templates tab lists the templates your ComfyUI serves, with the files each needs and the ones you have. One you add loads from your library and shelf.",
+    "kind": "image"
+  },
+  {
+    "page": "whatsnew.html",
+    "asset": "TheWinchester.mp4",
     "label": null,
     "alt": null,
     "caption": null,
     "kind": "video"
   },
   {
-    "page": "index.html",
-    "asset": "TemplateDownloads.jpg",
-    "label": "The Templates tab: ComfyUI template cards marked Ready to run or with how many files are missing",
-    "alt": "The Templates tab: ComfyUI template cards marked Ready to run or with how many files are missing",
+    "page": "whatsnew.html",
+    "asset": "TrainingFinn.mp4",
+    "label": null,
+    "alt": null,
     "caption": null,
+    "kind": "video"
+  },
+  {
+    "page": "features.html",
+    "asset": "TrainingReport.jpg",
+    "label": "LoRA training",
+    "alt": "A finished training run: the loss curve, previews under each checkpoint, and the last checkpoint marked Cover",
+    "caption": "Select a person or a set and press Train LoRA. AI-toolkit trains it on your own GPU, each checkpoint gets previews, and the finished LoRA is on your shelf and attached to them. A run trained elsewhere opens its own page too.",
     "kind": "image"
   },
   {
@@ -968,11 +1440,19 @@
     "kind": "video"
   },
   {
-    "page": "index.html",
+    "page": "features.html",
     "asset": "WaitingForGPU.png",
-    "label": "The Tasks tab with a ComfyUI run waiting for the GPU, showing what it needs and what is free",
-    "alt": "The Tasks tab with a ComfyUI run waiting for the GPU, showing what it needs and what is free",
-    "caption": null,
+    "label": "Runs wait for the GPU",
+    "alt": "The Tasks tab with a ComfyUI inpaint run under Waiting for the GPU, needing 16.1 GB while 4.4 GB of 31.8 GB is free, and PixlStash's own CPU, RAM and VRAM use below",
+    "caption": "A run that does not fit in GPU memory waits for room instead of running out of it, and PixlStash steps aside for ComfyUI.",
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "Wardrobe.jpg",
+    "label": "Wardrobe",
+    "alt": "The Studio wardrobe: five outfits, each drawn front, three-quarter, side and back",
+    "caption": "Describe an outfit and get it from the front, three-quarter, side and back.",
     "kind": "image"
   },
   {
@@ -985,18 +1465,26 @@
   },
   {
     "page": "whatsnew.html",
-    "asset": "WorkflowParameters.mp4",
+    "asset": "WorkflowInpainting2.0.mp4",
     "label": null,
     "alt": null,
     "caption": null,
     "kind": "video"
   },
   {
-    "page": "whatsnew.html",
-    "asset": "WorkflowPictures.mp4",
-    "label": null,
+    "page": "features.html",
+    "asset": "WorkflowParameters.mp4",
+    "label": "Pin or expose parameters",
     "alt": null,
-    "caption": null,
+    "caption": "Lock a parameter and the Run window stops asking for it, or expose any setting of any node under a name you choose.",
+    "kind": "video"
+  },
+  {
+    "page": "features.html",
+    "asset": "WorkflowPictures.mp4",
+    "label": "A recipe on every picture",
+    "alt": null,
+    "caption": "The workflow, prompt, models, LoRA strengths, settings and seed behind a picture made in ComfyUI, A1111 or Forge. Videos too. Save the look as a recipe and run it again, or open a workflow's pictures in one click.",
     "kind": "video"
   },
   {
@@ -1008,19 +1496,35 @@
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "WorkflowSets.jpg",
-    "label": "Workflow sets on the model shelf: a card per checkpoint, one opened to show its text encoders, VAE, LoRAs and upscalers",
+    "label": "Workflow sets",
     "alt": "Workflow sets on the model shelf: a card per checkpoint, one opened to show its text encoders, VAE, LoRAs and upscalers",
-    "caption": null,
+    "caption": "A card per checkpoint lists every VAE, text encoder and LoRA that has run beside it, and picks up new ones by itself. Use a set to swap a workflow's models in one go.",
     "kind": "image"
   },
   {
-    "page": "whatsnew.html",
+    "page": "features.html",
     "asset": "WorkflowsMultipleLoRAs.mp4",
-    "label": null,
+    "label": "Two people in one picture",
     "alt": null,
-    "caption": null,
+    "caption": "Pick two people in the Run window, describe them both, and get one picture with both in it.",
+    "kind": "video"
+  },
+  {
+    "page": "features.html",
+    "asset": "WorkflowsScreen.jpg",
+    "label": "A Workflows screen",
+    "alt": "The Workflows screen: the Run on menu choosing a ComfyUI, the sidebar by type and base model, a grid of workflow cards covered with the pictures each made, and the inspector for the selected workflow",
+    "caption": "Every workflow your pictures were made with, plus the files you add, as a card covered with the pictures it made. The one-offs are folded away until you ask for them. Drop a workflow .json on the screen to add it.",
+    "kind": "image"
+  },
+  {
+    "page": "features.html",
+    "asset": "ZoomToFace.mp4",
+    "label": "Pin a face",
+    "alt": null,
+    "caption": "Zoom in on someone and pin them, and every picture you open shows the same person up close.",
     "kind": "video"
   }
 ]
