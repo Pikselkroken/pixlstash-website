@@ -833,6 +833,18 @@
         <p>
           Two further points follow. Freckles should be no sharper than the rest of the image, since a crisp freckle on soft skin looks painted on. And since JPEG stores colour at half the resolution of brightness, a spot of one or two pixels keeps its darkness but loses its colour, so that colour matters only for freckles of several pixels.
         </p>
+        <p>
+          <strong>Measured sizes level off.</strong> To see how far blur inflates sizes, we measured five freckled faces again after reducing each to a series of resolutions, and did the same with our own presets drawn at twice the base face's resolution (Figure 3). Spots measure smaller as the resolution rises, and the shrinking slows by about 6 to 7 pixels per mm. One simple curve fits every face: the blur adds to the spot's own size, as the sides of a right triangle add, and shrinks in proportion to the resolution. A single blur constant serves for all the faces. Fitted on resolutions up to 4 pixels per mm only, the curve predicts the drawn freckles at 8 pixels per mm to within 0.06 mm. On the one real face we have at 7 pixels per mm it predicts the largest tenth to within 0.07 mm, but the median 0.17 mm too large. The medians of the four faces measured only up to about 4 pixels per mm may therefore be somewhat too large.
+        </p>
+        <figure>
+          <a class="fig-link" href="assets/freckle-distributions/size_convergence.png">
+            <img src="assets/freckle-distributions/size_convergence.png" width="1920" height="800" loading="lazy" alt="Two line charts of measured freckle size against resolution, from 2 to 9 pixels per mm. In both, every curve falls and flattens. The real faces lie above the drawn presets, by little in the median and by a wide margin in the largest tenth." />
+          </a>
+          <figcaption><strong>Figure 3.</strong> <em>Measured size of the spots found, against the resolution the face was reduced to. Left, the median spot; right, the size that the largest tenth exceed. Points are measurements, solid curves the fit over the measured range, dotted curves its continuation. Drawn presets: the Medium and Full presets on the base face, the average of four drawings. Faces are named after the photographs in the credits.</em></figcaption>
+        </figure>
+        <p>
+          Where the curves level off, the median spot on the real faces is 0.7 to 1.1 mm and on the drawn presets about 0.55 mm. The largest tenth of the real spots are over 1.6 to 2.5 mm across, against over 1.3 mm for the drawn ones. These sizes are what the measurement sees above its darkness threshold, so they are smaller than a freckle's soft full extent, and only the comparison between real and drawn is meaningful. Real freckles, or the patches they merge into, are thus larger than our presets draw them, above all at the large end.
+        </p>
 
         <h2 id="generating">4 Drawing Freckles</h2>
         <p>On the basis of the above, we suggest five steps for adding freckles to a generated portrait.</p>
@@ -848,16 +860,16 @@
         </p>
         <p class="eq">r(θ) = R [1 + Σ<sub>k=1…12</sub> a<sub>k</sub> cos(kθ + φ<sub>k</sub>)],</p>
         <p>
-          where R is the freckle's radius and the phases φ<sub>k</sub> are random. The amplitudes a<sub>k</sub> are random too, but fall roughly as 1/k and add up to between 0.12 and 0.32 of the radius. Thus the first harmonic makes a freckle lopsided, the second oval, and the higher ones add small ripples (Figure 3), while the fall-off keeps it rounded rather than star-shaped. The edge is then frayed slightly with noise [11] and softened, and the outline is mapped to the picture through the face mesh. To the best of our knowledge the outlines of real freckles have not been measured, and these numbers were set by eye.
+          where R is the freckle's radius and the phases φ<sub>k</sub> are random. The amplitudes a<sub>k</sub> are random too, but fall roughly as 1/k and add up to between 0.12 and 0.32 of the radius. Thus the first harmonic makes a freckle lopsided, the second oval, and the higher ones add small ripples (Figure 4), while the fall-off keeps it rounded rather than star-shaped. The edge is then frayed slightly with noise [11] and softened, and the outline is mapped to the picture through the face mesh. To the best of our knowledge the outlines of real freckles have not been measured, and these numbers were set by eye.
         </p>
         <figure>
           <a class="fig-link" href="assets/freckle-distributions/harmonics.png">
             <img src="assets/freckle-distributions/harmonics.png" width="1800" height="400" loading="lazy" alt="Five outlines. A circle; the circle shifted to one side by the first harmonic; an oval from the first two; and a slightly wavy and a more wavy outline from all twelve harmonics." />
           </a>
-          <figcaption><strong>Figure 3.</strong> <em>A freckle outline built from harmonics with the formula above, the dashed circle being the radius R. From left: a circle; the first harmonic alone; the first two; and all twelve, with amplitudes adding up to 0.12 and to 0.32 of the radius.</em></figcaption>
+          <figcaption><strong>Figure 4.</strong> <em>A freckle outline built from harmonics with the formula above, the dashed circle being the radius R. From left: a circle; the first harmonic alone; the first two; and all twelve, with amplitudes adding up to 0.12 and to 0.32 of the radius.</em></figcaption>
         </figure>
         <p>
-          Figure 4 shows PixlStash's three freckle presets beside real faces with mild, moderate and dense freckling. The presets were fitted to one photograph of intense freckles and then adjusted by eye. They were not fitted to these three faces, and should be regarded as artistic starting points rather than measurements.
+          Figure 5 shows PixlStash's three freckle presets beside real faces with mild, moderate and dense freckling. The presets were fitted to one photograph of intense freckles and then adjusted by eye. They were not fitted to these three faces, and should be regarded as artistic starting points rather than measurements.
         </p>
         <figure>
           <div class="preset-grid" role="group" aria-label="Real faces beside Clementine and William at each preset">
@@ -866,7 +878,7 @@
             <span class="row-head">Medium</span><img src="assets/freckle-distributions/preset-medium-real.jpg" width="720" height="480" loading="lazy" alt="Real face with moderate freckles" /><img src="assets/freckle-distributions/preset-medium-clementine.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Medium preset" /><img src="assets/freckle-distributions/preset-medium-william.jpg" width="720" height="480" loading="lazy" alt="William with the Medium preset" />
             <span class="row-head">Full</span><img src="assets/freckle-distributions/preset-full-real.jpg" width="720" height="480" loading="lazy" alt="Real face with dense freckles" /><img src="assets/freckle-distributions/preset-full-clementine.jpg" width="720" height="480" loading="lazy" alt="Clementine with the Full preset" /><img src="assets/freckle-distributions/preset-full-william.jpg" width="720" height="480" loading="lazy" alt="William with the Full preset" />
           </div>
-          <figcaption><strong>Figure 4.</strong> <em>In each row a real face, then the demonstration characters Clementine and William with the preset nearest to it.</em></figcaption>
+          <figcaption><strong>Figure 5.</strong> <em>In each row a real face, then the demonstration characters Clementine and William with the preset nearest to it.</em></figcaption>
         </figure>
 
         <h2 id="limits">5 Limitations and Further Work</h2>
@@ -896,7 +908,7 @@
           <li>Full: <a href="https://commons.wikimedia.org/wiki/File:Smile_with_Freckles_(Unsplash).jpg">“Smile with Freckles”</a>, Gabriel Silvério, CC0.</li>
           <li>Figure 2: <a href="https://commons.wikimedia.org/wiki/File:Brooke_Camarda_in_Sitges.jpg">“Brooke Camarda in Sitges”</a>, ZMcCune (WMF), CC BY-SA 4.0.</li>
         </ul>
-        <p>All via Wikimedia Commons. The crops in Figures 2 and 4 are by the author and shared under the same licences. <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a> (Harald Krichel), <a href="https://commons.wikimedia.org/wiki/File:Tess_(3764004206).jpg">“Tess (3764004206)”</a> (Darren Stone) and <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a> (Jorge Jaramillo) were measured but are not shown. Clementine and William are PixlStash demonstration characters.</p>
+        <p>All via Wikimedia Commons. The crops in Figures 2 and 5 are by the author and shared under the same licences. <a href="https://commons.wikimedia.org/wiki/File:Elle_Fanning-9811.jpg">“Elle Fanning-9811”</a> (Harald Krichel), <a href="https://commons.wikimedia.org/wiki/File:Tess_(3764004206).jpg">“Tess (3764004206)”</a> (Darren Stone) and <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a> (Jorge Jaramillo) were measured and appear only as data, in Figure 3. Clementine and William are PixlStash demonstration characters.</p>
 
         <div class="page-footer">
           <p>
