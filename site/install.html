@@ -1716,6 +1716,13 @@ EOF"
         mac: "mac-arm64.dmg",
         linux: "linux-x86_64.AppImage",
       };
+      // Metrics contract: the collector counts requests for this exact path as
+      // install-page loads (Pikselkroken/pixlstash-metrics#26). Don't rename,
+      // move, add a query string to, or bundle this fetch without updating the
+      // collector in the same change. Never switch it to latest-version.json:
+      // that path is counted as real app users. Another page that needs the
+      // version should get its own manifest path. tests/test_site_contracts.py
+      // checks this.
       fetch("latest-version/electron.json")
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
         .then(({ version }) => {
