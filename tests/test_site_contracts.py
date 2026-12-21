@@ -80,3 +80,23 @@ def test_telemetry_worker_config_and_d1_contract_are_validated():
     assert config.get("triggers", {}).get("crons") == ["*/5 * * * *"]
     assert config.get("limits", {}).get("cpu_ms") == 30000
     assert config.get("observability", {}).get("enabled") is True
+
+
+def test_install_page_fetches_its_metrics_manifest_path():
+    """The metrics collector counts this exact path as install-page loads.
+
+    latest-version.json would be counted as app users instead, and a query
+    string or another page reusing electron.json would blur the signal.
+    """
+    site = ROOT / "site"
+    install = (site / "install.html").read_text(encoding="utf-8")
+    fetched = re.findall(r"""fetch\(\s*["'`]([^"'`]*latest-version[^"'`]*)""", install)
+    assert fetched == ["latest-version/electron.json"]
+
+    others = [
+        p.relative_to(ROOT).as_posix()
+        for p in site.rglob("*.html")
+        if p.name != "install.html"
+        and "latest-version/electron.json" in p.read_text(encoding="utf-8")
+    ]
+    assert not others, f"give these pages their own manifest path: {others}"
