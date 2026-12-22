@@ -214,6 +214,10 @@ a{color:inherit}
           Figure 7 shows the whole faces of Clementine and William with each preset, so the spread of the freckles over the whole face can be seen. It follows the density in Figure 1.
         </p>
 
+        <p>
+          The check of Table 2 also showed two faults in PixlStash, which we then fixed (Figure 8). On faces blurred by motion, the freckles were sharper than the skin. A motion blur softens only the edges across the motion, and PixlStash read the blur over all edges together, so the sharp edges along the motion set the reading. It now reads the blur in four edge directions, and each freckle's colour is blurred with its darkness. On the blurred face in Figure 8 the reading rose from 1.4 to 3.4 pixels, while the readings on sharp faces changed by less than 0.1 pixels. The black and white face got coloured freckles. When a face has no colour, PixlStash now changes only its lightness.
+        </p>
+
         <h2 id="limits">5 Limitations and Further Work</h2>
         <p>
           The statistics in Section 2 come from 18,371 freckles on 34 photographs of 24 people, and the study of resolution from five high-resolution photographs reduced from 8 to 3 pixels per mm. The five agree where they overlap. Some questions are still open. The model of how freckles are found does not fit Elle and Bonanni, so we give no true count for them, and it should be refitted on drawings with the rim. The top row of Table 2 is untested on generated faces. Tess was measured on a reduced copy, and one person sorted the smallest spots into freckles and skin texture. Finally, no study we know of has tested whether people can tell real freckled faces from generated ones at the same resolution.
@@ -226,6 +230,15 @@ a{color:inherit}
             <span class="row-head">William</span><img src="../site/assets/freckle-distributions/full-william-none.jpg" width="600" height="800" loading="lazy" alt="William without freckles" /><img src="../site/assets/freckle-distributions/full-william-subtle.jpg" width="600" height="800" loading="lazy" alt="William with the Subtle preset" /><img src="../site/assets/freckle-distributions/full-william-medium.jpg" width="600" height="800" loading="lazy" alt="William with the Medium preset" /><img src="../site/assets/freckle-distributions/full-william-rich.jpg" width="600" height="800" loading="lazy" alt="William with the Rich preset" />
           </div>
           <figcaption><strong>Figure 7.</strong> <em>The demonstration characters Clementine and William, first without freckles and then with each preset, drawn at their own resolutions of 5.0 and 3.3 pixels per mm.</em></figcaption>
+        </figure>
+
+        <figure>
+          <div class="preset-grid" role="group" aria-label="Two generated faces before and after the fixes">
+            <span></span><span class="col-head">Original</span><span class="col-head">Before the fix</span><span class="col-head">After the fix</span>
+            <span class="row-head">Blurred</span><img src="../site/assets/freckle-distributions/fix-blur-original.jpg" width="720" height="540" loading="lazy" alt="A face blurred by motion, without freckles" /><img src="../site/assets/freckle-distributions/fix-blur-before.jpg" width="720" height="540" loading="lazy" alt="A face blurred by motion, freckles before the fix" /><img src="../site/assets/freckle-distributions/fix-blur-after.jpg" width="720" height="540" loading="lazy" alt="A face blurred by motion, freckles after the fix" />
+            <span class="row-head">Black and white</span><img src="../site/assets/freckle-distributions/fix-grey-original.jpg" width="720" height="540" loading="lazy" alt="A black and white face, without freckles" /><img src="../site/assets/freckle-distributions/fix-grey-before.jpg" width="720" height="540" loading="lazy" alt="A black and white face, freckles before the fix" /><img src="../site/assets/freckle-distributions/fix-grey-after.jpg" width="720" height="540" loading="lazy" alt="A black and white face, freckles after the fix" />
+          </div>
+          <figcaption><strong>Figure 8.</strong> <em>Two generated faces with the Rich preset, before and after the fixes. Top: a face blurred by motion, at 4.3 pixels per mm. Bottom: a black and white face, at 2.2 pixels per mm.</em></figcaption>
         </figure>
 
         <h2 id="references">References</h2>
@@ -251,7 +264,7 @@ a{color:inherit}
           <li>Custom A and Figure 2: <a href="https://commons.wikimedia.org/wiki/File:Brooke_Camarda_in_Sitges.jpg">“Brooke Camarda in Sitges”</a>, ZMcCune (WMF), CC BY-SA 4.0.</li>
           <li>Custom B: <a href="https://commons.wikimedia.org/wiki/File:Bonanni_portrait.jpg">“Bonanni portrait”</a>, Jorge Jaramillo, CC BY-SA 4.0.</li>
         </ul>
-        <p>All via Wikimedia Commons. The crops in Figures 2 and 6 are by the author and shared under the same licences. Clementine and William are PixlStash demonstration characters.</p>
+        <p>All via Wikimedia Commons. The crops in Figures 2 and 6 are by the author and shared under the same licences. Clementine and William are PixlStash demonstration characters, and the faces in Figure 8 are generated.</p>
 
 </main>
 </body>
