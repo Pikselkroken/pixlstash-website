@@ -40,7 +40,7 @@ ol.refs li{margin-bottom:4px}
 a{color:inherit}
 @media print{.page{max-width:none;padding:0}body{font-size:9.6pt;line-height:1.42}.report-lede{font-size:10.4pt}h1{font-size:19pt}h2{font-size:11pt;margin:14px 0 5px;break-after:avoid}h3{font-size:9.8pt;margin:10px 0 4px;break-after:avoid}p,li{margin-bottom:6px}table{font-size:7.8pt}td,th{padding:2px 6px 2px 0}figure{margin:8px 0 10px}figcaption,.table-note{font-size:7.8pt}.preset-grid{grid-template-columns:4.2em repeat(3,minmax(0,1fr));gap:4px}.preset-grid .row-head,.preset-grid .col-head{font-size:8pt}ol.refs{font-size:8pt}tr{break-inside:avoid}.table-wrap{break-inside:avoid}figure img{max-height:120mm;width:auto;max-width:100%;margin:0 auto}}
 @page{size:A4;margin:15mm 16mm}
-@media print{figure img{max-height:58mm}h2#credits~ul li,h2#credits~p{font-size:8pt;margin-bottom:2px}h2#references~ol li{font-size:8pt;margin-bottom:0;line-height:1.3}}
+@media print{figure img{max-height:58mm}.full-grid{max-width:60%;margin:0 auto}h2#credits~ul li,h2#credits~p{font-size:8pt;margin-bottom:2px}h2#references~ol li{font-size:8pt;margin-bottom:0;line-height:1.3}}
 .eq{text-align:center;font-style:italic;margin:6px 0}
 @media print{img[src$="harmonics.png"]{max-height:25mm}}
 </style>
@@ -208,6 +208,19 @@ a{color:inherit}
             <span class="row-head">Custom B</span><img src="../site/assets/freckle-distributions/preset-bonanni-real.jpg" width="1092" height="392" loading="lazy" alt="Real face with dense small freckles" /><img src="../site/assets/freckle-distributions/preset-bonanni-clementine.jpg" width="1092" height="392" loading="lazy" alt="Clementine with dials fitted to the dense small freckles" /><img src="../site/assets/freckle-distributions/preset-bonanni-william.jpg" width="1092" height="392" loading="lazy" alt="William with dials fitted to the dense small freckles" />
           </div>
           <figcaption><strong>Figure 6.</strong> <em>In each row a real face, then the demonstration characters Clementine and William with the preset nearest to it. In the last two rows the dials were fitted to the face beside them: Custom A to Brooke, Custom B to Bonanni.</em></figcaption>
+        </figure>
+
+        <p>
+          Figure 7 shows the whole faces of Clementine and William with each preset, so the spread of the freckles over the whole face can be seen. It follows the density in Figure 1.
+        </p>
+
+        <figure>
+          <div class="preset-grid full-grid" style="grid-template-columns:4.2em repeat(4,minmax(0,1fr))" role="group" aria-label="Clementine and William without freckles and with each preset">
+            <span></span><span class="col-head">No freckles</span><span class="col-head">Subtle</span><span class="col-head">Medium</span><span class="col-head">Rich</span>
+            <span class="row-head">Clementine</span><img src="../site/assets/freckle-distributions/full-clementine-none.jpg" width="600" height="800" loading="lazy" alt="Clementine without freckles" /><img src="../site/assets/freckle-distributions/full-clementine-subtle.jpg" width="600" height="800" loading="lazy" alt="Clementine with the Subtle preset" /><img src="../site/assets/freckle-distributions/full-clementine-medium.jpg" width="600" height="800" loading="lazy" alt="Clementine with the Medium preset" /><img src="../site/assets/freckle-distributions/full-clementine-rich.jpg" width="600" height="800" loading="lazy" alt="Clementine with the Rich preset" />
+            <span class="row-head">William</span><img src="../site/assets/freckle-distributions/full-william-none.jpg" width="600" height="800" loading="lazy" alt="William without freckles" /><img src="../site/assets/freckle-distributions/full-william-subtle.jpg" width="600" height="800" loading="lazy" alt="William with the Subtle preset" /><img src="../site/assets/freckle-distributions/full-william-medium.jpg" width="600" height="800" loading="lazy" alt="William with the Medium preset" /><img src="../site/assets/freckle-distributions/full-william-rich.jpg" width="600" height="800" loading="lazy" alt="William with the Rich preset" />
+          </div>
+          <figcaption><strong>Figure 7.</strong> <em>The demonstration characters Clementine and William, first without freckles and then with each preset, drawn at their own resolutions of 5.0 and 3.3 pixels per mm.</em></figcaption>
         </figure>
 
         <h2 id="limits">5 Limitations and Further Work</h2>
