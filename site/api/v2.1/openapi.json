@@ -3,7 +3,7 @@
   "info": {
     "title": "PixlStash API",
     "description": "<a href=\"https://pixlstash.dev\" target=\"_blank\" rel=\"noopener\">\n  <img\n    src=\"scalar-assets/logo.png\"\n    alt=\"PixlStash\"\n    width=\"120\"\n    style=\"float: right; margin: 0 0 16px 24px\"\n  />\n</a>\n\n# Simplify your image workflow\n\n**PixlStash is a self-hosted, open-source image library for creators.** It imports your\npictures and videos, auto-tags and captions them with local AI models, recognises\ncharacters and faces, scores image quality, runs natural-language semantic search and\ndrives ComfyUI workflows - all on your own hardware, with no cloud and no lock-in.\n\n**Integrate with scripts, pipelines and external tools** - fetch images, metadata, tags and\nmore. This REST API exposes everything the app can do - **pictures, tags, stacks, sets,\ncharacters and projects** - so you can script imports, build integrations and automate your pipeline.\n\n### \u2192 Learn more and download at **[pixlstash.dev](https://pixlstash.dev)**\n\n<div style=\"clear: both\"></div>\n\n---\n\n## What can you do with this?\n\nDrive any tool or pipeline you can script. For a worked example, see the\n[**PixlStash LM Studio plugin**](https://github.com/pikselkroken/pixlstash-lmstudio) -\nit uses this API to let a locally-running LLM illustrate its chat replies with\nmatching pictures from your PixlStash library.\n\n## Quick start\n\nCreate an API token (steps below), then fetch your first 50 pictures - replace\n`your-pixlstash-host` with your server's address:\n\n```bash\ncurl \"https://your-pixlstash-host/api/v1/pictures?limit=50\" \\\n  -H \"Authorization: Bearer YOUR_TOKEN\"\n```\n\n## Authentication\n\nEvery request authenticates with a personal **API token**, sent as a Bearer header:\n\n```http\nAuthorization: Bearer YOUR_TOKEN\n```\n\nTokens have one of two access types:\n\n| Access type | Can do | Notes |\n| --- | --- | --- |\n| **Full access** | Read **and** write - everything your account can do | Never put a full-access token in a URL |\n| **Read-only** | `GET` requests only | May also be passed as a `?token=\u2026` query parameter (handy for share links) |\n\n## Creating a token\n\n**1. Open Settings** - click the gear icon at the right end of the title bar.\n\n![Open Settings from the top toolbar](scalar-assets/WhereIsUserSettings.jpg)\n\n**2. Open the *Account & tokens* pane.**\n\n![The Account & tokens pane](scalar-assets/ScreenshotsUserSettings.jpg)\n\n**3. Create the token** - in the **API Tokens** section, click **New token**, type a\ndescription, choose an access type (*Full access* or *Read-only*), optionally set an expiry\ndate and, for a read-only token, tick *Apply watermark*, then click **Create token**.\n\n![The New API token dialog over Account & tokens](scalar-assets/ScreenshotTokens.jpg)\n\n**4. Copy it now** - the token is shown **only once**. Copy it and store it somewhere safe;\nyou won't be able to see it again.\n\n![Copy the newly created token](scalar-assets/ScreenshotToken.jpg)\n\n## Using the token\n\nThe API is served under `/api/v1`. Send your token in the `Authorization` header on every\nrequest, replacing `your-pixlstash-host` with the address of your PixlStash server. To\nconfirm a token is valid:\n\n```bash\ncurl https://your-pixlstash-host/api/v1/check-session \\\n  -H \"Authorization: Bearer YOUR_TOKEN\"\n```\n\nA **read-only** token may instead be passed in the query string for quick read requests\n(never do this with a full-access token):\n\n```bash\ncurl \"https://your-pixlstash-host/api/v1/pictures?limit=50&token=YOUR_READ_TOKEN\"\n```\n\nBrowse the endpoints below for full request and response details.\n",
-    "version": "2.1.0"
+    "version": "2.1.1"
   },
   "paths": {
     "/api/v1/pictures": {
@@ -73,13 +73,13 @@
             "required": false,
             "schema": {
               "type": "string",
-              "description": "Sort mechanism. One of: DATE, IMPORTED_AT, SCORE, SMART_SCORE, IMAGE_SIZE, TEXT_CONTENT, CHARACTER_LIKENESS. Omit for natural (id) order.",
+              "description": "Sort mechanism. One of: DATE, IMPORTED_AT, SCORE, SMART_SCORE, IMAGE_SIZE, TEXT_CONTENT, CHARACTER_LIKENESS, RANDOM (with sort_seed; lists stack members too). Omit for natural (id) order.",
               "examples": [
                 "DATE"
               ],
               "title": "Sort"
             },
-            "description": "Sort mechanism. One of: DATE, IMPORTED_AT, SCORE, SMART_SCORE, IMAGE_SIZE, TEXT_CONTENT, CHARACTER_LIKENESS. Omit for natural (id) order."
+            "description": "Sort mechanism. One of: DATE, IMPORTED_AT, SCORE, SMART_SCORE, IMAGE_SIZE, TEXT_CONTENT, CHARACTER_LIKENESS, RANDOM (with sort_seed; lists stack members too). Omit for natural (id) order."
           },
           {
             "name": "descending",
@@ -327,6 +327,24 @@
               "title": "Reference Character Id"
             },
             "description": "Required reference for sort=CHARACTER_LIKENESS."
+          },
+          {
+            "name": "sort_seed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Seed for sort=RANDOM. The same seed gives the same order on every page; omitted means seed 0.",
+              "title": "Sort Seed"
+            },
+            "description": "Seed for sort=RANDOM. The same seed gives the same order on every page; omitted means seed 0."
           },
           {
             "name": "min_score",
@@ -1747,10 +1765,267 @@
                 },
                 "example": {
                   "original_id": 0,
-                  "format": "string"
+                  "format": "string",
+                  "people": {}
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pictures/{picture_id}/skin-detail/versions": {
+      "get": {
+        "tags": [
+          "characters"
+        ],
+        "summary": "The pictures in a stack made from the same original",
+        "operationId": "versions_api_v1_pictures__picture_id__skin_detail_versions_get",
+        "parameters": [
+          {
+            "name": "picture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Picture Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionsOut"
+                },
+                "example": {
+                  "original_id": 0,
+                  "stack_id": 0,
+                  "versions": [
+                    {
+                      "picture_id": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pictures/{picture_id}/skin-detail/paint": {
+      "get": {
+        "tags": [
+          "characters"
+        ],
+        "summary": "The body freckles on a picture, per person",
+        "operationId": "get_paint_api_v1_pictures__picture_id__skin_detail_paint_get",
+        "parameters": [
+          {
+            "name": "picture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Picture Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaintListOut"
+                },
+                "example": {
+                  "paint": [
+                    {
+                      "character_id": 0,
+                      "layer_id": 0,
+                      "selection": {},
+                      "hidden": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pictures/{picture_id}/skin-detail/paint/{character_id}": {
+      "put": {
+        "tags": [
+          "characters"
+        ],
+        "summary": "Save a person's body freckles on a picture",
+        "operationId": "put_paint_api_v1_pictures__picture_id__skin_detail_paint__character_id__put",
+        "parameters": [
+          {
+            "name": "picture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Picture Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          },
+          {
+            "name": "character_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Character Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaintBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaintOut"
+                },
+                "example": {
+                  "character_id": 0,
+                  "layer_id": 0,
+                  "selection": {},
+                  "hidden": true
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "characters"
+        ],
+        "summary": "Delete a person's body freckles on a picture",
+        "operationId": "delete_paint_api_v1_pictures__picture_id__skin_detail_paint__character_id__delete",
+        "parameters": [
+          {
+            "name": "picture_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Picture Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          },
+          {
+            "name": "character_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Character Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
           },
           "422": {
             "description": "Validation Error",
@@ -3725,7 +4000,7 @@
           "studio"
         ],
         "summary": "Write one shot of a scene",
-        "description": "The prompt, negative, reference pictures and LoRAs one shoot of the scene sends to `POST /workflows/run`: the location's view the camera takes, each cast member in their outfit doing what the scene says, the props, and what the location is doing. Each reference is named in the prompt by its number, so only `max_references` (the workflow's picture inputs) are named, written as `picture_tag` says the workflow's model reads them. A clip `from_picture_id` (a still take) has that still as its one reference. With `composition`, a laid-out still also gets its collage: the picture after the last reference, named in the prompt, and listed in `composition` with each boxed item's picture and box, for `POST /workflows/run`'s input `composition`. With `grounded` (a model trained on box lines, the pre-flight's `box_lines`), a still with boxes is written as that model's box lines instead, with no collage. Stores nothing.",
+        "description": "The prompt, negative, reference pictures and LoRAs one shoot of the scene sends to `POST /workflows/run`: the location's view the camera takes, each cast member in their outfit doing what the scene says, the props, and what the location is doing. Each reference is named in the prompt by its number, so only `max_references` (the workflow's picture inputs) are named, written as `picture_tag` says the workflow's model reads them. A clip `from_picture_id` (a still take) has that still as its one reference. With `composition`, a laid-out still also gets its collage: the run draws it over the place's picture, which it then stands in for as picture 1, and the prompt says how to read it. `composition` lists each boxed item's box with a prop's picture or a person's grey figure, for `POST /workflows/run`'s input `composition`. With `grounded` (a model trained on box lines, the pre-flight's `box_lines`), a still with boxes is written as that model's box lines instead, with no collage. Stores nothing.",
         "operationId": "shot_api_v1_studio_scenes__scene_id__shot_post",
         "parameters": [
           {
@@ -11249,13 +11524,73 @@
         ]
       }
     },
+    "/api/v1/operations/{operation_id}/pictures": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Count and preview the pictures one undo step touched",
+        "description": "Adds up the whole undo step: every operation sharing this one's ``batch_id``, each picture counted once. For a move to the Scrapheap only the pictures that went there are counted. Returns how many are favourites, how many are scored 4 or 5, and up to seven picture ids, favourites first and then the highest score.",
+        "operationId": "get_operation_pictures_api_v1_operations__operation_id__pictures_get",
+        "parameters": [
+          {
+            "name": "operation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Operation Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationPicturesResponse"
+                },
+                "example": {
+                  "picture_count": 0,
+                  "favourite_count": 0,
+                  "high_score_count": 0,
+                  "picture_ids": [
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/operations/undo": {
       "post": {
         "tags": [
           "operations"
         ],
         "summary": "Undo the newest reversible operation",
-        "description": "Restores the recorded *before* state of the newest still-applied, reversible operation - or of ``operation_id`` when the body names one. If the operation belongs to a batch (one bulk action), the **whole batch** is reverted, so a partially-undone bulk action cannot exist. 409 when there is nothing to undo or the named operation is not reversible; 423 when a locked picture set freezes one of the targets; 410 when undoing a move to the Scrapheap whose picture has since been permanently purged (retention sweep or Empty Scrapheap) - the whole request is refused, the operation stays applied, and nothing is written.",
+        "description": "Restores the recorded *before* state of the newest still-applied, reversible operation - or of ``operation_id`` when the body names one. If the operation belongs to a batch (one bulk action), the **whole batch** is reverted, so a partially-undone bulk action cannot exist. 409 when there is nothing to undo or the named operation is not reversible. Undo is last-in-first-out: naming an operation that is not the newest step is a 409 whose ``detail`` is an object with ``code: \"undo_not_latest\"``, a readable ``message``, ``later_change_count``, ``blocking_operation`` and ``scrapheap_picture_ids`` (pictures the step moved to the Scrapheap that are still there); 423 when a locked picture set freezes one of the targets; 410 when undoing a move to the Scrapheap whose picture has since been permanently purged (retention sweep or Empty Scrapheap) - the whole request is refused, the operation stays applied, and nothing is written.",
         "operationId": "undo_operation_api_v1_operations_undo_post",
         "requestBody": {
           "content": {
@@ -11287,7 +11622,9 @@
                   "picture_ids": [],
                   "picture_count": 0,
                   "scrapheaped_picture_ids": [],
-                  "restored_picture_ids": []
+                  "restored_picture_ids": [],
+                  "skipped": [],
+                  "nothing_applied": false
                 }
               }
             }
@@ -11316,7 +11653,7 @@
           "operations"
         ],
         "summary": "Undo one whole bulk action by its batch id",
-        "description": "The single-call revert behind a bulk action's report ('Collapsed 2,700 groups - Undo'). Reverts every still-applied, reversible operation carrying this ``batch_id``, newest first. 409 when the batch has nothing left to undo.",
+        "description": "The single-call revert behind a bulk action's report ('Collapsed 2,700 groups - Undo'). Reverts every still-applied, reversible operation carrying this ``batch_id``, newest first. 409 when the batch has nothing left to undo, or with ``code: \"undo_not_latest\"`` when a newer step must be undone first (see ``POST /operations/undo``).",
         "operationId": "undo_batch_api_v1_operations_batches__batch_id__undo_post",
         "parameters": [
           {
@@ -11346,7 +11683,9 @@
                   "picture_ids": [],
                   "picture_count": 0,
                   "scrapheaped_picture_ids": [],
-                  "restored_picture_ids": []
+                  "restored_picture_ids": [],
+                  "skipped": [],
+                  "nothing_applied": false
                 }
               }
             }
@@ -11405,7 +11744,9 @@
                   "picture_ids": [],
                   "picture_count": 0,
                   "scrapheaped_picture_ids": [],
-                  "restored_picture_ids": []
+                  "restored_picture_ids": [],
+                  "skipped": [],
+                  "nothing_applied": false
                 }
               }
             }
@@ -11449,7 +11790,9 @@
                   "picture_ids": [],
                   "picture_count": 0,
                   "scrapheaped_picture_ids": [],
-                  "restored_picture_ids": []
+                  "restored_picture_ids": [],
+                  "skipped": [],
+                  "nothing_applied": false
                 }
               }
             }
@@ -12949,6 +13292,141 @@
             "bearerAuth": []
           }
         ]
+      },
+      "post": {
+        "tags": [
+          "pictures"
+        ],
+        "summary": "Start picture export job for a selection",
+        "description": "GET /pictures/export for the pictures named in the body, which a selection of any size fits in. The options are the GET's query parameters.",
+        "operationId": "export_selection_zip_api_v1_pictures_export_post",
+        "parameters": [
+          {
+            "name": "caption_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Caption Mode"
+            }
+          },
+          {
+            "name": "include_character_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Include Character Name"
+            }
+          },
+          {
+            "name": "use_original_file_names",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Use Original File Names"
+            }
+          },
+          {
+            "name": "resolution",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Resolution"
+            }
+          },
+          {
+            "name": "export_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Export Type"
+            }
+          },
+          {
+            "name": "tag_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Tag Format"
+            }
+          },
+          {
+            "name": "bbox_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Bbox Mode"
+            }
+          },
+          {
+            "name": "keep_generation_data",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Leave the ComfyUI workflow, prompt and A1111 parameters in the exported images. Stripped by default.",
+              "title": "Keep Generation Data"
+            },
+            "description": "Leave the ComfyUI workflow, prompt and A1111 parameters in the exported images. Stripped by default."
+          },
+          {
+            "name": "include_stack_members",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Export every member of each stack. By default a stack exports its cover alone.",
+              "title": "Include Stack Members"
+            },
+            "description": "Export every member of each stack. By default a stack exports its cover alone."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportSelection"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportStartResponse"
+                },
+                "example": {
+                  "task_id": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
       }
     },
     "/api/v1/pictures/export/folder": {
@@ -13082,6 +13560,152 @@
             "description": "Export every member of each stack. By default a stack exports its cover alone."
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportStartResponse"
+                },
+                "example": {
+                  "task_id": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pictures/export/folder/selection": {
+      "post": {
+        "tags": [
+          "pictures"
+        ],
+        "summary": "Start picture export-to-folder job for a selection",
+        "description": "POST /pictures/export/folder for the pictures named in the body, which a selection of any size fits in. The destination and the options are that route's query parameters, and its checks on the destination apply.",
+        "operationId": "export_selection_folder_api_v1_pictures_export_folder_selection_post",
+        "parameters": [
+          {
+            "name": "destination",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Destination"
+            }
+          },
+          {
+            "name": "caption_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Caption Mode"
+            }
+          },
+          {
+            "name": "include_character_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Include Character Name"
+            }
+          },
+          {
+            "name": "use_original_file_names",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Use Original File Names"
+            }
+          },
+          {
+            "name": "resolution",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Resolution"
+            }
+          },
+          {
+            "name": "export_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Export Type"
+            }
+          },
+          {
+            "name": "tag_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Tag Format"
+            }
+          },
+          {
+            "name": "bbox_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Bbox Mode"
+            }
+          },
+          {
+            "name": "keep_generation_data",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Leave the ComfyUI workflow, prompt and A1111 parameters in the exported images. Stripped by default.",
+              "title": "Keep Generation Data"
+            },
+            "description": "Leave the ComfyUI workflow, prompt and A1111 parameters in the exported images. Stripped by default."
+          },
+          {
+            "name": "include_stack_members",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Export every member of each stack. By default a stack exports its cover alone.",
+              "title": "Include Stack Members"
+            },
+            "description": "Export every member of each stack. By default a stack exports its cover alone."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportSelection"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -13266,6 +13890,61 @@
             "description": "Successful Response",
             "content": {
               "application/zip": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/pictures/export/cancel/{task_id}": {
+      "post": {
+        "tags": [
+          "pictures"
+        ],
+        "summary": "Cancel export job",
+        "description": "Stops a running export before its next picture. A ZIP export removes the part it built; a folder export keeps the files it already wrote and does not open the folder. An export that has already ended is dropped with its ZIP. A folder export that has written every picture is too late to stop and answers completed. Only the credential that started the export may cancel it; any other gets the 404 an unknown task id gets.",
+        "operationId": "cancel_export_api_v1_pictures_export_cancel__task_id__post",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id",
+              "examples": [
+                "1"
+              ]
+            },
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportCancelResponse"
+                },
+                "example": {
+                  "status": "string"
+                }
+              }
             }
           },
           "422": {
@@ -14500,7 +15179,7 @@
           "pictures"
         ],
         "summary": "List picture faces",
-        "description": "Returns the stored face rows for a picture: `id`, `picture_id`, `character_id`, `frame_index`, `face_index` and the pixel `xyxy` `bbox`.\n\nThe face **embedding** (`features`) and the embedding's model pack are not served. Rows are returned in insertion order, and include the `face_index = -1` sentinel written when extraction found no face, so a caller can tell 'extraction ran and found nothing' from 'extraction has not run yet'.",
+        "description": "Returns the stored face rows for a picture: `id`, `picture_id`, `character_id`, `frame_index`, `face_index` and the pixel `xyxy` `bbox`.\n\nThe face **embedding** (`features`) and the embedding's model pack are not served. Rows are returned in insertion order, and include the `face_index = -1` sentinel written when extraction found no face, so a caller can tell 'extraction ran and found nothing' from 'extraction has not run yet'.\n\nWith `source_face_id` every row also carries `likeness`: the cosine similarity of its embedding to that face's, or null where the two cannot be compared. It answers 'which face here is most like that one'.",
         "operationId": "list_picture_faces_api_v1_pictures__id__faces_get",
         "parameters": [
           {
@@ -14515,6 +15194,26 @@
               ]
             },
             "example": "1"
+          },
+          {
+            "name": "source_face_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 9223372036854775807,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Also score each face's likeness to this face.",
+              "title": "Source Face Id"
+            },
+            "description": "Also score each face's likeness to this face."
           }
         ],
         "responses": {
@@ -14523,7 +15222,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FaceListResponse"
+                  "$ref": "#/components/schemas/PictureFaceListResponse"
                 },
                 "example": {
                   "faces": [
@@ -14533,7 +15232,8 @@
                       "character_id": 0,
                       "frame_index": 0,
                       "face_index": 0,
-                      "bbox": []
+                      "bbox": [],
+                      "likeness": 0.0
                     }
                   ]
                 }
@@ -16259,6 +16959,24 @@
             "description": "Required reference for sort=CHARACTER_LIKENESS."
           },
           {
+            "name": "sort_seed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Seed for sort=RANDOM. The same seed gives the same order on every page; omitted means seed 0.",
+              "title": "Sort Seed"
+            },
+            "description": "Seed for sort=RANDOM. The same seed gives the same order on every page; omitted means seed 0."
+          },
+          {
             "name": "min_score",
             "in": "query",
             "required": false,
@@ -17088,6 +17806,24 @@
               "title": "Reference Character Id"
             },
             "description": "Required reference for sort=CHARACTER_LIKENESS."
+          },
+          {
+            "name": "sort_seed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Seed for sort=RANDOM. The same seed gives the same order on every page; omitted means seed 0.",
+              "title": "Sort Seed"
+            },
+            "description": "Seed for sort=RANDOM. The same seed gives the same order on every page; omitted means seed 0."
           },
           {
             "name": "min_score",
@@ -21249,7 +21985,8 @@
                       "present_bytes": 0,
                       "scan_status": "string",
                       "scan_error": "string",
-                      "refused": "string"
+                      "refused": "string",
+                      "skipped_links": 0
                     }
                   ]
                 }
@@ -21307,7 +22044,8 @@
                   "present_bytes": 0,
                   "scan_status": "string",
                   "scan_error": "string",
-                  "refused": "string"
+                  "refused": "string",
+                  "skipped_links": 0
                 }
               }
             }
@@ -21683,7 +22421,8 @@
                   "present_bytes": 0,
                   "scan_status": "string",
                   "scan_error": "string",
-                  "refused": "string"
+                  "refused": "string",
+                  "skipped_links": 0
                 }
               }
             }
@@ -21821,7 +22560,8 @@
                   "present_bytes": 0,
                   "scan_status": "string",
                   "scan_error": "string",
-                  "refused": "string"
+                  "refused": "string",
+                  "skipped_links": 0
                 }
               }
             }
@@ -23761,6 +24501,89 @@
         ]
       }
     },
+    "/api/v1/workflow-operations/{operation}/steps": {
+      "post": {
+        "tags": [
+          "workflows"
+        ],
+        "summary": "What a graph still lacks for an operation",
+        "description": "The steps that make a ComfyUI graph a workflow the operation can use, each marked done or not by the rule its page applies. For the guide ComfyUI shows beside a workflow opened with Clone & edit. Stores nothing.",
+        "operationId": "operation_steps_api_v1_workflow_operations__operation__steps_post",
+        "parameters": [
+          {
+            "name": "operation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "character_sheet",
+                "object_sheet",
+                "img2img",
+                "inpaint",
+                "outpaint",
+                "face_detailer"
+              ],
+              "type": "string",
+              "title": "Operation",
+              "examples": [
+                "example"
+              ]
+            },
+            "example": "example"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperationGraph"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationSteps"
+                },
+                "example": {
+                  "label": "string",
+                  "title": "string",
+                  "steps": [
+                    {
+                      "id": "string",
+                      "title": "string",
+                      "text": "string",
+                      "done": true,
+                      "node_id": "string",
+                      "hint": "",
+                      "wire_from": "",
+                      "wire_to": ""
+                    }
+                  ],
+                  "guide_path": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The graph has too many nodes to check."
+          },
+          "422": {
+            "description": "The body is not a ComfyUI API-format graph."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
     "/api/v1/snapshots": {
       "get": {
         "tags": [
@@ -24488,7 +25311,7 @@
           "snapshots"
         ],
         "summary": "Restore Resource",
-        "description": "Restore a single resource from a snapshot snapshot.\n\n``resource_type`` must be one of ``picture``, ``picture_set``,\n``project``, or ``character``.\n\nIf the snapshot rows reference parents (Character / PictureSet /\nProject) that have since been deleted from live, the response\nis HTTP 409 with body ``{\"code\": \"missing_dependencies\",\n\"missing\": {...}}`` and nothing is written. Retry with\n``confirm_restore_dependencies: true`` to also restore the missing\nparents from the snapshot first.\n\nIf one of the snapshot's ids now belongs to a different live object\n(SQLite reuses a deleted row's id), the response is HTTP 409 with\n``{\"code\": \"id_reused\", \"reused\": {...}}`` and nothing is written.\n\nAuthentication is required.",
+        "description": "Restore a single resource from a snapshot snapshot.\n\n``resource_type`` must be one of ``picture``, ``picture_set``,\n``project``, or ``character``.\n\nIf the snapshot rows reference parents (Character / PictureSet /\nProject) that have since been deleted from live, the response\nis HTTP 409 with body ``{\"code\": \"missing_dependencies\",\n\"missing\": {...}}`` and nothing is written. Retry with\n``confirm_restore_dependencies: true`` to also restore the missing\nparents from the snapshot first.\n\nIf one of the snapshot's ids now belongs to a different live object\n(SQLite reuses a deleted row's id), the response is HTTP 409 with\n``{\"code\": \"id_reused\", \"reused\": {...}}`` and nothing is written.\n\nIf the restore would change a locked set's row, a picture a locked set\nholds, or a locked set's members, the response is HTTP 423 with code\n``set_locked`` or ``pictures_locked`` and nothing is written.\n\nAuthentication is required.",
         "operationId": "restore_resource_api_v1_snapshots__snapshot_id__restore__resource_type___resource_id__post",
         "parameters": [
           {
@@ -28733,6 +29556,7 @@
                       "prompt": {
                         "positive_settable": false,
                         "negative_settable": false,
+                        "expression_settable": false,
                         "positive_text": "string",
                         "enhancer": false,
                         "blank_picture": false,
@@ -28860,6 +29684,7 @@
                       "prompt": {
                         "positive_settable": false,
                         "negative_settable": false,
+                        "expression_settable": false,
                         "positive_text": "string",
                         "enhancer": false,
                         "blank_picture": false,
@@ -29340,6 +30165,7 @@
                       "prompt": {
                         "positive_settable": false,
                         "negative_settable": false,
+                        "expression_settable": false,
                         "positive_text": "string",
                         "enhancer": false,
                         "blank_picture": false,
@@ -29989,6 +30815,23 @@
             "description": "Copy this version of the workflow's graph (`GET \u2026/versions`), not the current one (#1792)."
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/WorkflowDuplicate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Successful Response",
@@ -30057,6 +30900,23 @@
             "example": "1"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NamedCopy"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Successful Response",
@@ -30118,6 +30978,101 @@
             "example": "1"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NamedCopy"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowFile"
+                },
+                "example": {
+                  "name": "string",
+                  "workflow_id": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "This machine has no such card."
+          },
+          "409": {
+            "description": "There is no graph to convert."
+          },
+          "413": {
+            "description": "The graph is past the size a stored workflow may be."
+          },
+          "422": {
+            "description": "This graph cannot be converted; the detail says why."
+          },
+          "500": {
+            "description": "The copy could not be written."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/workflows/{workflow_id}/face-detailer-copy": {
+      "post": {
+        "tags": [
+          "workflows"
+        ],
+        "summary": "Convert a workflow to a face detailer",
+        "description": "Store a new manual workflow that Detail face can run. A workflow that finds faces itself (the Impact Pack's FaceDetailer and Detailer nodes) keeps its model, prompts and sampler settings, and redraws the face Detail face sends instead. Any other is converted to inpainting and marked as a face detailer. The original is not changed.",
+        "operationId": "face_detailer_copy_workflow_api_v1_workflows__workflow_id__face_detailer_copy_post",
+        "parameters": [
+          {
+            "name": "workflow_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Workflow Id",
+              "examples": [
+                "1"
+              ]
+            },
+            "example": "1"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NamedCopy"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Successful Response",
@@ -30179,6 +31134,23 @@
             "example": "1"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/NamedCopy"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
         "responses": {
           "201": {
             "description": "Successful Response",
@@ -38344,6 +39316,37 @@
           "prompt"
         ],
         "title": "Embellished"
+      },
+      "ExportCancelResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "ExportCancelResponse"
+      },
+      "ExportSelection": {
+        "properties": {
+          "picture_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Picture Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "picture_ids"
+        ],
+        "title": "ExportSelection"
       },
       "ExportStartResponse": {
         "properties": {
@@ -46889,6 +47892,18 @@
             ],
             "title": "Refused",
             "description": "Why the path rules refuse this folder where its path leads now, so it is not scanned, watched or filled; null when they allow it."
+          },
+          "skipped_links": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skipped Links",
+            "description": "Linked model files the most recent scan skipped because their targets are in a restricted system directory. Null until that scan completes, and for a folder PixlStash declares rather than walks."
           }
         },
         "additionalProperties": true,
@@ -48246,6 +49261,27 @@
         ],
         "title": "MoveToMatchResponse"
       },
+      "NamedCopy": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "The copy's name; null or blank for one made from the workflow's."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "NamedCopy",
+        "description": "What a copy of a workflow is called."
+      },
       "OperationChoice": {
         "properties": {
           "listed": {
@@ -48306,6 +49342,55 @@
         ],
         "title": "OperationChoices",
         "description": "Every operation's menu. An operation with no row has the default."
+      },
+      "OperationGraph": {
+        "properties": {
+          "graph": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Graph",
+            "description": "The API-format graph."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "graph"
+        ],
+        "title": "OperationGraph",
+        "description": "The canvas, as ComfyUI would submit it."
+      },
+      "OperationPicturesResponse": {
+        "properties": {
+          "picture_count": {
+            "type": "integer",
+            "title": "Picture Count"
+          },
+          "favourite_count": {
+            "type": "integer",
+            "title": "Favourite Count"
+          },
+          "high_score_count": {
+            "type": "integer",
+            "title": "High Score Count"
+          },
+          "picture_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Picture Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "picture_count",
+          "favourite_count",
+          "high_score_count",
+          "picture_ids"
+        ],
+        "title": "OperationPicturesResponse",
+        "description": "How many pictures one undo step touched, and the ones to show for it."
       },
       "OperationResponse": {
         "properties": {
@@ -48426,6 +49511,105 @@
         "title": "OperationResponse",
         "description": "One recorded operation as the API returns it."
       },
+      "OperationStep": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Done",
+            "description": "Never true of the `save` step, which ComfyUI answers itself."
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id",
+            "description": "The node the step is about."
+          },
+          "hint": {
+            "type": "string",
+            "title": "Hint",
+            "description": "The few words for a mark on that node.",
+            "default": ""
+          },
+          "wire_from": {
+            "type": "string",
+            "title": "Wire From",
+            "description": "The output to wire, where it is a wire.",
+            "default": ""
+          },
+          "wire_to": {
+            "type": "string",
+            "title": "Wire To",
+            "description": "The input it goes to.",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "text",
+          "done"
+        ],
+        "title": "OperationStep",
+        "description": "One thing to do in ComfyUI, and whether the graph has it."
+      },
+      "OperationSteps": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/OperationStep"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "guide_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guide Path",
+            "description": "The Guide's entry, as a path on the address this was asked at. Null where that address is the desktop app's own port, which changes and is not to be linked to."
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "title",
+          "steps"
+        ],
+        "title": "OperationSteps",
+        "description": "The guide for one operation, over one graph."
+      },
       "OriginalOut": {
         "properties": {
           "original_id": {
@@ -48449,6 +49633,18 @@
               }
             ],
             "title": "Format"
+          },
+          "people": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "People"
           }
         },
         "additionalProperties": true,
@@ -48493,6 +49689,101 @@
           "props"
         ],
         "title": "Overview"
+      },
+      "PaintBody": {
+        "properties": {
+          "layer_id": {
+            "type": "integer",
+            "title": "Layer Id"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/Selection"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "layer_id"
+        ],
+        "title": "PaintBody"
+      },
+      "PaintDraw": {
+        "properties": {
+          "layer_id": {
+            "type": "integer",
+            "title": "Layer Id"
+          },
+          "selection": {
+            "$ref": "#/components/schemas/Selection"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "layer_id"
+        ],
+        "title": "PaintDraw",
+        "description": "Body freckles: a Mark where selection filled in the look of one of the person's freckle layers."
+      },
+      "PaintListOut": {
+        "properties": {
+          "paint": {
+            "items": {
+              "$ref": "#/components/schemas/PaintOut"
+            },
+            "type": "array",
+            "title": "Paint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "paint"
+        ],
+        "title": "PaintListOut"
+      },
+      "PaintOut": {
+        "properties": {
+          "character_id": {
+            "type": "integer",
+            "title": "Character Id"
+          },
+          "layer_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Layer Id"
+          },
+          "selection": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Selection"
+          },
+          "hidden": {
+            "type": "boolean",
+            "title": "Hidden"
+          }
+        },
+        "type": "object",
+        "required": [
+          "character_id",
+          "layer_id",
+          "selection",
+          "hidden"
+        ],
+        "title": "PaintOut"
       },
       "PanelScore": {
         "properties": {
@@ -48781,6 +50072,16 @@
             "type": "boolean",
             "title": "Reapply",
             "default": false
+          },
+          "paint": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PaintDraw"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -48925,6 +50226,107 @@
         "additionalProperties": true,
         "type": "object",
         "title": "PictureDetectionResponse"
+      },
+      "PictureFaceListResponse": {
+        "properties": {
+          "faces": {
+            "items": {
+              "$ref": "#/components/schemas/PictureFaceProjectionResponse"
+            },
+            "type": "array",
+            "title": "Faces"
+          }
+        },
+        "type": "object",
+        "required": [
+          "faces"
+        ],
+        "title": "PictureFaceListResponse"
+      },
+      "PictureFaceProjectionResponse": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "picture_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Picture Id"
+          },
+          "character_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Character Id"
+          },
+          "frame_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frame Index"
+          },
+          "face_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Face Index"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox"
+          },
+          "likeness": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Likeness"
+          }
+        },
+        "type": "object",
+        "title": "PictureFaceProjectionResponse",
+        "description": "A picture's face, with its likeness to ``source_face_id`` when one is named."
       },
       "PictureFullMetadataResponse": {
         "properties": {
@@ -49948,6 +51350,7 @@
               "$ref": "#/components/schemas/PersonChoice"
             },
             "type": "object",
+            "maxProperties": 32,
             "title": "People"
           }
         },
@@ -52567,6 +53970,59 @@
         "title": "RunDestination",
         "description": "Where a run with no source picture files its output."
       },
+      "RunFace": {
+        "properties": {
+          "selection": {
+            "$ref": "#/components/schemas/Selection"
+          },
+          "add_loras": {
+            "items": {
+              "$ref": "#/components/schemas/RunAddedLora"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Add Loras"
+          },
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/RunValue"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Values"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          },
+          "expression": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expression"
+          }
+        },
+        "type": "object",
+        "required": [
+          "selection"
+        ],
+        "title": "RunFace",
+        "description": "One face of a run that redraws several (Detail faces).\n\nWhat differs for this face, over the request it is in: ``values`` win over\nthe request's at the same address, ``add_loras`` come before the request's,\nand ``prompt`` and ``expression`` stand in for the request's when given."
+      },
       "RunGroup": {
         "properties": {
           "workflow_id": {
@@ -52774,7 +54230,7 @@
           "input_name"
         ],
         "title": "RunInput",
-        "description": "One picture input this run fills, by the address the pre-flight gave.\n\n``picture_id`` is the picture it gets on every submission of this run;\n``null`` says \"my selection goes here\", which is how a caller picks the\ninput a selection feeds when more than one is open.\n\n``more_picture_ids`` are further pictures for the same input, each wired\ninto the next free image slot of what the input feeds\n(`services/workflow_fan_out.py`). They need a ``picture_id`` to fan out\nfrom: a selection has no single picture to clone.\n\n``composition`` is a collage built from the input's picture 1 and these\nboxed pictures, wired in as one more picture after the fanned ones\n(`services/workflow_composition.py`). It counts against the input's\ncapacity and is never saved to the library. It needs a ``picture_id`` too."
+        "description": "One picture input this run fills, by the address the pre-flight gave.\n\n``picture_id`` is the picture it gets on every submission of this run;\n``null`` says \"my selection goes here\", which is how a caller picks the\ninput a selection feeds when more than one is open.\n\n``more_picture_ids`` are further pictures for the same input, each wired\ninto the next free image slot of what the input feeds\n(`services/workflow_fan_out.py`). They need a ``picture_id`` to fan out\nfrom: a selection has no single picture to clone.\n\n``composition`` is a collage of these boxed items (pictures, and people's\ngrey figures) drawn over the input's picture 1, which it then stands in for\nas picture 1\n(`services/workflow_composition.py`). It takes no slot of the input's\ncapacity and is never saved to the library. It needs a ``picture_id`` too."
       },
       "RunListResponse": {
         "properties": {
@@ -53145,6 +54601,11 @@
           "negative_settable": {
             "type": "boolean",
             "title": "Negative Settable",
+            "default": false
+          },
+          "expression_settable": {
+            "type": "boolean",
+            "title": "Expression Settable",
             "default": false
           },
           "positive_text": {
@@ -53594,6 +55055,18 @@
             "title": "Hold",
             "default": false
           },
+          "skin_detail": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skin Detail"
+          },
           "inputs": {
             "items": {
               "$ref": "#/components/schemas/RunInput"
@@ -53626,6 +55099,26 @@
                 "type": "null"
               }
             ]
+          },
+          "expression": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expression"
+          },
+          "faces": {
+            "items": {
+              "$ref": "#/components/schemas/RunFace"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Faces"
           },
           "extend": {
             "anyOf": [
@@ -59423,12 +60916,52 @@
             "type": "array",
             "title": "Restored Picture Ids",
             "default": []
+          },
+          "skipped": {
+            "items": {
+              "$ref": "#/components/schemas/UndoSkippedPart"
+            },
+            "type": "array",
+            "title": "Skipped",
+            "default": []
+          },
+          "nothing_applied": {
+            "type": "boolean",
+            "title": "Nothing Applied",
+            "default": false
           }
         },
         "additionalProperties": true,
         "type": "object",
         "title": "UndoResultResponse",
         "description": "Which operations were reverted (or replayed) and what they touched."
+      },
+      "UndoSkippedPart": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "target_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Target Ids",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "count"
+        ],
+        "title": "UndoSkippedPart",
+        "description": "One kind of part an undo or redo had nothing left to write to."
       },
       "UndoStateResponse": {
         "properties": {
@@ -59845,6 +61378,19 @@
         "title": "VerdictResponse",
         "description": "What a verdict did, for the action receipt."
       },
+      "VersionOut": {
+        "properties": {
+          "picture_id": {
+            "type": "integer",
+            "title": "Picture Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "picture_id"
+        ],
+        "title": "VersionOut"
+      },
       "VersionResponse": {
         "properties": {
           "message": {
@@ -59921,6 +61467,46 @@
         ],
         "title": "VersionResponse",
         "description": "Body of ``GET /version``.\n\nPublic, unauthenticated endpoint used by the SPA for version display and by\nthe daily active-install telemetry ping. ``extra=\"allow\"`` keeps the\nresponse forward-compatible: new diagnostic fields can be added without\nbreaking older clients that ignore unknown keys."
+      },
+      "VersionsOut": {
+        "properties": {
+          "original_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Id"
+          },
+          "stack_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stack Id"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/VersionOut"
+            },
+            "type": "array",
+            "title": "Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_id",
+          "stack_id",
+          "versions"
+        ],
+        "title": "VersionsOut"
       },
       "WhyPillModel": {
         "properties": {
@@ -60816,6 +62402,47 @@
         ],
         "title": "WorkflowDeleted",
         "description": "Which manual workflow was deleted, by name and id."
+      },
+      "WorkflowDuplicate": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "The copy's name; null or blank for one made from the workflow's."
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "character_sheet",
+                  "object_sheet",
+                  "img2img",
+                  "inpaint",
+                  "outpaint",
+                  "face_detailer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation",
+            "description": "The operation the copy is to be changed into a workflow for. Only `face_detailer` changes what is stored: the copy says it is one, which its nodes alone cannot, and counts as one once it inpaints."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "WorkflowDuplicate",
+        "description": "``POST /workflows/{workflow_id}/duplicate``."
       },
       "WorkflowExport": {
         "properties": {
