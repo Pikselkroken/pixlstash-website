@@ -471,8 +471,89 @@
                 </button>
               </div>
             </div>
+            <div class="step" id="pip-gpu">
+              <span class="step-label">3. NVIDIA or AMD GPU only</span>
+              <p class="step-note">
+                From version 2.3, pip installs the CPU build of ONNX Runtime. To
+                use your GPU, run the two commands for your GPU. Run them again
+                after each update, because the update installs the CPU build
+                again. The desktop app and the Docker images do not need this.
+              </p>
+              <p class="cmd-row-label">NVIDIA (driver 580 or newer)</p>
+              <div class="cmd-block">
+                <code style="white-space: pre-wrap; overflow-wrap: anywhere"
+                  >pip uninstall -y onnxruntime onnxruntime-gpu
+pip install "onnxruntime-gpu~=1.32.0" "nvidia-cuda-runtime~=13.0" "nvidia-cuda-nvrtc~=13.0" "nvidia-curand~=10.0" "nvidia-cudnn-cu13~=9.0"</code
+                >
+                <button
+                  class="copy-btn"
+                  data-copy="pip uninstall -y onnxruntime onnxruntime-gpu
+pip install &quot;onnxruntime-gpu~=1.32.0&quot; &quot;nvidia-cuda-runtime~=13.0&quot; &quot;nvidia-cuda-nvrtc~=13.0&quot; &quot;nvidia-curand~=10.0&quot; &quot;nvidia-cudnn-cu13~=9.0&quot;"
+                >
+                  Copy
+                </button>
+              </div>
+              <p class="cmd-row-label" style="margin-top: 8px">
+                AMD (if MIGraphX is part of your ROCm install)
+              </p>
+              <div class="cmd-block">
+                <code style="white-space: pre-wrap; overflow-wrap: anywhere"
+                  >pip uninstall -y onnxruntime onnxruntime-migraphx
+pip install onnxruntime-migraphx</code
+                >
+                <button
+                  class="copy-btn"
+                  data-copy="pip uninstall -y onnxruntime onnxruntime-migraphx
+pip install onnxruntime-migraphx"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
             <div class="step">
-              <span class="step-label">3. Restart the server</span>
+              <span class="step-label"
+                >4. Remove packages you no longer need (optional)</span
+              >
+              <p class="step-note">
+                Versions before 2.3 installed PyTorch and other packages with it.
+                On Linux they take about 4&nbsp;GB. pip does not remove them by
+                itself. This command removes them, and skips the names you do not
+                have:
+              </p>
+              <div class="cmd-block">
+                <code style="white-space: pre-wrap; overflow-wrap: anywhere"
+                  >pip uninstall -y torch torchvision triton transformers accelerate bitsandbytes sentence-transformers open-clip-torch timm cuda-toolkit cuda-bindings cuda-pathfinder nvidia-cuda-cccl nvidia-cuda-cupti nvidia-cufft nvidia-cufile nvidia-cusolver nvidia-cusparse nvidia-cusparselt-cu13 nvidia-nccl-cu13 nvidia-nvjitlink nvidia-nvshmem-cu13 nvidia-nvtx</code
+                >
+                <button
+                  class="copy-btn"
+                  data-copy="pip uninstall -y torch torchvision triton transformers accelerate bitsandbytes sentence-transformers open-clip-torch timm cuda-toolkit cuda-bindings cuda-pathfinder nvidia-cuda-cccl nvidia-cuda-cupti nvidia-cufft nvidia-cufile nvidia-cusolver nvidia-cusparse nvidia-cusparselt-cu13 nvidia-nccl-cu13 nvidia-nvjitlink nvidia-nvshmem-cu13 nvidia-nvtx"
+                >
+                  Copy
+                </button>
+              </div>
+              <p class="step-note">Before you run it:</p>
+              <p class="step-note">
+                <strong>Plugins:</strong> a third-party plugin may still need
+                PyTorch. If one stops working, run
+                <code>pip install torch torchvision</code>, or what the plugin's
+                own page says.
+              </p>
+              <p class="step-note">
+                <strong>Other programs:</strong> do not run it if other programs
+                use the same Python environment, because they may need these
+                packages.
+              </p>
+              <p class="step-note">
+                <strong>NVIDIA GPU:</strong> keep
+                <code>nvidia-cublas</code>, <code>nvidia-cuda-nvrtc</code>,
+                <code>nvidia-cuda-runtime</code>,
+                <code>nvidia-cudnn-cu13</code> and <code>nvidia-curand</code>.
+                ONNX Runtime uses them. Without an NVIDIA GPU you can remove them
+                too. They take about 1.7&nbsp;GB on Linux.
+              </p>
+            </div>
+            <div class="step">
+              <span class="step-label">5. Restart the server</span>
               <p class="step-note">
                 Stop the running server and start it again with
                 <code>pixlstash-server</code> (or however you normally launch

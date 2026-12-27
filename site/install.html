@@ -548,9 +548,10 @@
           <p class="section-title">Desktop App</p>
           <p class="section-subtitle">
             A native PixlStash window for Windows, macOS, and Linux: no Python,
-            Node.js, or browser tab required. The app auto-detects your hardware
-            and downloads a matching AI backend (NVIDIA, experimental AMD or
-            CPU) on first run. The NVIDIA backend needs driver 580 or newer.
+            Node.js, or browser tab required. The app runs on the CPU out of the
+            box. It auto-detects your hardware and offers a GPU download for
+            NVIDIA, or for AMD on Linux (experimental). The NVIDIA backend needs
+            driver 580 or newer.
           </p>
 
           <div class="method-steps">
@@ -644,9 +645,10 @@
               <span class="step-label">2. Launch &amp; pick a backend</span>
               <p class="step-note">
                 On first run, PixlStash detects your hardware and recommends a
-                compute backend (the Python + AI runtime). The download is a few
-                hundred&nbsp;MB to a few&nbsp;GB depending on the backend; it is
-                fetched once and reused.
+                compute backend (the Python + AI runtime). The CPU backend comes
+                with the app. The NVIDIA download is about 1.3&nbsp;GB. The AMD
+                download (Linux with ROCm&nbsp;7) is about 21&nbsp;MB. A download
+                is fetched once and reused.
               </p>
             </div>
 
@@ -696,7 +698,7 @@
               <p class="step-note">
                 The macOS build is for <strong>Apple Silicon</strong> Macs (M1
                 and later); Intel Macs are not currently supported, but you can
-                run PixlStash on them via the pip package or Docker. Open the
+                run PixlStash on them with Docker. Open the
                 <code>.dmg</code> and drag <strong>PixlStash</strong> into your
                 <strong>Applications</strong> folder, then launch it.
               </p>
@@ -792,8 +794,8 @@
           <p class="section-title">Server Installer for Windows</p>
           <p class="section-subtitle">
             The easiest way to get started with the server on Windows. Needs
-            Python 3.11 or newer; the installer checks for it. Linux and macOS
-            users should just use pip.
+            Python 3.11 or newer; the installer checks for it. On Linux and on
+            Apple Silicon Macs, just use pip.
           </p>
 
           <div class="method-steps">
@@ -1214,8 +1216,9 @@ sudo systemctl restart docker"
         <div class="tab-panel" id="panel-pip" role="tabpanel">
           <p class="section-title">pip + Virtual Environment</p>
           <p class="section-subtitle">
-            Install from PyPI. Requires Python 3.11 or newer. Using a virtual
-            environment is strongly recommended.
+            Install from PyPI, on Linux, Windows or an Apple Silicon Mac.
+            Requires Python 3.11 or newer. Using a virtual environment is
+            strongly recommended.
           </p>
 
           <div class="method-steps">
@@ -1285,9 +1288,17 @@ sudo systemctl restart docker"
             </div>
 
             <div class="method-info">
-              💡 On first startup PixlStash downloads AI model weights (several
-              hundred MB). An internet connection is required this first time.
-              Subsequent starts use the cached models.
+              💡 On first startup PixlStash downloads AI model weights (about
+              2.5 GB with the default settings). An internet connection is
+              required this first time. Subsequent starts use the cached models.
+            </div>
+
+            <div class="method-info">
+              💡 pip installs the CPU build of ONNX Runtime. To use an NVIDIA or
+              AMD GPU,
+              <a href="upgrade.html#pip-gpu" style="text-decoration: underline"
+                >run the GPU commands</a
+              >.
             </div>
 
             <div class="divider"></div>
@@ -1467,9 +1478,9 @@ cd .."
             </div>
 
             <div class="method-info">
-              💡 On first startup PixlStash downloads AI model weights (several
-              hundred MB). An internet connection is required this first time.
-              Subsequent starts use the cached models.
+              💡 On first startup PixlStash downloads AI model weights (about
+              2.5 GB with the default settings). An internet connection is
+              required this first time. Subsequent starts use the cached models.
             </div>
 
             <div class="divider"></div>
@@ -1542,108 +1553,73 @@ WantedBy=multi-user.target"
               <p class="sub-heading">GPU Acceleration (optional)</p>
               <p class="step-note">
                 Skip this section if you are happy with CPU inference. To use
-                your NVIDIA GPU, install CUDA 13.2 and the matching PyTorch and
-                ONNX Runtime packages.
+                your NVIDIA GPU, replace ONNX Runtime with its GPU build. Run
+                these steps in the virtual environment where you installed
+                PixlStash.
               </p>
+            </div>
+
+            <div class="step">
+              <span class="step-label">A. Install the NVIDIA driver</span>
+              <p class="step-note">
+                Install or update your NVIDIA driver (580 or newer). You do not
+                need to install the CUDA Toolkit. The commands in step B install
+                the CUDA libraries with pip. Check the driver:
+              </p>
+              <div class="cmd-block">
+                <code style="white-space: pre-wrap; overflow-wrap: anywhere"
+                  >nvidia-smi</code
+                >
+                <button
+                  class="copy-btn"
+                  data-copy="nvidia-smi"
+                >
+                  Copy
+                </button>
+              </div>
             </div>
 
             <div class="step">
               <span class="step-label"
-                >A. Install NVIDIA driver and CUDA Toolkit</span
+                >B. Install ONNX Runtime GPU and the CUDA libraries</span
               >
+              <div class="cmd-block">
+                <code style="white-space: pre-wrap; overflow-wrap: anywhere"
+                  >pip uninstall -y onnxruntime onnxruntime-gpu
+pip install "onnxruntime-gpu~=1.32.0" "nvidia-cuda-runtime~=13.0" "nvidia-cuda-nvrtc~=13.0" "nvidia-curand~=10.0" "nvidia-cudnn-cu13~=9.0"</code
+                >
+                <button
+                  class="copy-btn"
+                  data-copy="pip uninstall -y onnxruntime onnxruntime-gpu
+pip install &quot;onnxruntime-gpu~=1.32.0&quot; &quot;nvidia-cuda-runtime~=13.0&quot; &quot;nvidia-cuda-nvrtc~=13.0&quot; &quot;nvidia-curand~=10.0&quot; &quot;nvidia-cudnn-cu13~=9.0&quot;"
+                >
+                  Copy
+                </button>
+              </div>
               <p class="step-note">
-                Install or update your NVIDIA driver (580 or newer, for CUDA 13),
-                then install the
-                <a
-                  href="https://developer.nvidia.com/cuda-toolkit-archive"
-                  target="_blank"
-                  rel="noopener"
-                  >CUDA 13.2 Toolkit</a
-                >
-                for your OS. Verify the installation:
+                Run both commands again after each update of PixlStash. The
+                update installs the CPU build of ONNX Runtime again.
               </p>
+            </div>
+
+            <div class="step">
+              <span class="step-label">C. Verify GPU availability</span>
               <div class="cmd-block">
-                <code>nvcc --version nvidia-smi</code>
+                <code style="white-space: pre-wrap; overflow-wrap: anywhere"
+                  >python -c "import onnxruntime as ort; print(ort.get_available_providers())"</code
+                >
                 <button
                   class="copy-btn"
-                  data-copy="nvcc --version
-nvidia-smi"
+                  data-copy="python -c &quot;import onnxruntime as ort; print(ort.get_available_providers())&quot;"
                 >
                   Copy
                 </button>
               </div>
-            </div>
-
-            <div class="step">
-              <span class="step-label">B. Install PyTorch with CUDA 13.2</span>
-              <div class="cmd-block">
-                <code
-                  >pip install torch torchvision --force-reinstall --index-url
-                  https://download.pytorch.org/whl/cu132</code
-                >
-                <button
-                  class="copy-btn"
-                  data-copy="pip install torch torchvision --force-reinstall --index-url https://download.pytorch.org/whl/cu132"
-                >
-                  Copy
-                </button>
-              </div>
-            </div>
-
-            <div class="step">
-              <span class="step-label">C. Install ONNX Runtime GPU</span>
-              <div class="cmd-block">
-                <code
-                  >pip uninstall -y onnxruntime pip install
-                  onnxruntime-gpu</code
-                >
-                <button
-                  class="copy-btn"
-                  data-copy="pip uninstall -y onnxruntime
-pip install onnxruntime-gpu"
-                >
-                  Copy
-                </button>
-              </div>
-            </div>
-
-            <div class="step">
-              <span class="step-label">D. Verify GPU availability</span>
-              <div class="cmd-row">
-                <div>
-                  <p class="cmd-row-label">Linux / macOS</p>
-                  <div class="cmd-block">
-                    <code
-                      >python - &lt;&lt;EOF import torch print("CUDA
-                      available:", torch.cuda.is_available()) EOF</code
-                    >
-                    <button
-                      class="copy-btn"
-                      data-copy="python - <<EOF
-import torch
-print('CUDA available:', torch.cuda.is_available())
-EOF"
-                    >
-                      Copy
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <p class="cmd-row-label">Windows</p>
-                  <div class="cmd-block">
-                    <code
-                      >py -c "import torch; print('CUDA available:',
-                      torch.cuda.is_available())"</code
-                    >
-                    <button
-                      class="copy-btn"
-                      data-copy="py -c &quot;import torch; print('CUDA available:', torch.cuda.is_available())&quot;"
-                    >
-                      Copy
-                    </button>
-                  </div>
-                </div>
-              </div>
+              <p class="step-note">
+                The list should include <code>CUDAExecutionProvider</code>. Then
+                start PixlStash. If it cannot use the GPU, the startup log says
+                that the models will run on CPU.
+              </p>
               <p class="step-note">
                 Then set <code>"default_device": "cuda"</code> in your
                 <code>server-config.json</code> to enable GPU inference.
