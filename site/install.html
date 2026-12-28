@@ -551,7 +551,8 @@
             Node.js, or browser tab required. The app runs on the CPU out of the
             box. It auto-detects your hardware and offers a GPU download for
             NVIDIA, or for AMD on Linux (experimental). The NVIDIA backend needs
-            driver 580 or newer.
+            driver 580 or newer and a GTX 16, RTX 20 or newer card. On an older
+            card the models run on the CPU.
           </p>
 
           <div class="method-steps">
@@ -1562,9 +1563,11 @@ WantedBy=multi-user.target"
             <div class="step">
               <span class="step-label">A. Install the NVIDIA driver</span>
               <p class="step-note">
-                Install or update your NVIDIA driver (580 or newer). You do not
-                need to install the CUDA Toolkit. The commands in step B install
-                the CUDA libraries with pip. Check the driver:
+                You need a GTX 16, RTX 20 or newer card. On an older card the
+                models run on the CPU. Install or update your NVIDIA driver (580
+                or newer). You do not need to install the CUDA Toolkit. The
+                commands in step B install the CUDA libraries with pip. Check the
+                driver:
               </p>
               <div class="cmd-block">
                 <code style="white-space: pre-wrap; overflow-wrap: anywhere"
