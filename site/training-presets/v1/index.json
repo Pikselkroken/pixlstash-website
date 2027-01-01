@@ -3,44 +3,44 @@
   "presets": [
     {
       "id": "chroma1-base",
-      "version": 1,
+      "version": 2,
       "file": "chroma1-base.json",
-      "sha256": "ce026fe92b9d6bdaa19bd298aacf41d193684098d6388f9ac9986da91afc2ca8",
+      "sha256": "3fd0c5831f950726d702bebf8b5d79ad0e28df1c53746b5ee8c9cf4a1a7596e7",
       "min_pixlstash": "1.13.0"
     },
     {
       "id": "flux2-klein-9b-base",
-      "version": 1,
+      "version": 2,
       "file": "flux2-klein-9b-base.json",
-      "sha256": "db743a349afbd7a9ffa09c03e92b91e65684057bbdf4598b05c06f8f0d5eeead",
+      "sha256": "c1f8b9a9b161b45c07f8c3c5ef336a76f384adcd0aeccfaa19d86679c8bc7a66",
       "min_pixlstash": "1.13.0"
     },
     {
       "id": "ideogram-4-6",
-      "version": 1,
+      "version": 2,
       "file": "ideogram-4-6.json",
-      "sha256": "f98ef2b3843c96efe079cd00f1876aa0a65ccfb4b9c99c9820cd8ae077d43d8c",
+      "sha256": "74fad2be8b606f20421d20fd1defd41cde75972040293ed2160b916fb485befa",
       "min_pixlstash": "1.13.0"
     },
     {
       "id": "krea2-raw",
-      "version": 2,
+      "version": 3,
       "file": "krea2-raw.json",
-      "sha256": "a468b2d3ee7e943ad6bcb7647966a026dbef035bcfeff4739c79c43432b519af",
+      "sha256": "48f11a999f0eeb010bbe1155012e21e20e7d82728da39207ed2397277c731b25",
       "min_pixlstash": "1.13.0"
     },
     {
       "id": "minimax-h3-image",
-      "version": 2,
+      "version": 3,
       "file": "minimax-h3-image.json",
-      "sha256": "c85db249fb1c5f3bbe12ba8572d405dc3203f96dc1f67dee84afff84d3aa1aed",
+      "sha256": "4df6992788bd38092086fe2435548a4058fa519d7f459f69f06db4ac7a1cbf05",
       "min_pixlstash": "1.13.0"
     },
     {
       "id": "minimax-h3-image-model",
-      "version": 1,
+      "version": 2,
       "file": "minimax-h3-image-model.json",
-      "sha256": "198672e36851a33793d3a4f70f4d90ecc37e0f649bdb76060d603720e147d52f",
+      "sha256": "8c3a242c3a9983977d48fab0548ba18c27f5297c438acfb830912b42ebb3f47c",
       "min_pixlstash": "1.13.0"
     },
     {
@@ -52,16 +52,16 @@
     },
     {
       "id": "moss-image-base",
-      "version": 1,
+      "version": 2,
       "file": "moss-image-base.json",
-      "sha256": "5abbe574b7aa85df01898d425abb77e97ca2bd60c0f31ca127248f4788dfc8dc",
+      "sha256": "cb0ddf5411681b71fef90e1e7c88bbb4e6d2d2967673fa35b42d1f24314ce2c2",
       "min_pixlstash": "1.13.0"
     },
     {
       "id": "zimage-turbo",
-      "version": 1,
+      "version": 2,
       "file": "zimage-turbo.json",
-      "sha256": "b9bf8b7193ab351c8681b09dd919264830de5090d3e5b6adc3f69851011a9607",
+      "sha256": "36cc9b2c56b7cda63c2bf4bc18c7c7ef7e3615121385f01bbdf2985ff2e5c6e6",
       "min_pixlstash": "1.13.0"
     }
   ]
