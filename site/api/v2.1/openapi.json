@@ -3,7 +3,7 @@
   "info": {
     "title": "PixlStash API",
     "description": "<a href=\"https://pixlstash.dev\" target=\"_blank\" rel=\"noopener\">\n  <img\n    src=\"scalar-assets/logo.png\"\n    alt=\"PixlStash\"\n    width=\"120\"\n    style=\"float: right; margin: 0 0 16px 24px\"\n  />\n</a>\n\n# Simplify your image workflow\n\n**PixlStash is a self-hosted, open-source image library for creators.** It imports your\npictures and videos, auto-tags and captions them with local AI models, recognises\ncharacters and faces, scores image quality, runs natural-language semantic search and\ndrives ComfyUI workflows - all on your own hardware, with no cloud and no lock-in.\n\n**Integrate with scripts, pipelines and external tools** - fetch images, metadata, tags and\nmore. This REST API exposes everything the app can do - **pictures, tags, stacks, sets,\ncharacters and projects** - so you can script imports, build integrations and automate your pipeline.\n\n### \u2192 Learn more and download at **[pixlstash.dev](https://pixlstash.dev)**\n\n<div style=\"clear: both\"></div>\n\n---\n\n## What can you do with this?\n\nDrive any tool or pipeline you can script. For a worked example, see the\n[**PixlStash LM Studio plugin**](https://github.com/pikselkroken/pixlstash-lmstudio) -\nit uses this API to let a locally-running LLM illustrate its chat replies with\nmatching pictures from your PixlStash library.\n\n## Quick start\n\nCreate an API token (steps below), then fetch your first 50 pictures - replace\n`your-pixlstash-host` with your server's address:\n\n```bash\ncurl \"https://your-pixlstash-host/api/v1/pictures?limit=50\" \\\n  -H \"Authorization: Bearer YOUR_TOKEN\"\n```\n\n## Authentication\n\nEvery request authenticates with a personal **API token**, sent as a Bearer header:\n\n```http\nAuthorization: Bearer YOUR_TOKEN\n```\n\nTokens have one of two access types:\n\n| Access type | Can do | Notes |\n| --- | --- | --- |\n| **Full access** | Read **and** write - everything your account can do | Never put a full-access token in a URL |\n| **Read-only** | `GET` requests only | May also be passed as a `?token=\u2026` query parameter (handy for share links) |\n\n## Creating a token\n\n**1. Open Settings** - click the gear icon at the right end of the title bar.\n\n![Open Settings from the top toolbar](scalar-assets/WhereIsUserSettings.jpg)\n\n**2. Open the *Account & tokens* pane.**\n\n![The Account & tokens pane](scalar-assets/ScreenshotsUserSettings.jpg)\n\n**3. Create the token** - in the **API Tokens** section, click **New token**, type a\ndescription, choose an access type (*Full access* or *Read-only*), optionally set an expiry\ndate and, for a read-only token, tick *Apply watermark*, then click **Create token**.\n\n![The New API token dialog over Account & tokens](scalar-assets/ScreenshotTokens.jpg)\n\n**4. Copy it now** - the token is shown **only once**. Copy it and store it somewhere safe;\nyou won't be able to see it again.\n\n![Copy the newly created token](scalar-assets/ScreenshotToken.jpg)\n\n## Using the token\n\nThe API is served under `/api/v1`. Send your token in the `Authorization` header on every\nrequest, replacing `your-pixlstash-host` with the address of your PixlStash server. To\nconfirm a token is valid:\n\n```bash\ncurl https://your-pixlstash-host/api/v1/check-session \\\n  -H \"Authorization: Bearer YOUR_TOKEN\"\n```\n\nA **read-only** token may instead be passed in the query string for quick read requests\n(never do this with a full-access token):\n\n```bash\ncurl \"https://your-pixlstash-host/api/v1/pictures?limit=50&token=YOUR_READ_TOKEN\"\n```\n\nBrowse the endpoints below for full request and response details.\n",
-    "version": "2.1.1"
+    "version": "2.1.2"
   },
   "paths": {
     "/api/v1/pictures": {
@@ -2124,7 +2124,7 @@
           "characters"
         ],
         "summary": "List reference pictures",
-        "description": "Returns picture ids selected as reference faces for the given character.",
+        "description": "Returns the picture ids of the person's reference faces, most central first: every one of a picked reference (a linked set or face cluster), else up to 10 picked automatically.",
         "operationId": "get_character_reference_pictures_api_v1_characters__id__reference_pictures_get",
         "parameters": [
           {
@@ -2216,6 +2216,8 @@
                       0
                     ],
                     "reference_picture_set_id": 0,
+                    "reference_set_link_id": 0,
+                    "reference_cluster_set_id": 0,
                     "thumbnail_picture_id": 0
                   }
                 }
@@ -2341,6 +2343,8 @@
                     0
                   ],
                   "reference_picture_set_id": 0,
+                  "reference_set_link_id": 0,
+                  "reference_cluster_set_id": 0,
                   "thumbnail_picture_id": 0
                 }
               }
@@ -2468,6 +2472,8 @@
                     0
                   ],
                   "reference_picture_set_id": 0,
+                  "reference_set_link_id": 0,
+                  "reference_cluster_set_id": 0,
                   "thumbnail_picture_id": 0
                 }
               }
@@ -2702,6 +2708,8 @@
                       0
                     ],
                     "reference_picture_set_id": 0,
+                    "reference_set_link_id": 0,
+                    "reference_cluster_set_id": 0,
                     "thumbnail_picture_id": 0,
                     "has_reference_faces": false,
                     "image_count": 0,
@@ -2767,6 +2775,8 @@
                       0
                     ],
                     "reference_picture_set_id": 0,
+                    "reference_set_link_id": 0,
+                    "reference_cluster_set_id": 0,
                     "thumbnail_picture_id": 0
                   }
                 }
@@ -2962,6 +2972,18 @@
                   "character_id": 0,
                   "already_assigned_ids": [
                     0
+                  ],
+                  "assigned_picture_ids": [
+                    0
+                  ],
+                  "pending_picture_ids": [
+                    0
+                  ],
+                  "no_face_picture_ids": [
+                    0
+                  ],
+                  "left_out_picture_ids": [
+                    0
                   ]
                 }
               }
@@ -3033,6 +3055,18 @@
                   ],
                   "character_id": 0,
                   "already_assigned_ids": [
+                    0
+                  ],
+                  "assigned_picture_ids": [
+                    0
+                  ],
+                  "pending_picture_ids": [
+                    0
+                  ],
+                  "no_face_picture_ids": [
+                    0
+                  ],
+                  "left_out_picture_ids": [
                     0
                   ]
                 }
@@ -3674,7 +3708,7 @@
           "studio"
         ],
         "summary": "Everything the Studio lists",
-        "description": "The scenes, cast, outfits, locations and props in one scope, for the Studio's sidebar and grids. `project_id` is a project's id, `none` (in no project) or absent (any project). Outfits follow the person who wears them; a person's `outfit_ids` are theirs. Each item's `picture_ids` are its angles in order. A person's `headshot_ids` (up to four) and `body_ids` (up to two) fill their card as a character sheet does, and `picture_count` is how many pictures they are in. Set `stills_only` to exclude videos from item angles and cast cards.",
+        "description": "The scenes, cast, outfits, locations and props in one scope, for the Studio's sidebar and grids. `project_id` is a project's id, `none` (in no project) or absent (any project). Outfits follow the person who wears them; a person's `outfit_ids` are theirs. Each item's `picture_ids` are its angles in order, then its videos, and `video_ids` names those videos: a shot is never taken from one. A person's `headshot_ids` (up to four) and `body_ids` (up to two) fill their card as a character sheet does, and `picture_count` is how many pictures they are in. Set `stills_only` to exclude videos from item angles and cast cards.",
         "operationId": "overview_api_v1_studio_overview_get",
         "parameters": [
           {
@@ -4556,6 +4590,9 @@
                   "reference_cluster": [
                     0
                   ],
+                  "reference_set_id": 0,
+                  "reference_cluster_set_id": 0,
+                  "reference_is_cluster": false,
                   "clusters": [
                     {
                       "members": [
@@ -4582,6 +4619,31 @@
                       "from_sheets": true
                     }
                   ],
+                  "reference": {
+                    "members": [
+                      {
+                        "picture_id": 0,
+                        "centrality": 0.0,
+                        "score": 0,
+                        "format": "string",
+                        "width": 0,
+                        "height": 0,
+                        "thumbnail_width": 0,
+                        "thumbnail_height": 0,
+                        "orientation": 0,
+                        "pinned": false,
+                        "probable": false,
+                        "face_id": 0
+                      }
+                    ],
+                    "size": 0,
+                    "cohesion": 0.0,
+                    "reference_share": 0.0,
+                    "is_reference": true,
+                    "similarity_to_reference": 0.0,
+                    "from_sheets": true
+                  },
+                  "reference_centre": 0,
                   "unclustered": [
                     {
                       "picture_id": 0,
@@ -4661,7 +4723,7 @@
           "characters"
         ],
         "summary": "Set a person's reference cluster",
-        "description": "Stores the pictures the owner picked as who the person is. Every id must carry the person's face (422 otherwise, naming the ids). The cluster is frozen: pictures added later never join it. An empty list clears it. With one, the person's reference faces are its faces, most central first.",
+        "description": "Stores the pictures the owner picked as who the person is. Every id must carry the person's face (422 otherwise, naming the ids). The cluster is frozen: pictures added later never join it. It becomes the person's reference: the set `<name> reference` under the person is made to hold exactly these pictures (undoable, 423 when that set is locked) and is linked as the reference, so likeness, Edit person, sheets, Studio and training all use it. An empty list clears it and makes the reference automatic. `centre`, one of the ids (422 otherwise), is the face they were picked round: the cluster view ranks them against it.",
         "operationId": "put_reference_cluster_api_v1_characters__id__reference_cluster_put",
         "parameters": [
           {
@@ -4699,7 +4761,73 @@
                 "example": {
                   "picture_ids": [
                     0
-                  ]
+                  ],
+                  "set_id": 0
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/characters/{id}/reference-set": {
+      "put": {
+        "tags": [
+          "characters"
+        ],
+        "summary": "Set a person's reference set",
+        "description": "Links a picture set as the person's reference: from then on the person's pictures in it are their references for likeness, Edit person, sheets, Studio and training, and the reference follows the set as it changes. Clears a reference cluster. `null` makes the references automatic again. 404 for no such person or set.",
+        "operationId": "put_reference_set_api_v1_characters__id__reference_set_put",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id",
+              "examples": [
+                1
+              ]
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReferenceSetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReferenceSet"
+                },
+                "example": {
+                  "set_id": 0
                 }
               }
             }
@@ -12766,7 +12894,7 @@
           "pictures"
         ],
         "summary": "Get a video's storyboard",
-        "description": "Returns 11 evenly spaced frames of a video, first to last, laid left to right in one WebP. Generated and cached on demand; 404 for a picture that is not a video or whose frames cannot all be read.",
+        "description": "Returns 11 frames of a video laid left to right in one WebP: tile i is the frame on screen at i / 10 of the metadata's duration_seconds after the first frame. Generated and cached on demand; 404 for a picture that is not a video or whose frames cannot all be read.",
         "operationId": "get_storyboard_api_v1_pictures_storyboards__id__webp_get",
         "parameters": [
           {
@@ -13256,10 +13384,10 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Export every member of each stack. By default a stack exports its cover alone.",
+              "description": "Export every member of each stack. By default a stack in the view exports its cover alone, and pictures named by `id` export as named.",
               "title": "Include Stack Members"
             },
-            "description": "Export every member of each stack. By default a stack exports its cover alone."
+            "description": "Export every member of each stack. By default a stack in the view exports its cover alone, and pictures named by `id` export as named."
           }
         ],
         "responses": {
@@ -13435,7 +13563,7 @@
           "pictures"
         ],
         "summary": "Start picture export-to-folder job",
-        "description": "Queues an asynchronous export task that writes pictures straight into a folder on the machine running PixlStash, then opens that folder in the host file manager. The destination must be an empty, writable, existing directory outside every registered library, this library's reference folders and its import folders. Local owner, on that machine, only - see POST /pictures/export for a ZIP you can download from anywhere instead.",
+        "description": "Queues an asynchronous export task that writes pictures straight into a folder on the machine running PixlStash, then opens that folder in the host file manager. The destination must be a writable, existing directory outside every registered library, this library's reference folders and its import folders. It may already hold files, such as an earlier export: none of them is replaced, and new image_NNNNN names continue after the highest number in use. Local owner, on that machine, only - see POST /pictures/export for a ZIP you can download from anywhere instead.",
         "operationId": "export_pictures_folder_api_v1_pictures_export_folder_post",
         "parameters": [
           {
@@ -13554,10 +13682,10 @@
             "required": false,
             "schema": {
               "type": "boolean",
-              "description": "Export every member of each stack. By default a stack exports its cover alone.",
+              "description": "Export every member of each stack. By default a stack in the view exports its cover alone, and pictures named by `id` export as named.",
               "title": "Include Stack Members"
             },
-            "description": "Export every member of each stack. By default a stack exports its cover alone."
+            "description": "Export every member of each stack. By default a stack in the view exports its cover alone, and pictures named by `id` export as named."
           }
         ],
         "responses": {
@@ -15118,7 +15246,7 @@
           "pictures"
         ],
         "summary": "Get original picture file",
-        "description": "Streams the original media file for a picture id when the requested extension matches the stored format.",
+        "description": "Streams the media file for a picture id when the requested extension matches the stored format. A format no browser draws (HEIC, TIFF) is sent as a JPEG or PNG render. `original=1`, as a download asks, sends the stored bytes instead when the response needs no watermark, turn or metadata strip.",
         "operationId": "get_picture_api_v1_pictures__id___ext__get",
         "parameters": [
           {
@@ -15146,6 +15274,15 @@
               ]
             },
             "example": "jpg"
+          },
+          {
+            "name": "original",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Original"
+            }
           }
         ],
         "responses": {
@@ -16183,6 +16320,7 @@
                   "smartScore": 0.0,
                   "metadata": {},
                   "frame_count": 0,
+                  "duration_seconds": 0.0,
                   "locked": false,
                   "locked_by_sets": [],
                   "prompt_match": 0.0,
@@ -16286,7 +16424,7 @@
           "pictures"
         ],
         "summary": "Patch picture fields",
-        "description": "Updates mutable picture fields from query/body parameters, including tag replacement when provided. When the request sets `description` and the picture's description file was changed outside PixlStash since it was last read, the file's text is read in and stored, and the whole request is refused with 409 before any field it carries is changed: send it again to apply it.",
+        "description": "Updates mutable picture fields from query/body parameters, including tag replacement when provided. When the request sets `description` and the picture's description file was changed outside PixlStash since it was last read, the file's text is read in and stored, and the whole request is refused with 409 before any field it carries is changed: send it again to apply it. A request that also sends `base_description`, the description the editor started from, is refused with 409 and detail `{code: \"description_changed\", message, description}` when the stored description is no longer that one, compared in the transaction that writes it; NULL, an empty string and a pending caption all count as no description. A field that already holds the sent value is not written: a description that already has the sent text answers 200 with no change, whatever the base, even on a locked picture.",
         "operationId": "patch_picture_api_v1_pictures__id__patch",
         "parameters": [
           {
@@ -19707,7 +19845,7 @@
           "model_shelf"
         ],
         "summary": "Forget models whose files are gone",
-        "description": "The fifth verb, and the only shelf operation that destroys curation: the row goes and takes its name, base model, kind and trigger words with it. Forgetting a folder only tombstones, which is why that needs no prompt and this one does.\n\n**Gated on the row's state, never on how many were selected.** A model is forgettable only when no copy of it is `present` or `unreachable` - the second is the we-could-not-look state, and acting on it would let one call wipe the curation for a drive that is merely unplugged. Ids that fail the gate come back under `refused` with a reason rather than failing the call, because a selection is made against a list that may be seconds old.",
+        "description": "The fifth verb, and the only shelf operation that destroys curation: the row goes and takes its name, base model, kind and trigger words with it. Forgetting a folder only tombstones, which is why that needs no prompt and this one does.\n\n**Gated on the row's state, never on how many were selected.** A model is forgettable only when no copy of it is `present` or `unreachable` - the second is the we-could-not-look state, and acting on it would let one call wipe the curation for a drive that is merely unplugged. Ids that fail the gate come back under `refused` with a reason rather than failing the call, because a selection is made against a list that may be seconds old.\n\nA 409 while a move, an import or a delete is running: the import may be filling the stack one of these models is in.",
         "operationId": "forget_shelf_models_api_v1_models_forget_post",
         "requestBody": {
           "content": {
@@ -21899,7 +22037,7 @@
           "model_shelf"
         ],
         "summary": "Open a model's folder in the host file manager",
-        "description": "Opens the folder holding a `present` copy of the model in the file manager of the machine PixlStash runs on - the same gesture as `POST /pictures/{id}/open-location`, and the same red line: it drives the server's own shell, so it is `LOOPBACK_OWNER_ONLY` (\u00a716.3.1) and no configuration flag loosens it.\n\nThe folder rather than the file, because that is what every platform can be asked for in one call. The copy is chosen exactly as `GET /adapters/{sha256}/file` chooses one - the first `present` copy that is really on disk, through the same `_present_copy` - so a model whose only copies are `missing` or on an unplugged drive is a 409: there is a shelf row, and nothing on this disk to show for it. Unlike that route this one takes an id rather than a hash, so it answers for a checkpoint and for an unhashed file too.",
+        "description": "Shows a `present` copy of the model, selected in its folder, in the file manager of the machine PixlStash runs on - the same gesture as `POST /pictures/{id}/open-location`, and the same red line: it drives the server's own shell, so it is `LOOPBACK_OWNER_ONLY` (\u00a716.3.1) and no configuration flag loosens it.\n\nThe copy is chosen exactly as `GET /adapters/{sha256}/file` chooses one - the first `present` copy that is really on disk, through the same `_present_copy` - so a model whose only copies are `missing` or on an unplugged drive is a 409: there is a shelf row, and nothing on this disk to show for it. Unlike that route this one takes an id rather than a hash, so it answers for a checkpoint and for an unhashed file too.",
         "operationId": "open_model_location_api_v1_models__model_id__open_location_post",
         "parameters": [
           {
@@ -23901,7 +24039,7 @@
           "model_shelf"
         ],
         "summary": "Collapse models into one stack",
-        "description": "The applying half. Creates an `adapter_stack` and points every given model at it, cover first.\n\n**The gate is re-read inside the write transaction.** A proposal is a snapshot the owner may have been looking at for a minute, so a row stacked in the meantime is dropped rather than torn out of the stack it already has; if fewer than two survive that check the call is a 409 and nothing is written.\n\n**`fuse` stacks the stacks.** With it, models that already belong to a stack are taken, and their stacks are absorbed *whole* and then removed - so stacking two stacks yields one. Without it (the default) an already-stacked model is refused, which is what the proposals flow needs.",
+        "description": "The applying half. Creates an `adapter_stack` and points every given model at it, cover first.\n\n**The gate is re-read inside the write transaction.** A proposal is a snapshot the owner may have been looking at for a minute, so a row stacked in the meantime is dropped rather than torn out of the stack it already has; if fewer than two survive that check the call is a 409 and nothing is written.\n\n**`fuse` stacks the stacks.** With it, models that already belong to a stack are taken, and their stacks are absorbed *whole* and then removed - so stacking two stacks yields one. Without it (the default) an already-stacked model is refused, which is what the proposals flow needs. A fuse is a 409 while a move, an import or a delete is running, because it deletes the stacks it absorbs.",
         "operationId": "create_stack_api_v1_model_stacks_post",
         "requestBody": {
           "content": {
@@ -23952,7 +24090,7 @@
           "model_shelf"
         ],
         "summary": "Break a stack apart",
-        "description": "The undo. Clears `stack_id` and `stack_position` on every member and removes the `adapter_stack` row, leaving the files loose on the shelf as the individual adapters they always were.\n\n**Nothing on disk is touched** - this writes two hub columns and deletes one row; no file is moved, renamed or unlinked. Unknown `stack_id` is a 404 and nothing is written.\n\nThe released models become *loose*, so `GET /model-stacks/proposals` may offer to regroup them. That is not a bug: they are still files whose names look like one subject. Unstacking undoes a grouping; it does not record a refusal.",
+        "description": "The undo. Clears `stack_id` and `stack_position` on every member and removes the `adapter_stack` row, leaving the files loose on the shelf as the individual adapters they always were.\n\n**Nothing on disk is touched** - this writes two hub columns and deletes one row; no file is moved, renamed or unlinked. Unknown `stack_id` is a 404 and nothing is written. A 409 while a move, an import or a delete is running: the import may be filling the stack.\n\nThe released models become *loose*, so `GET /model-stacks/proposals` may offer to regroup them. That is not a bug: they are still files whose names look like one subject. Unstacking undoes a grouping; it does not record a refusal.",
         "operationId": "delete_stack_api_v1_model_stacks__stack_id__delete",
         "parameters": [
           {
@@ -24075,7 +24213,7 @@
           "model_shelf"
         ],
         "summary": "Take one model out of a stack",
-        "description": "The single-member counterpart to breaking the whole stack up. Clears `stack_id` and `stack_position` on that one model, leaving it loose on the shelf as the individual adapter it always was, and renumbers the survivors so the stack keeps a cover - removing the cover promotes whichever member was behind it.\n\n**A stack of one is not a stack.** Removing the second-to-last member dissolves the whole thing: both files go loose and the `adapter_stack` row is deleted, which the response reports as `dissolved`.\n\n**Nothing on disk is touched** - no file is moved, renamed or unlinked. The released model becomes *loose*, so `GET /model-stacks/proposals` may offer to regroup it, exactly as after an unstack. A `model_id` that is not in this stack is a 404 and nothing is written.",
+        "description": "The single-member counterpart to breaking the whole stack up. Clears `stack_id` and `stack_position` on that one model, leaving it loose on the shelf as the individual adapter it always was, and renumbers the survivors so the stack keeps a cover - removing the cover promotes whichever member was behind it.\n\n**A stack of one is not a stack.** Removing the second-to-last member dissolves the whole thing: both files go loose and the `adapter_stack` row is deleted, which the response reports as `dissolved`.\n\n**Nothing on disk is touched** - no file is moved, renamed or unlinked. The released model becomes *loose*, so `GET /model-stacks/proposals` may offer to regroup it, exactly as after an unstack. A `model_id` that is not in this stack is a 404 and nothing is written. A 409 while a move, an import or a delete is running: the import may be filling the stack.",
         "operationId": "delete_stack_member_api_v1_model_stacks__stack_id__members__model_id__delete",
         "parameters": [
           {
@@ -36012,6 +36150,62 @@
               }
             ],
             "title": "Already Assigned Ids"
+          },
+          "assigned_picture_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Picture Ids"
+          },
+          "pending_picture_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Picture Ids"
+          },
+          "no_face_picture_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No Face Picture Ids"
+          },
+          "left_out_picture_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left Out Picture Ids"
           }
         },
         "additionalProperties": true,
@@ -36119,6 +36313,30 @@
               }
             ],
             "title": "Reference Picture Set Id"
+          },
+          "reference_set_link_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Set Link Id",
+            "description": "The picture set that is this person's reference (``PUT /characters/{id}/reference-set``); ``null`` while the references are picked automatically."
+          },
+          "reference_cluster_set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Cluster Set Id",
+            "description": "The set under this person a picked face cluster is kept in; ``null`` before the first pick."
           },
           "thumbnail_picture_id": {
             "anyOf": [
@@ -36311,6 +36529,30 @@
               }
             ],
             "title": "Reference Picture Set Id"
+          },
+          "reference_set_link_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Set Link Id",
+            "description": "The picture set that is this person's reference (``PUT /characters/{id}/reference-set``); ``null`` while the references are picked automatically."
+          },
+          "reference_cluster_set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Cluster Set Id",
+            "description": "The set under this person a picked face cluster is kept in; ``null`` before the first pick."
           },
           "thumbnail_picture_id": {
             "anyOf": [
@@ -36575,6 +36817,22 @@
             "type": "string",
             "title": "Tag",
             "description": "The removed tag value."
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "human"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source",
+            "description": "Who added the removed tag (the tagger or a person). Restore puts it back with the same source; omitted means unknown."
           }
         },
         "type": "object",
@@ -39556,7 +39814,37 @@
               }
             ],
             "title": "Reference Cluster",
-            "description": "The reference cluster's live picture ids; null when none is picked."
+            "description": "The person's picked reference: the live picture ids with their face in the linked set, else the reference cluster; null while the references are automatic."
+          },
+          "reference_set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Set Id",
+            "description": "The set linked as the person's reference (a picked cluster's set under the person, or any set); null while automatic."
+          },
+          "reference_cluster_set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Cluster Set Id",
+            "description": "The set under the person a picked cluster is kept in, made at the first pick; null before."
+          },
+          "reference_is_cluster": {
+            "type": "boolean",
+            "title": "Reference Is Cluster",
+            "description": "The reference is a picked cluster (held in `reference_set_id`), not a set the owner linked.",
+            "default": false
           },
           "clusters": {
             "items": {
@@ -39564,7 +39852,30 @@
             },
             "type": "array",
             "title": "Clusters",
-            "description": "The reference cluster's first, then largest first."
+            "description": "Largest first; picking a reference never reorders them."
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FaceCluster"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The saved reference cluster: its faces, ranked by likeness to `reference_centre`'s face, else to their own centre. Not in `clusters`, so their numbering is unchanged; null when none is picked."
+          },
+          "reference_centre": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Centre",
+            "description": "The picture whose face the reference was picked round; null when it was picked round a cluster's centre."
           },
           "unclustered": {
             "items": {
@@ -50410,6 +50721,18 @@
             "title": "Frame Count",
             "description": "Frames in the file: 1 for a still image, more for a video or an animated GIF/WebP/PNG. Null when the file cannot be read."
           },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds",
+            "description": "A video's length in seconds: its frame count over its frame rate, the length its storyboard's tiles are spaced over. Null for a still, an animated image, or a video that reports no frame rate."
+          },
           "locked": {
             "type": "boolean",
             "title": "Locked",
@@ -52209,6 +52532,18 @@
             },
             "type": "array",
             "title": "Picture Ids"
+          },
+          "set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Id",
+            "description": "The set under the person that now holds them and is linked as their reference; null after clearing."
           }
         },
         "type": "object",
@@ -52226,6 +52561,18 @@
             "type": "array",
             "maxItems": 5000,
             "title": "Picture Ids"
+          },
+          "centre": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Centre",
+            "description": "One of `picture_ids`: the face they were picked round."
           }
         },
         "type": "object",
@@ -52233,6 +52580,47 @@
           "picture_ids"
         ],
         "title": "ReferenceClusterRequest"
+      },
+      "ReferenceSet": {
+        "properties": {
+          "set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "set_id"
+        ],
+        "title": "ReferenceSet"
+      },
+      "ReferenceSetRequest": {
+        "properties": {
+          "set_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Id",
+            "description": "The set to make the person's reference; null for automatic."
+          }
+        },
+        "type": "object",
+        "required": [
+          "set_id"
+        ],
+        "title": "ReferenceSetRequest"
       },
       "RefreshReviewResponse": {
         "properties": {
@@ -53766,7 +54154,7 @@
           "sha256"
         ],
         "title": "RunAddedLora",
-        "description": "One shelf LoRA a run ADDS, in a loader of its own, over whatever the graph loads.\n\nNo slot is named: a new loader is spliced in right after the model source\non the run's own copy (``plan_lora_insertion`` / ``insert_adapter``), so the\nworkflow keeps every LoRA it already loads and a graph with no loader at\nall can still take one. A LoRA the graph already loads is not added a\nsecond time; its strengths are set on the loader that has it."
+        "description": "One shelf LoRA a run ADDS, in a loader of its own, over whatever the graph loads.\n\nNo slot is named: a new loader is spliced in right after the model source\non the run's own copy (``plan_lora_insertion`` / ``insert_adapter``), so the\nworkflow keeps every LoRA it already loads and a graph with no loader at\nall can still take one. A LoRA the graph already loads is not added a\nsecond time; its strengths are set on the loader that has it. With no\n``strength_clip``, a new loader takes ``strength_model`` for both."
       },
       "RunCanvas": {
         "properties": {
@@ -54304,7 +54692,7 @@
           "sha256"
         ],
         "title": "RunLora",
-        "description": "One LoRA slot a run fills, addressed the way #1377 addresses a slot.\n\nA slot is a **node and a field**, never just a node: a stacker holds\n``lora_name_1`` and ``lora_name_2`` on one node and they are two slots. The\nstrengths are this run's, applied over whatever the graph carried."
+        "description": "One LoRA slot a run fills, addressed the way #1377 addresses a slot.\n\nA slot is a **node and a field**, never just a node: a stacker holds\n``lora_name_1`` and ``lora_name_2`` on one node and they are two slots. The\nstrengths are this run's, applied over whatever the graph carried. With no\n``strength_clip``, the CLIP strength follows ``strength_model`` where the\ngraph had the two as one number, and stays as it was where they were set\napart."
       },
       "RunLoraSlot": {
         "properties": {
@@ -55742,6 +56130,21 @@
       },
       "SavedRecipeEdit": {
         "properties": {
+          "models": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RunModel"
+                },
+                "type": "array",
+                "maxItems": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Models"
+          },
           "name": {
             "anyOf": [
               {
@@ -55842,7 +56245,7 @@
         },
         "type": "object",
         "title": "SavedRecipeEdit",
-        "description": "What ``PATCH /recipes/{id}`` takes: the fields actually sent, and no more.\n\nThe workflow is absent on purpose - a recipe does not move between\nworkflows - and so is ``position``, which is ``PUT /recipes/order``'s job."
+        "description": "What ``PATCH /recipes/{id}`` takes: the fields actually sent, and no more.\n\nThe workflow is absent on purpose - a recipe does not move between\nworkflows - and so is ``position``, which is ``PUT /recipes/order``'s job.\n``models`` is the whole list of pins; null pins nothing."
       },
       "SavedRecipeOut": {
         "properties": {
