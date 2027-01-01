@@ -1096,6 +1096,261 @@
       <div id="nav-placeholder"></div>
       <script src="nav.js"></script>
 
+      <!-- PixlStash 2.2
+           Draft, set up 2027-01-01 from develop's changelog.d and the master
+           plan's v2.2 section. Every "2.2 TODO" must be gone before release:
+           grep -n "2.2 TODO" site/*.html -->
+      <section class="release-hero">
+        <div class="map-hero-head">
+          <div>
+            <span class="release-kicker">PixlStash 2.2</span>
+            <h1>No GPU of your own</h1>
+          </div>
+          <p>
+            Your graphics card no longer has to be in the computer in front of
+            you. Run workflows on Comfy Cloud, train a LoRA on a rented GPU, or
+            use PixlStash on your GPU computer from any device.
+          </p>
+        </div>
+        <div class="map-hero-body">
+          <div class="app-map">
+            <!-- 2.2 TODO: hero screenshot, Run on showing Comfy Cloud beside
+                 this computer, with rings and pins 1-3 as in the 2.1 hero. -->
+          </div>
+          <ol class="map-legend">
+            <li>
+              <span class="app-pin" aria-hidden="true">1</span>
+              <div>
+                <h2><a href="#v22-comfy-cloud">Run on Comfy Cloud</a></h2>
+                <p>
+                  Paste your API key and Comfy Cloud appears under Run on,
+                  beside your own computers.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="app-pin" aria-hidden="true">2</span>
+              <div>
+                <h2><a href="#v22-rented">Train on a rented GPU</a></h2>
+                <p>
+                  PixlStash rents a machine on Vast.ai, trains your LoRA, puts
+                  it on the model shelf and gives the machine back.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="app-pin" aria-hidden="true">3</span>
+              <div>
+                <h2><a href="#v22-remote">Your GPU computer, from anywhere</a></h2>
+                <p>
+                  Run PixlStash beside ComfyUI and use it from a laptop or a
+                  phone, with a password and HTTPS.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v22-comfy-cloud">
+        <div>
+          <h2>Run your workflows on Comfy Cloud</h2>
+          <article class="update-card update-card--video">
+            <!-- 2.2 TODO: video, Connect Comfy Cloud, a run, the credits in
+                 the title bar. Test the LoRA upload and credits against a real
+                 account first (master plan v2.2 item 1). -->
+            <div class="update-card-body">
+              <p>
+                No ComfyUI of your own needed. Choose
+                <strong>Connect Comfy Cloud</strong> in the Workflows sidebar
+                or in Settings and paste your API key. Comfy Cloud then appears
+                under <strong>Run on</strong>, and the title bar shows how many
+                credits you have left.
+              </p>
+              <p>
+                A LoRA on your model shelf that Comfy Cloud doesn't have is
+                uploaded to your account when you press Run. Comfy Cloud needs
+                a paid plan, and only its Creator and Pro plans can use your own
+                LoRAs. PixlStash tells you before you run. The pictures a run
+                uses are uploaded to Comfy Cloud.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v22-rented">
+        <div>
+          <h2>Train a LoRA on a rented GPU</h2>
+          <article class="update-card update-card--video">
+            <!-- 2.2 TODO: video, choosing Vast.ai at the top of the Models
+                 sidebar, the quote in Train a LoRA, and the LoRA arriving on
+                 the shelf. Check against the build first (#4581 is open):
+                 shutdown on finish, failure and app exit, the cost estimate,
+                 the spending cap. -->
+            <div class="update-card-body">
+              <p>
+                The top of the Models sidebar now chooses where training runs:
+                this computer or <strong>Vast.ai</strong>. Connect Vast.ai once
+                with an API key, choose where the machine may be and how much a
+                run may cost. Train a LoRA then shows the machine PixlStash
+                would rent, how long it takes and what it costs in total.
+              </p>
+              <p>
+                Press Start and PixlStash rents that machine, trains, puts the
+                LoRA on your model shelf and destroys the machine. If PixlStash
+                goes quiet, the machine destroys itself after a time you choose,
+                2 hours by default, so it can't go on billing.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="map-detail" id="v22-remote">
+        <div>
+          <h2>Use your GPU computer from anywhere</h2>
+          <article class="update-card">
+            <!-- 2.2 TODO: screenshot, PixlStash's remote access from a laptop
+                 or phone. Check the wording against #5396 once it merges. -->
+            <div class="update-card-body">
+              <p>
+                Keep PixlStash on the computer with the graphics card, next to
+                ComfyUI, and open it from your laptop, tablet or phone through
+                PixlStash's own remote access, with a password and HTTPS.
+                That's the setup 2.2 supports for a GPU in another room.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <article class="update-card" style="margin-top: 44px">
+        <div class="update-card-body">
+          <h2>Also in 2.2</h2>
+          <ul class="release-bullets">
+            <li>
+              <strong>Choose the sidebar's order</strong>: people or sets
+              first, by name or by recent changes. Folders sort by type, name,
+              size or recent changes
+            </li>
+            <li>
+              Click into the tag field to get the tags you added most recently
+            </li>
+            <li>
+              Pictures from Automatic1111 and Forge show their model, and the
+              model and LoRA filters find them
+            </li>
+            <li>
+              Workflows that end in Save Image (Advanced) now run
+            </li>
+            <li>
+              Portrait photos from an iPhone are treated as the JPEGs they are
+            </li>
+            <li>
+              A picture with no objects found has a Segment button right there
+            </li>
+            <li>
+              Every folder picker can make a new folder
+            </li>
+            <li>
+              The Studio's 3D-figure shoots use the pictures of each outfit and
+              prop, not only their words
+            </li>
+            <!-- 2.2 TODO: riders if they make it: the reviewed-plugins page
+                 (#3947) and the share dialog (#2418). -->
+          </ul>
+        </div>
+      </article>
+
+      <article class="update-card" style="margin-top: 20px">
+        <div class="update-card-body">
+          <!-- 2.2 TODO: count the fixes for the heading, as in "333 fixes". -->
+          <h2>Fixes</h2>
+          <p>The ones you are most likely to notice:</p>
+          <ul class="release-bullets">
+            <li>
+              <strong>Thumbnails show the right colours</strong> for CMYK print
+              files and scans, 16-bit greyscale pictures, and pictures with a
+              transparent background
+            </li>
+            <li>
+              <strong>Restores are safer.</strong> A restore no longer brings
+              back what you deleted while it waited, or gives a picture another
+              picture's file
+            </li>
+            <li>
+              A picture on a network share that drops out for a moment is no
+              longer removed from the library
+            </li>
+            <li>
+              Names stay on the right faces when you change the face model
+            </li>
+            <li>
+              Extract frame saves the frame you paused on, also in phone videos
+            </li>
+            <li>
+              The log file no longer holds text from your prompts or
+              descriptions
+            </li>
+          </ul>
+          <p style="margin-top: 24px">
+            Every change is in the
+            <a
+              href="https://github.com/Pikselkroken/pixlstash/blob/main/CHANGELOG.md"
+              target="_blank"
+              rel="noopener"
+              >changelog</a
+            >.
+          </p>
+        </div>
+      </article>
+
+      <article class="update-card" style="margin-top: 20px">
+        <div class="update-card-body">
+          <h2>Upgrading to 2.2</h2>
+          <p>
+            <strong>ComfyUI on another computer is no longer supported.</strong>
+            ComfyUI has no password, so reaching it over the network opens it
+            to everyone on that network. 2.2 removes the setting and revokes
+            the old link keys. Run PixlStash on the ComfyUI computer instead
+            and use its remote access.
+            <!-- 2.2 TODO: match this to #5396 as merged. -->
+          </p>
+          <p>
+            Settings' AI-toolkit tab is now <strong>Training</strong>, and
+            Manage model folders is the gear beside the + on the Folders
+            heading.
+            <!-- 2.2 TODO: the downgrade path once #3814 is fixed (2.2 must not
+                 offer the downgrade to 2.0.4). -->
+            The <a href="upgrade.html">upgrade guide</a> has the steps for your
+            install.
+          </p>
+        </div>
+      </article>
+
+      <section class="release-cta">
+        <div>
+          <h3>Get PixlStash 2.2</h3>
+          <p>
+            Download the desktop app for Windows, macOS or Linux. Or keep using
+            pip, Docker or the source build, and read the upgrade guide first.
+          </p>
+        </div>
+        <div class="release-cta-actions">
+          <a class="release-btn release-btn-primary" href="install.html"
+            >Download</a
+          >
+          <a class="release-btn release-btn-secondary" href="upgrade.html"
+            >Upgrade guide</a
+          >
+        </div>
+      </section>
+
+      <!-- ── PixlStash 2.1 (previous release) ───────────────────────── -->
+      <div class="prev-release">
+        <span class="prev-release-label">Previous release: PixlStash 2.1</span>
+
       <!-- PixlStash 2.1 -->
       <section class="release-hero">
         <div class="map-hero-head">
@@ -1692,6 +1947,8 @@
           >
         </div>
       </section>
+      </div>
+      <!-- end prev-release 2.1 -->
 
       <!-- ── PixlStash 2.0 (previous release) ───────────────────────── -->
       <div class="prev-release">
